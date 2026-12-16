@@ -84,9 +84,9 @@
   }
 
   #asc-struktur .st-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
+    display: inline-block;
+    padding-left: 30px;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0;
@@ -97,10 +97,13 @@
 
   #asc-struktur .st-tag::before {
     content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
     width: 20px;
     height: 1.5px;
     background: #e5c166;
-    flex-shrink: 0;
   }
 
   #asc-struktur h2 {
@@ -719,12 +722,16 @@
       padding-top: calc(3vh + var(--asc-hh, 0px));
     }
   }
+
+  #asc-struktur em {
+    font-style: italic;
+  }
 </style>
 
-<section id="asc-struktur" aria-label="Struktur Organisasi UKM ASC">
+<section id="asc-struktur" aria-label="Struktur Organisasi UKM Al-Qur’an Study Club">
   <div class="st-pin">
     <div class="st-top">
-      <div><span class="st-tag">Kabinet Asy-Syauqi · UKM ASC UM</span>
+      <div><span class="st-tag">Kabinet <em>Asy-Syauqi</em> · UKM ASC UM</span>
         <h2>Struktur Organisasi</h2>
       </div>
       <nav class="st-steps" id="stSteps" aria-label="Alur struktur"><i class="st-fill" id="stFill"></i></nav>
@@ -787,56 +794,56 @@
        e = event          {n:nama, d:deskripsi, img:URL foto opsional}                        */
     var D = [
       {
-        k: 'Kaderisasi', ds: 'Menyiapkan dan mengembangkan kader ASC lewat pembinaan, pendataan, penempatan, dan kegiatan kaderisasi.',
-        b: [{ n: 'HRD', s: 'Human Resource Development', d: 'Berfokus pada pembinaan kader melalui berbagai program seperti pelatihan, monitoring, dan evaluasi kader, terutama Khudama’ dan Khudama’ Muda. HRD juga berperan dalam pendataan dan penempatan kader sesuai potensi dan kebutuhan organisasi, serta menyediakan wadah diskusi dan solusi terhadap berbagai permasalahan.' },
-        { n: 'EO', s: 'Event Organizer', d: 'Berperan dalam memetakan potensi dan minat kepanitiaan para Khudama’ dan Khudama’ Muda, serta memastikan keterlibatan mereka dalam struktur kepanitiaan yang sesuai dengan kemampuan dan kebutuhan organisasi. Selain itu, EO juga melakukan monitoring terhadap jalannya setiap event, memberikan arahan, serta melakukan evaluasi.' }],
-        e: [{ n: 'Ta’aruf Qur’ani (TAQUR)', d: 'Memperkenalkan organisasi, nilai spiritual keislaman, serta mempererat ukhuwah antar anggota.' },
-        { n: 'LPQMO-TM', d: 'Latihan Pendidikan Al-Qur’an & Manajemen Organisasi Tingkat Menengah: pelatihan lanjutan untuk membekali anggota dengan kemampuan kepemimpinan (qudwah) dan manajerial organisasi.' },
-        { n: 'LKMO', d: 'Latihan Kepemimpinan & Manajemen Organisasi: kegiatan intensif yang mencakup simulasi kepengurusan, studi kasus, dan pembekalan teknis.' }]
+        k: 'Kaderisasi', ds: 'Menyiapkan dan mengembangkan kader ASC melalui pembinaan, pendataan, penempatan, dan kegiatan kaderisasi.',
+        b: [{ n: 'HRD', s: '<em>Human Resource Development</em>', d: 'Berfokus pada pembinaan kader melalui berbagai program seperti pelatihan, <em>monitoring</em>, dan evaluasi kader, terutama <em>Khudama’</em> dan <em>Khudama’</em> Muda. HRD juga berperan dalam pendataan dan penempatan kader sesuai potensi dan kebutuhan organisasi, serta menyediakan wadah diskusi dan solusi terhadap berbagai permasalahan.' },
+        { n: 'EO', s: '<em>Event Organizer</em>', d: 'Berperan dalam memetakan potensi dan minat kepanitiaan para <em>Khudama’</em> dan <em>Khudama’</em> Muda, serta memastikan keterlibatan mereka dalam struktur kepanitiaan yang sesuai dengan kemampuan dan kebutuhan organisasi. Selain itu, EO juga melakukan <em>monitoring</em> terhadap jalannya setiap <em>event</em>, memberikan arahan, serta melakukan evaluasi.' }],
+        e: [{ n: '<em>Ta’aruf Qur’ani</em> (TAQUR)', d: 'Memperkenalkan organisasi, nilai spiritual keislaman, serta mempererat ukhuwah antaranggota.' },
+        { n: 'LPQMO-TM', d: 'Latihan Pendidikan Al-Qur’an dan Manajemen Organisasi Tingkat Menengah: pelatihan lanjutan untuk membekali anggota dengan kemampuan kepemimpinan (<em>qudwah</em>) dan manajerial organisasi.' },
+        { n: 'LKMO', d: 'Latihan Kepemimpinan dan Manajemen Organisasi: kegiatan intensif yang mencakup simulasi kepengurusan, studi kasus, dan pembekalan teknis.' }]
       },
       {
-        k: 'Pembinaan', ds: 'Pusat pembinaan Al-Qur’an dengan sepuluh bidang: dari bacaan, hafalan, dan seni, hingga karya ilmiah, shalawat, dan inovasi digital.',
-        b: [{ n: 'Tahsinil Qiro’ah', d: 'Pembinaan yang berfokus pada kualitas bacaan Al-Qur’an sesuai tajwid dan makhraj. Program ini meliputi praktik intensif, bimbingan mentor berpengalaman, dan menanamkan kecintaan pada Al-Qur’an.' },
-        { n: 'Tartilil Qur’an', d: 'Program yang memberikan pelatihan dalam penguasaan makhraj huruf, disertai pemahaman dan praktik irama murattal. Peserta belajar mengatur tempo dan intonasi untuk bacaan yang merdu.' },
-        { n: 'Tilawatil Qur’an', d: 'Pembinaan dalam penguasaan irama maqamat Al-Qur’an, pembenahan kualitas suara dan intonasi untuk bacaan merdu dan menyentuh hati.' },
-        { n: 'Tahfidhil Qur’an', d: 'Wadah mahasiswa penghafal Al-Qur’an dengan metode yang efektif untuk ziyadah & murajaah (setoran harian), halaqah atau semaan setiap pekan, ujian, dan wisuda tahfidh.' },
-        { n: 'Fahmil Qur’an', d: 'Berfokus pada penguasaan isi kandungan Al-Qur’an secara mendalam, termasuk tafsir, hadis, dan sejarah Islam.' },
-        { n: 'Syarhil Qur’an', d: 'Berfokus pada kemampuan mahasiswa menyampaikan pesan Al-Qur’an secara kreatif dan inspiratif, meliputi pendalaman tafsir, kerja sama tim, dan integrasi seni tilawah serta dakwah.' },
-        { n: 'Khaththil Qur’an', d: 'Seni menulis Al-Qur’an dengan indah, yang mengedepankan kebenaran isi dan keindahan tulisan melalui kaligrafi serta estetika dan makna setiap ayat, sebagai media menyebarkan pesan-pesan Al-Qur’an.' },
-        { n: 'Karya Tulis Ilmiah Al-Qur’an', s: 'KTIA', d: 'Karya ilmiah yang dikaitkan dengan kandungan ayat-ayat Al-Qur’an dan merujuk pada pemahaman ilmiah di dalamnya. Digunakan untuk mendalami kepenulisan ilmiah seperti KTI, esai, dan sebagainya.' },
-        { n: 'Maulidin Nabi', d: 'Upaya membumikan sholawat di Universitas Negeri Malang, sekaligus wadah mengembangkan bakat dan minat di bidang banjari dan juga vokal.' },
-        { n: 'Desain Aplikasi Al-Qur’an', s: 'DAQ', d: 'Pembinaan untuk pembuatan desain, pengembangan website, dan aplikasi guna menciptakan platform yang memudahkan akses dalam pemahaman terhadap berbagai hal tentang Islam.' }],
-        e: [{ n: 'Grand Opening', d: 'Kegiatan untuk memperkenalkan sepuluh bidang pembinaan yang dapat diikuti oleh mahasiswa dan masyarakat umum.' },
-        { n: 'Wisuda Tahfidh', d: 'Apresiasi untuk mahasiswa setelah menyelesaikan target hafalan Al-Qur’an, ujian tahfidh oleh tim penguji bersanad, penyetoran hafalan mutqin, evaluasi adab dan konsistensi proses menghafal.' },
-        { n: 'MTQ Internal Pembinaan', d: 'Perlombaan internal semua bidang yang diadakan oleh departemen pembinaan UKM ASC dan diikuti oleh seluruh peserta pembinaan.' }]
+        k: 'Pembinaan', ds: 'Pusat pembinaan Al-Qur’an dengan sepuluh bidang: dari bacaan, hafalan, dan seni, hingga karya ilmiah, selawat, dan inovasi digital.',
+        b: [{ n: '<em>Tahsinil Qiro’ah</em>', d: 'Pembinaan yang berfokus pada kualitas bacaan Al-Qur’an sesuai tajwid dan makhraj. Program ini meliputi praktik intensif, bimbingan mentor berpengalaman, serta penanaman kecintaan terhadap Al-Qur’an.' },
+        { n: '<em>Tartilil Qur’an</em>', d: 'Program yang memberikan pelatihan dalam penguasaan makhraj huruf, disertai pemahaman dan praktik irama <em>murattal</em>. Peserta belajar mengatur tempo dan intonasi untuk bacaan yang merdu.' },
+        { n: '<em>Tilawatil Qur’an</em>', d: 'Pembinaan dalam penguasaan irama <em>maqamat</em> Al-Qur’an serta pembenahan kualitas suara dan intonasi untuk bacaan yang merdu dan menyentuh hati.' },
+        { n: '<em>Tahfidhil Qur’an</em>', d: 'Wadah mahasiswa penghafal Al-Qur’an dengan metode yang efektif untuk <em>ziyadah</em> dan <em>murajaah</em> (setoran harian), <em>halaqah</em> atau simaan setiap pekan, ujian, serta wisuda <em>tahfidh</em>.' },
+        { n: '<em>Fahmil Qur’an</em>', d: 'Berfokus pada penguasaan isi kandungan Al-Qur’an secara mendalam, termasuk tafsir, hadis, dan sejarah Islam.' },
+        { n: '<em>Syarhil Qur’an</em>', d: 'Berfokus pada kemampuan mahasiswa menyampaikan pesan Al-Qur’an secara kreatif dan inspiratif, meliputi pendalaman tafsir, kerja sama tim, dan integrasi seni tilawah serta dakwah.' },
+        { n: '<em>Khaththil Qur’an</em>', d: 'Seni menulis Al-Qur’an dengan indah yang mengedepankan kebenaran isi serta keindahan tulisan melalui kaligrafi, estetika, dan makna setiap ayat sebagai media menyebarkan pesan-pesan Al-Qur’an.' },
+        { n: 'Karya Tulis Ilmiah Al-Qur’an', s: 'KTIA', d: 'Karya ilmiah yang dikaitkan dengan kandungan ayat-ayat Al-Qur’an dan merujuk pada pemahaman ilmiah di dalamnya. Bidang ini digunakan untuk mendalami kepenulisan ilmiah seperti KTI, esai, dan sebagainya.' },
+        { n: '<em>Maulidun Nabi</em>', d: 'Upaya membumikan selawat di Universitas Negeri Malang, sekaligus menjadi wadah pengembangan bakat dan minat di bidang banjari dan vokal.' },
+        { n: 'Desain Aplikasi Al-Qur’an', s: 'DAQ', d: 'Pembinaan untuk pembuatan desain serta pengembangan <em>website</em> dan aplikasi guna menciptakan platform yang memudahkan akses pemahaman terhadap berbagai hal tentang Islam.' }],
+        e: [{ n: '<em>Grand Opening</em>', d: 'Kegiatan untuk memperkenalkan sepuluh bidang pembinaan yang dapat diikuti oleh mahasiswa dan masyarakat umum.' },
+        { n: 'Wisuda <em>Tahfidh</em>', d: 'Apresiasi bagi mahasiswa setelah menyelesaikan target hafalan Al-Qur’an melalui ujian <em>tahfidh</em> oleh tim penguji bersanad, penyetoran hafalan <em>mutqin</em>, serta evaluasi adab dan konsistensi proses menghafal.' },
+        { n: 'MTQ Internal Pembinaan', d: 'Perlombaan internal seluruh bidang yang diadakan oleh Departemen Pembinaan UKM ASC dan diikuti oleh semua peserta pembinaan.' }]
       },
       {
-        k: 'Kesejahteraan', ds: 'Mengurus kebutuhan internal dan usaha ASC: dari jadwal dan inventaris, penjualan produk, hingga kaligrafi dan bimbel.',
-        b: [{ n: 'Rumah Tangga', s: 'RT', d: 'Bertugas membuat jadwal piket sekretariat, khataman, dan peminjaman inventaris. Bidang RT juga bertugas menyiapkan perlengkapan pembinaan UKM ASC.' },
-        { n: 'Maliyah', d: 'Menangani penjualan produk-produk guna memperoleh profit untuk keperluan UKM ASC ke depannya.' },
-        { n: 'ASC Kaligrafi', s: 'ASC-Kal', d: 'Melayani pre order cinderamata kaligrafi dalam berbagai macam kata, hiasan, dan tema hiasan sesuai dengan kaidah kebahasaan dalam seni kaligrafi.' },
-        { n: 'After School Program Plus', s: 'ASPP', d: 'Jasa kursus bimbel sekolah SD–SMA sesuai yang diperlukan oleh para siswa yang memerlukan kursus di bidang akademik.' }],
-        e: [{ n: 'Milad UKM ASC', d: 'Acara tahunan dalam rangka memperingati Milad UKM ASC dan mengingat kembali terbentuknya UKM ASC, diisi kegiatan lomba-lomba, santunan anak yatim, dan buka bersama.' }]
+        k: 'Kesejahteraan', ds: 'Mengelola kebutuhan internal dan unit usaha ASC: mulai dari jadwal dan inventaris, penjualan produk, hingga jasa kaligrafi dan bimbingan belajar.',
+        b: [{ n: 'Rumah Tangga', s: 'RT', d: 'Bertugas menyusun jadwal piket sekretariat, khataman, dan peminjaman inventaris, serta menyiapkan perlengkapan pembinaan UKM ASC.' },
+        { n: 'Maliyah', d: 'Menangani pengelolaan dan penjualan produk usaha guna memperoleh keuntungan bagi keperluan UKM ASC.' },
+        { n: 'ASC Kaligrafi', s: 'ASC-Kal', d: 'Melayani pemesanan (<em>pre-order</em>) cenderamata kaligrafi dalam berbagai pilihan kata, ornamen, dan tema hiasan sesuai dengan kaidah kebahasaan dalam seni kaligrafi.' },
+        { n: '<em>After School Program Plus</em>', s: 'ASPP', d: 'Layanan bimbingan belajar akademik bagi siswa jenjang SD–SMA sesuai dengan kebutuhan peserta didik.' }],
+        e: [{ n: 'Milad UKM ASC', d: 'Acara tahunan dalam rangka memperingati milad sekaligus mengenang berdirinya UKM ASC yang diisi dengan perlombaan, santunan anak yatim, dan buka bersama.' }]
       },
       {
-        k: 'Syiar', ds: 'Menyebarkan dakwah dan informasi ASC lewat media dan publikasi, serta menjalin silaturahmi internal dan eksternal.',
-        b: [{ n: 'Publikasi', p: ['ASC Info', 'ASC Stream', 'ASC Web'], d: 'Wadah informasi dan kabar terbaru seputar UKM ASC, mencakup kegiatan, program, perkembangan, serta konten edukatif yang disebarluaskan melalui YouTube, Instagram, dan TikTok. Juga menghadirkan siaran langsung event besar dan dokumentasi digital yang dapat diakses kapan saja.' },
-        { n: 'Dakwah', p: ['Microblog', 'Quotes', 'Podcast', 'Reminder', 'Komik', 'TELUSUR: Telaah Ulumul Qur’an'], d: 'Sarana dakwah digital yang menyampaikan informasi, motivasi, dan wawasan islami secara menarik dan mudah dipahami, dengan pendekatan kreatif untuk meningkatkan kesadaran dan konsistensi mengamalkan ajaran Islam serta memperkuat hubungan dengan Al-Qur’an dan sunnah.' },
-        { n: 'Humas Internal', p: ['SAMAWA', 'Milad Card', 'SIASAT'], d: 'SAMAWA (Sambang Ormawa) menciptakan kebersamaan dalam satu naungan kampus. Milad Card adalah kartu ucapan ulang tahun dari seluruh keluarga ASC. SIASAT (Silaturahmi ASC Pusat) mempererat silaturahmi dengan jajaran petinggi kampus, takmir Masjid Al-Hikmah, dan seluruh masyarakat UKM ASC.' },
-        { n: 'Humas Eksternal', p: ['SiDiah', 'SULAM', 'SILUK'], d: 'SiDiah (Sinergi Media Dakwah) meningkatkan wawasan desain grafis dan videografi lewat studi banding. SULAM (Sambang Lembaga) membangun hubungan dengan komunitas dan lembaga eksternal UM. SILUK (Silaturahmi UKM) membuka peluang kolaborasi berkelanjutan dengan UKM yang relevan.' }],
+        k: 'Syiar', ds: 'Menyebarkan syiar dakwah dan informasi ASC melalui media serta publikasi, sekaligus menjalin silaturahmi internal dan eksternal.',
+        b: [{ n: 'Publikasi', p: ['ASC Info', 'ASC Stream', 'ASC Web'], d: 'Wadah informasi dan kabar terbaru seputar UKM ASC, mencakup kegiatan, program kerja, perkembangan organisasi, serta konten edukatif yang disebarluaskan melalui YouTube, Instagram, dan TikTok. Bidang ini juga menghadirkan siaran langsung berbagai <em>event</em> besar serta dokumentasi digital yang dapat diakses kapan saja.' },
+        { n: 'Dakwah', p: ['<em>Microblog</em>', '<em>Quotes</em>', '<em>Podcast</em>', '<em>Reminder</em>', 'Komik', 'TELUSUR: Telaah <em>Ulumul Qur’an</em>'], d: 'Sarana dakwah digital yang menyampaikan informasi, motivasi, dan wawasan islami secara menarik dan mudah dipahami, guna meningkatkan kesadaran serta konsistensi mengamalkan ajaran Islam dan memperkuat hubungan dengan Al-Qur’an serta sunah.' },
+        { n: 'Humas Internal', p: ['SAMAWA', '<em>Milad Card</em>', 'SIASAT'], d: 'SAMAWA (Sambang Ormawa) menciptakan kebersamaan dalam satu naungan kampus. <em>Milad Card</em> merupakan kartu ucapan ulang tahun dari seluruh keluarga besar UKM ASC. SIASAT (Silaturahmi ASC Pusat) mempererat silaturahmi dengan jajaran pimpinan kampus, takmir Masjid Al-Hikmah, dan seluruh keluarga besar UKM ASC.' },
+        { n: 'Humas Eksternal', p: ['SiDiah', 'SULAM', 'SILUK'], d: 'SiDiah (Sinergi Media Dakwah) meningkatkan wawasan desain grafis dan videografi melalui studi banding. SULAM (Sambang Lembaga) membangun hubungan dengan komunitas dan lembaga eksternal UM. SILUK (Silaturahmi UKM) membuka peluang kolaborasi berkelanjutan dengan UKM yang relevan.' }],
         e: []
       },
       {
-        k: 'LSO', ds: 'Lembaga semi otonom yang menjalankan program khusus di bawah naungan ASC.',
-        b: [{ n: 'TDI', s: 'Tafaqquh fii Diinil Islam', d: 'Mata kuliah 1 SKS bagi mahasiswa baru di Masjid Al-Hikmah UM. Selain kuliah umum, mahasiswa mengikuti Bimbingan Baca Al-Qur’an dan Bina Ibadah dengan mentor mahasiswa yang berkompetensi di bidang fiqih dan Al-Qur’an. Bidang TDI: Kurikulum, Humas, IT, Administrasi, dan Kesejahteraan.' },
-        { n: 'LSO Kampus 2', s: 'PP2', d: 'Memperkenalkan UKM ASC kepada mahasiswa Kampus 2 UM, meliputi pembinaan tahfidh dan tahsin untuk mahasiswa umum.' },
-        { n: 'LSO Kampus 3', s: 'PP3', d: 'Memperkenalkan UKM ASC kepada mahasiswa Kampus 3 UM, meliputi pembinaan Khaththil, Fahmil, Hadrah, dan Tahsinil Qiro’ah.' }],
-        e: [{ n: 'Festival Qur’ani Nasional', d: 'Event perlombaan bagi siswa SD/MI untuk menjaring anak-anak yang berkompeten di bidang Dai, Ghina, dan Tartil.' },
-        { n: 'Gathering ASC PP3', d: 'Kegiatan perkenalan UKM ASC kepada mahasiswa Kampus 3 UM.' },
-        { n: 'Open House PP2', d: 'Kegiatan perkenalan UKM ASC kepada mahasiswa Kampus 2 UM.' },
-        { n: 'Grand Opening TDI', d: 'Pembukaan program Tafaqquh fii Diinil Islam bagi mahasiswa baru.' },
-        { n: 'Pelatihan Pengajar Mentor TDI', d: 'Pelatihan pengajar guna mempersiapkan para mentor pada kegiatan mentoring.' },
-        { n: 'Refleksi dan Evaluasi TDI', d: 'Dilakukan pada akhir periode mentoring sebagai evaluasi para mentor selama satu semester mentoring mahasiswa.' }]
+        k: 'LSO', ds: 'Lembaga semiotonom yang menjalankan program khusus di bawah naungan UKM ASC.',
+        b: [{ n: 'TDI', s: '<em>Tafaqquh fii Diinil Islam</em>', d: 'Program pendampingan mata kuliah wajib 1 SKS bagi mahasiswa baru di Masjid Al-Hikmah UM. Selain kuliah umum, mahasiswa mengikuti bimbingan baca Al-Qur’an dan bina ibadah bersama mentor mahasiswa yang kompeten di bidang fikih dan Al-Qur’an. Bidang TDI meliputi Kurikulum, Humas, IT, Administrasi, dan Kesejahteraan.' },
+        { n: 'LSO Kampus 2', s: 'PP2', d: 'Memperkenalkan UKM ASC kepada mahasiswa Kampus 2 UM melalui pembinaan <em>tahfidh</em> dan <em>tahsin</em> bagi mahasiswa umum.' },
+        { n: 'LSO Kampus 3', s: 'PP3', d: 'Memperkenalkan UKM ASC kepada mahasiswa Kampus 3 UM melalui pembinaan <em>Khaththil Qur’an</em>, <em>Fahmil Qur’an</em>, hadrah, dan <em>Tahsinil Qiro’ah</em>.' }],
+        e: [{ n: 'Festival Qur’ani Nasional', d: 'Ajang perlombaan bagi siswa SD/MI untuk menjaring peserta didik yang kompeten di bidang dai, <em>ghina</em>, dan tartil.' },
+        { n: '<em>Gathering</em> ASC PP3', d: 'Kegiatan perkenalan UKM ASC kepada mahasiswa Kampus 3 UM.' },
+        { n: '<em>Open House</em> PP2', d: 'Kegiatan perkenalan UKM ASC kepada mahasiswa Kampus 2 UM.' },
+        { n: '<em>Grand Opening</em> TDI', d: 'Pembukaan program <em>Tafaqquh fii Diinil Islam</em> bagi mahasiswa baru.' },
+        { n: 'Pelatihan Pengajar Mentor TDI', d: 'Pelatihan pengajar guna mempersiapkan para mentor pada kegiatan pendampingan (<em>mentoring</em>).' },
+        { n: 'Refleksi dan Evaluasi TDI', d: 'Evaluasi akhir periode bagi para mentor setelah menjalani satu semester pendampingan (<em>mentoring</em>) mahasiswa.' }]
       }
     ];
     /* =============================================================================== */
@@ -914,7 +921,7 @@
         '<div><span class="st-lb st-it">' + (i < 4 ? 'Bidang' : 'Lembaga') + '</span><div class="st-grid">' +
         d.b.map(function (b) { return '<div class="st-chip st-it" tabindex="0">' + esc(b.n) + (b.s ? '<small>' + esc(b.s) + '</small>' : '') + '<p class="st-cd">' + esc(b.d || '') + '</p></div>'; }).join('') + '</div>' +
         '<div class="st-dt"></div>' +
-        (d.e.length ? '<span class="st-lb st-it">Event</span><div class="st-pills">' + d.e.map(function (x) { return '<span class="st-pill st-it" tabindex="0">' + esc(x.n) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+        (d.e.length ? '<span class="st-lb st-it"><em>Event</em></span><div class="st-pills">' + d.e.map(function (x) { return '<span class="st-pill st-it" tabindex="0">' + esc(x.n) + '</span>'; }).join('') + '</div>' : '') + '</div>';
       scWrap.appendChild(s);
       var chips = [].slice.call(s.querySelectorAll('.st-chip')), pills = [].slice.call(s.querySelectorAll('.st-pill'));
       scs.push({ el: s, i: i, it: [].slice.call(s.querySelectorAll('.st-it')), dt: s.querySelector('.st-dt'), items: items, nb: d.b.length, n: items.length, chips: chips, all: chips.concat(pills), cur: -1, act: -2, lb: i < 4 ? 'Bidang' : 'Lembaga' });
@@ -960,7 +967,7 @@
 
     function card(s, a) {
       var it = s.items[a];
-      s.dt.innerHTML = '<div class="st-dk"><span>' + (it.ev ? 'Event' : s.lb) + '</span><span>' + pad(a + 1) + ' / ' + pad(s.n) + '</span></div>' +
+      s.dt.innerHTML = '<div class="st-dk"><span>' + (it.ev ? '<em>Event</em>' : s.lb) + '</span><span>' + pad(a + 1) + ' / ' + pad(s.n) + '</span></div>' +
         (it.img ? '<div class="st-ph" style="background-image:url(\'' + it.img + '\')"></div>' : '') + '<h4>' + esc(it.n) + (it.s ? ' · ' + esc(it.s) : '') + '</h4>' + (it.d ? '<p>' + esc(it.d) + '</p>' : '') +
         (it.p ? '<div class="st-tg">' + it.p.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '');
     }

@@ -28,7 +28,7 @@ Cara pakai di WordPress (Elementor / Divi):
 
   #asc-vm {
     position: relative !important;
-    height: 1300vh !important;
+    height: 1010vh !important;
     width: 100% !important;
     overflow: visible !important;
     background: #f6f5f0;
@@ -89,6 +89,7 @@ Cara pakai di WordPress (Elementor / Divi):
   #asc-vm .vm-s {
     position: absolute;
     inset: 0;
+    isolation: isolate;
     container-type: size;
     overflow: hidden;
     background: var(--bg);
@@ -147,6 +148,11 @@ Cara pakai di WordPress (Elementor / Divi):
     text-align: center;
   }
 
+  #asc-vm .vm-h,
+  #asc-vm .vm-h .w {
+    color: var(--fg) !important;
+  }
+
   #asc-vm .vm-h {
     font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
     font-weight: 800;
@@ -160,8 +166,9 @@ Cara pakai di WordPress (Elementor / Divi):
     font-size: 6.2cqw;
   }
 
-  #asc-vm .vm-h.o {
-    color: transparent;
+  #asc-vm .vm-h.o,
+  #asc-vm .vm-h.o .w {
+    color: transparent !important;
     -webkit-text-stroke: .16cqw var(--fg);
   }
 
@@ -187,7 +194,7 @@ Cara pakai di WordPress (Elementor / Divi):
     padding: .5cqw 1.1cqw;
     border-radius: 6px;
     background: var(--fg);
-    color: var(--bg);
+    color: var(--bg) !important;
   }
 
   #asc-vm .vm-p {
@@ -196,6 +203,7 @@ Cara pakai di WordPress (Elementor / Divi):
     font-size: 2.15cqw;
     line-height: 1.62;
     font-weight: 500;
+    color: var(--fg) !important;
   }
 
   /* Hantu angka / kata */
@@ -472,7 +480,7 @@ Cara pakai di WordPress (Elementor / Divi):
   #asc-vm .vm-hud {
     position: absolute;
     inset: 0;
-    z-index: 10;
+    z-index: 50;
     pointer-events: none;
     color: var(--hl);
     transition: color .3s;
@@ -519,7 +527,7 @@ Cara pakai di WordPress (Elementor / Divi):
     letter-spacing: 0.01em;
     text-transform: none;
     background: var(--cb);
-    color: var(--cf);
+    color: var(--cf) !important;
     transition: background .3s, color .3s;
   }
 
@@ -564,6 +572,7 @@ Cara pakai di WordPress (Elementor / Divi):
       width: min(94vw, calc((100svh - 40px - var(--asc-hh, 0px))*16/9));
       border-radius: 16px;
     }
+
     #asc-vm .vm-txt {
       left: 5cqw;
       right: 5cqw;
@@ -803,9 +812,17 @@ Cara pakai di WordPress (Elementor / Divi):
   }
 
   /* Scoped overflow: visible agar position: sticky di container induk berfungsi */
+  #asc-vm .vm-txt.ctr .vm-p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #asc-vm em {
+    font-style: italic;
+  }
 </style>
 
-<section id="asc-vm" aria-label="Visi dan Misi UKM ASC">
+<section id="asc-vm" aria-label="Visi dan Misi UKM Al-Qur’an Study Club">
   <span id="asc-visi-misi" style="position:relative;top:-90px;display:block;visibility:hidden;height:0;width:0;"></span>
   <div class="vm-pin">
     <div class="vm-frame" data-theme="dark">
@@ -823,59 +840,35 @@ Cara pakai di WordPress (Elementor / Divi):
       <div class="vm-s split" data-theme="sky" data-w="85">
         <div class="gh l">01</div>
         <div class="vm-txt"><span class="k">Visi</span>
-          <h3 class="vm-h">Mencetak generasi rabbani</h3>
+          <h3 class="vm-h">Mencetak Generasi Rabbani</h3>
         </div>
       </div>
 
       <!-- 2 · visi lanjutan -->
-      <div class="vm-s" data-theme="light" data-w="85">
+      <div class="vm-s" data-theme="light" data-w="105">
         <div class="dg"></div>
         <div class="vm-txt ctr">
           <h3 class="vm-h o">Berjiwa</h3>
           <div class="ln"><span class="band"></span>
-            <h3 class="vm-h">Qur’ani</h3>
+            <h3 class="vm-h">Qur’ani.</h3>
           </div>
         </div>
       </div>
 
-      <!-- 3 · makna generasi rabbani -->
-      <div class="vm-s" data-theme="dark" data-w="140">
-        <div class="rg"><i style="--t:.16;width:100%;height:100%"><em>Iman</em></i><i
-            style="--t:.28;width:66%;height:66%"><em>Islam</em></i><i
-            style="--t:.40;width:32%;height:32%"><em>Ihsan</em></i></div>
-        <div class="vm-txt w50 low"><span class="k">Makna visi</span>
-          <h3 class="vm-h sm">Generasi Rabbani</h3>
-          <p class="vm-p">Generasi yang menjunjung tinggi nilai-nilai ketuhanan, mencakup iman, Islam, dan ihsan.</p>
-        </div>
-      </div>
-
-      <!-- 4 · makna berjiwa qur'ani -->
-      <div class="vm-s" data-theme="light" data-w="150">
-        <div class="dg"></div>
-        <div class="vm-txt"><span class="k">Makna visi</span>
-          <h3 class="vm-h sm">Berjiwa Qur’ani</h3>
-          <p class="vm-p">Menjadikan al-Qur’an sebagai pedoman dalam setiap tindakan, meliputi kegiatan membaca,
-            memahami, dan mengamalkan nilai-nilai al-Qur’an.</p>
-          <div class="fl"><span class="ch">Membaca</span><span class="ar">→</span><span class="ch">Memahami</span><span
-              class="ar">→</span><span class="ch">Mengamalkan</span></div>
-          <p class="nt">Berjiwa Qur’ani merupakan esensi dari generasi Rabbani, bukan istilah yang bertentangan.</p>
-        </div>
-      </div>
-
-      <!-- 5 · pengantar misi -->
+      <!-- 3 · pengantar misi -->
       <div class="vm-s" data-theme="sky" data-w="70">
         <div class="gh">02</div>
         <div class="vm-txt ctr">
-          <h3 class="vm-h">Empat langkah</h3>
-          <h3 class="vm-h o">misi kami</h3>
+          <h3 class="vm-h">Misi</h3>
+          <h3 class="vm-h sm o">UKM Al-Qur’an Study Club</h3>
         </div>
       </div>
 
-      <!-- 6-9 · misi -->
+      <!-- 4-7 · misi -->
       <div class="vm-s" data-theme="blue" data-w="120">
         <div class="gh">01</div>
         <div class="vm-txt"><span class="k">Misi 01 / 04</span>
-          <h3 class="vm-h sm">Lembaga profesional</h3>
+          <h3 class="vm-h sm">Lembaga Profesional</h3>
           <p class="vm-p">Mewujudkan lembaga profesional dalam pengajaran dan penanaman nilai-nilai Al-Qur’an berbasis
             mahasiswa.</p>
           <div class="pg"><i class="on"></i><i></i><i></i><i></i></div>
@@ -885,7 +878,7 @@ Cara pakai di WordPress (Elementor / Divi):
         <div class="gh">02</div>
         <div class="dg"></div>
         <div class="vm-txt"><span class="k">Misi 02 / 04</span>
-          <h3 class="vm-h sm">Wadah bakat & minat</h3>
+          <h3 class="vm-h sm">Wadah Bakat dan Minat</h3>
           <p class="vm-p">Menjadi lembaga yang mewadahi dan memfasilitasi bakat dan minat mahasiswa dalam hal
             ke-Al-Qur’an-an.</p>
           <div class="pg"><i class="on"></i><i class="on"></i><i></i><i></i></div>
@@ -894,7 +887,7 @@ Cara pakai di WordPress (Elementor / Divi):
       <div class="vm-s" data-theme="dark" data-w="120">
         <div class="gh">03</div>
         <div class="vm-txt"><span class="k">Misi 03 / 04</span>
-          <h3 class="vm-h sm">Perekat umat</h3>
+          <h3 class="vm-h sm">Perekat Umat</h3>
           <p class="vm-p">Menjadi perekat umat yang berdiri di atas dan untuk semua golongan.</p>
           <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
         </div>
@@ -902,18 +895,18 @@ Cara pakai di WordPress (Elementor / Divi):
       <div class="vm-s" data-theme="blue" data-w="120">
         <div class="gh">04</div>
         <div class="vm-txt"><span class="k">Misi 04 / 04</span>
-          <h3 class="vm-h sm">Jalin kerja sama</h3>
+          <h3 class="vm-h sm">Menjalin Kerja Sama</h3>
           <p class="vm-p">Menjalin kerja sama dengan organisasi lain dalam rangka memperluas jaringan dan memaksimalkan
             program kerja.</p>
           <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
         </div>
       </div>
 
-      <!-- 10 · penutup -->
+      <!-- 8 · penutup -->
       <div class="vm-s" data-theme="dark" data-w="100">
         <div class="vm-txt" style="top:36%">
-          <h3 class="vm-h sm">Generasi rabbani</h3>
-          <h3 class="vm-h sm o">berjiwa qur’ani</h3>
+          <h3 class="vm-h sm">Generasi Rabbani</h3>
+          <h3 class="vm-h sm o">Berjiwa Qur’ani.</h3>
         </div>
         <div class="wv"></div>
       </div>
@@ -921,8 +914,8 @@ Cara pakai di WordPress (Elementor / Divi):
       <!-- HUD -->
       <div class="vm-hud" aria-hidden="true">
         <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-        <span class="chip tl">Visi &amp; Misi · UKM ASC UM</span>
-        <span class="chip tr" id="vmTime">01 / 11</span>
+        <span class="chip tl">Visi dan Misi · UKM ASC UM</span>
+        <span class="chip tr" id="vmTime">01 / 09</span>
         <span class="chip bl" id="vmBar">Pembuka</span>
         <span class="dots"><b class="on"></b><b></b><b></b><b></b></span>
       </div>
@@ -977,11 +970,12 @@ Cara pakai di WordPress (Elementor / Divi):
     var tEl = document.getElementById('vmTime'), bEl = document.getElementById('vmBar'), dots = [].slice.call(root.querySelectorAll('.dots b'));
 
     /* Kumpulkan unit animasi tiap adegan (urut sesuai dokumen): label, kata judul, paragraf, penanda */
-    scenes.forEach(function (s) {
+    scenes.forEach(function (s, idx) {
+      s.style.zIndex = String(idx + 1);
       var u = [];
       [].forEach.call(s.querySelectorAll('.k,.vm-h,.vm-p,.nt,.ch,.ar,.pg'), function (e) {
         if (e.classList.contains('vm-h')) {
-          e.innerHTML = e.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w.replace(/&/g, '&') + '</span>'; }).join(' ');
+          e.innerHTML = e.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w.replace(/&/g, '&amp;') + '</span>'; }).join(' ');
           u = u.concat([].slice.call(e.children));
         } else u.push(e);
       });
@@ -1021,35 +1015,33 @@ Cara pakai di WordPress (Elementor / Divi):
 
     var SCENE_LABELS = [
       'Pembuka',
-      'Visi · Generasi Rabbani',
+      'Visi · Mencetak Generasi Rabbani',
       'Visi · Berjiwa Qur’ani',
-      'Makna · Generasi Rabbani',
-      'Makna · Berjiwa Qur’ani',
-      'Empat Langkah Misi',
+      'Misi · UKM Al-Qur’an Study Club',
       'Misi 01 · Lembaga Profesional',
-      'Misi 02 · Wadah Bakat & Minat',
+      'Misi 02 · Wadah Bakat dan Minat',
       'Misi 03 · Perekat Umat',
-      'Misi 04 · Jalin Kerja Sama',
+      'Misi 04 · Menjalin Kerja Sama',
       'Penutup'
     ];
-    var SCENE_GROUP = [0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3];
+    var SCENE_GROUP = [0, 1, 1, 2, 2, 2, 2, 2, 3];
 
     function render(y) {
       var theme = 'dark', activeIdx = 0;
       scenes.forEach(function (s, i) {
         var lp = y - s._st, clip = 'none', vis = true;
-        if (i > 0) { var r = ease(clamp(lp / (22 * U))); clip = r >= 1 ? 'none' : wipe(i, r); vis = lp > 0; }
-        if (y > s._st + s._ln + 22 * U) vis = false; /* tertutup adegan berikutnya */
+        if (i > 0) { var r = ease(clamp(lp / (12 * U))); clip = r >= 1 ? 'none' : wipe(i, r); vis = lp > 0; }
+        if (y > s._st + s._ln + 14 * U) vis = false; /* tertutup adegan berikutnya */
         s.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
         s.style.clipPath = clip;
         var L = clamp(lp / s._ln); s.style.setProperty('--lp', L.toFixed(4));
-        if (lp > 10 * U) { theme = s.dataset.theme; activeIdx = i; }
+        if (lp > 8 * U) { theme = s.dataset.theme; activeIdx = i; }
         if (s.classList.contains('split')) s.style.setProperty('--sp', (36 + ease(clamp((lp - 8 * U) / (60 * U))) * 30).toFixed(2) + '%');
 
         /* unit muncul berurutan, lalu bertahan agar sempat dibaca */
-        var u = s._u, m = u.length, base = i ? 12 * U : 2 * U;
+        var u = s._u, m = u.length, base = 8 * U;
         for (var k = 0; k < m; k++) {
-          var v = clamp((lp - (base + k * 2.4 * U)) / (7 * U)), el = u[k];
+          var v = i === 0 ? 1 : clamp((lp - (base + k * 1.6 * U)) / (4.5 * U)), el = u[k];
           if (el._v === v) continue;
           el._v = v;
           el.style.opacity = v.toFixed(3);
@@ -1133,7 +1125,7 @@ Cara pakai di WordPress (Elementor / Divi):
           geom();
           target = cur = read();
           render(cur);
-          try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+          try { window.dispatchEvent(new Event('resize')); } catch (e) { }
         }, ms);
       });
       return true;

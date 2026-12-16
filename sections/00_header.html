@@ -541,6 +541,10 @@
     margin: 0 0 9px;
   }
 
+  #ascZoomHint em {
+    font-style: italic;
+  }
+
   #ascZoomHint .asc-zh-keys {
     display: flex;
     flex-wrap: wrap;
@@ -635,7 +639,7 @@
     <a href="#top" class="asc-brand">
       <div class="asc-brand-logo">ASC<span>.</span></div>
       <div class="asc-brand-sep" aria-hidden="true"></div>
-      <div class="asc-brand-sub">Al-Qur'an<br />Study Club UM</div>
+      <div class="asc-brand-sub">Al-Qur’an<br />Study Club UM</div>
     </a>
 
     <nav class="asc-nav" aria-label="Navigasi Utama">
@@ -685,14 +689,14 @@
   <div class="asc-scroll-line" id="ascScrollLine" aria-hidden="true"></div>
 </header>
 
-<aside id="ascZoomHint" aria-label="Tips skala tampilan browser">
+<aside id="ascZoomHint" aria-label="Kiat skala tampilan peramban">
   <div class="asc-zh-card" role="status" aria-live="polite">
     <div class="asc-zh-head">
       <span class="asc-zh-badge"><i class="asc-zh-dot" aria-hidden="true"></i>Sesuaikan Skala Layar</span>
-      <button type="button" class="asc-zh-close" id="ascZhClose" aria-label="Perkecil tips"
+      <button type="button" class="asc-zh-close" id="ascZhClose" aria-label="Tutup panduan"
         title="Sembunyikan">✕</button>
     </div>
-    <p class="asc-zh-text">Tampilan terasa kurang rapi atau terpotong? Atur zoom browser agar lebih pas:</p>
+    <p class="asc-zh-text">Tampilan terasa kurang rapi atau terpotong? Atur <em> zoom</em> agar tidak rusak:</p>
     <div class="asc-zh-keys">
       <span class="asc-zh-combo"><kbd class="asc-kbd">Ctrl</kbd>+<kbd class="asc-kbd">−</kbd> Perkecil</span>
       <span aria-hidden="true" style="color:rgba(9,19,28,.28);">·</span>
@@ -700,9 +704,9 @@
     </div>
   </div>
   <button type="button" class="asc-zh-pill" id="ascZhPill"
-    title="Klik untuk panduan menyesuaikan skala layar (Ctrl - / Ctrl +)">
+    title="Klik untuk panduan menyesuaikan skala layar (Ctrl − / Ctrl +)">
     <i class="asc-zh-dot" aria-hidden="true"></i>
-    <span>Klik disini bila tampilan kurang pas</span>
+    <span>Klik di sini bila tampilan kurang pas</span>
   </button>
 </aside>
 

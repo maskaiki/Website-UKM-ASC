@@ -69,23 +69,24 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(var(--asc-hh, 76px) + clamp(10px, 2vh, 22px));
+    top: calc(var(--asc-hh, 76px) + clamp(8px, 1.4vh, 14px));
     text-align: center;
     padding: 0 20px;
     z-index: 5;
+    pointer-events: none;
   }
 
   #asc-pb .pb-title {
     font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
-    font-size: clamp(24px, 3.2vw, 42px);
+    font-size: clamp(22px, 2.75vw, 38px);
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: -.035em;
     color: var(--ink);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     margin: 0;
   }
 
@@ -96,7 +97,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 
   #asc-pb .pb-title-um {
     display: block;
-    font-size: clamp(15px, 1.6vw, 21px);
+    font-size: clamp(14px, 1.45vw, 19px);
     font-weight: 700;
     letter-spacing: -0.015em;
     color: #0d5c3f;
@@ -105,8 +106,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   #asc-pb .pb-uline {
     display: block;
     width: min(36vw, 280px);
-    height: 12px;
-    margin: 4px auto 0;
+    height: 10px;
+    margin: 2px auto 0;
     overflow: visible;
   }
 
@@ -119,19 +120,20 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   }
 
   #asc-pb .pb-sub {
-    margin: 8px auto 0;
+    margin: 5px auto 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: #273545;
     background: rgba(255, 255, 255, 0.90);
     border: 1px solid rgba(9, 19, 28, 0.10);
-    padding: 5px 14px;
+    padding: 4px 12px;
     border-radius: 999px;
     box-shadow: 0 4px 12px rgba(9, 19, 28, 0.05);
+    pointer-events: auto;
   }
 
   #asc-pb .pb-sub a {
@@ -157,12 +159,12 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   #asc-pb .pb-track {
     position: absolute;
     left: 0;
-    top: clamp(175px, 24vh, 220px);
+    top: clamp(205px, 26vh, 240px);
     display: flex;
     gap: 24px;
     padding: 0 4vw;
     will-change: transform;
-    z-index: 2;
+    z-index: 4;
   }
 
   #asc-pb .pb-card {
@@ -209,10 +211,10 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     z-index: 2;
     pointer-events: none;
     background: linear-gradient(180deg,
-      rgba(6, 19, 30, 0.56) 0%,
-      rgba(6, 19, 30, 0) 36%,
-      rgba(6, 19, 30, 0) 62%,
-      rgba(6, 19, 30, 0.84) 100%);
+        rgba(6, 19, 30, 0.56) 0%,
+        rgba(6, 19, 30, 0) 36%,
+        rgba(6, 19, 30, 0) 62%,
+        rgba(6, 19, 30, 0.84) 100%);
   }
 
   #asc-pb .pb-img.pb-ph {
@@ -266,8 +268,9 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   }
 
   #asc-pb .pb-badge {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1.35;
     background: rgba(9, 31, 23, 0.72);
     border: 1px solid rgba(246, 245, 240, 0.28);
     backdrop-filter: blur(6px);
@@ -280,6 +283,9 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   }
 
   #asc-pb .pb-ig-pill {
+    position: relative;
+    z-index: 8;
+    pointer-events: auto;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -373,21 +379,23 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   }
 
   #asc-pb .pb-pts li {
+    position: relative;
+    display: block;
+    padding-left: 15px;
     font-size: 12.5px;
     line-height: 1.45;
     color: #374759;
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
   }
 
   #asc-pb .pb-pts li::before {
     content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
     color: #0d5c3f;
     font-weight: 800;
     font-size: 14px;
-    line-height: 1.2;
-    flex-shrink: 0;
+    line-height: 1.3;
   }
 
   #asc-pb .pb-row {
@@ -432,10 +440,11 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     bottom: 2.2vh;
     transform: translateX(-50%);
     width: min(320px, 70vw);
-    z-index: 5;
+    z-index: 6;
+    pointer-events: none;
     text-align: center;
     background: #ffffff;
-    padding: 8px 18px 10px;
+    padding: 7px 16px 8px;
     border-radius: 8px;
     border: 1px solid rgba(9, 19, 28, 0.12);
   }
@@ -444,7 +453,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     font-size: 14px;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -503,7 +512,35 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 
   /* Beri ruang dinamis untuk header yang menempel di atas */
   #asc-pb .pb-head {
-    top: max(11vh, calc(var(--asc-hh, 0px) + 18px));
+    top: calc(var(--asc-hh, 0px) + clamp(8px, 1.4vh, 14px));
+  }
+
+  @media (min-width: 641px) and (max-height: 820px) {
+    #asc-pb .pb-img {
+      aspect-ratio: 16 / 8;
+    }
+
+    #asc-pb .pb-card {
+      padding: 12px 12px 14px;
+    }
+
+    #asc-pb .pb-card h3 {
+      margin: 9px 4px 5px;
+    }
+
+    #asc-pb .pb-sched-box {
+      margin: 0 4px 8px;
+      padding: 6px 9px;
+    }
+
+    #asc-pb .pb-pts {
+      margin: 0 4px 10px;
+      gap: 4px;
+    }
+
+    #asc-pb .pb-prog {
+      bottom: 10px;
+    }
   }
 
   /* Tablet (641px - 1024px) */
@@ -587,6 +624,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       overflow: hidden;
     }
   }
+
   /* Fix wrapper transform agar modal fixed tidak terjebak di section Divi */
   .et_pb_section:has(#pbModal),
   .et_pb_section:has(#pbModal) .et_pb_row,
@@ -660,8 +698,13 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   }
 
   @keyframes pbModalIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   #pbModal .pb-modal-dialog {
@@ -734,8 +777,13 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     transform: translateY(-50%) scale(1.06);
   }
 
-  #pbModal .pb-modal-prev { left: 12px; }
-  #pbModal .pb-modal-next { right: 12px; }
+  #pbModal .pb-modal-prev {
+    left: 12px;
+  }
+
+  #pbModal .pb-modal-next {
+    right: 12px;
+  }
 
   #pbModal .pb-modal-body {
     padding: 22px 24px;
@@ -847,9 +895,9 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   }
 
   #pbModal .pb-modal-bullets li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    position: relative;
+    display: block;
+    padding-left: 16px;
     font-size: 13px;
     line-height: 1.5;
     color: #374759;
@@ -857,11 +905,13 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 
   #pbModal .pb-modal-bullets li::before {
     content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
     color: #0d5c3f;
     font-weight: 800;
     font-size: 15px;
-    line-height: 1.2;
-    flex-shrink: 0;
+    line-height: 1.3;
   }
 
   #pbModal .pb-modal-cta {
@@ -900,9 +950,14 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       padding: 18px;
     }
   }
+
+  #asc-pb em,
+  #pbModal em {
+    font-style: italic;
+  }
 </style>
 
-<section id="asc-pb" aria-label="10 Bidang Pembinaan UKM ASC">
+<section id="asc-pb" aria-label="10 Bidang Pembinaan UKM Al-Qur’an Study Club">
   <span id="asc-pembinaan" style="position:relative;top:-90px;display:block;visibility:hidden;height:0;width:0;"></span>
   <div class="pb-stage">
     <div class="pb-wash"></div>
@@ -915,7 +970,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         </svg>
       </h2>
       <p class="pb-sub">
-        <span class="pb-sub-part">Part of <a href="https://instagram.com/ukm_asc_um" target="_blank"
+        <span class="pb-sub-part"><em>Part of</em> <a href="https://instagram.com/ukm_asc_um" target="_blank"
             rel="noopener noreferrer">@ukm_asc_um</a></span>
         <span class="pb-sub-dot">·</span>
         <a class="pb-sub-ig" href="https://instagram.com/pembinaan_ukmascum" target="_blank" rel="noopener noreferrer"
@@ -943,8 +998,10 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     <div class="pb-modal-media">
       <img id="pbModalImg" alt="Foto Pembinaan UKM ASC UM" />
       <span class="pb-modal-counter" id="pbModalCounter">01 / 10</span>
-      <button type="button" class="pb-modal-nav pb-modal-prev" id="pbModalPrev" aria-label="Bidang sebelumnya">‹</button>
-      <button type="button" class="pb-modal-nav pb-modal-next" id="pbModalNext" aria-label="Bidang berikutnya">›</button>
+      <button type="button" class="pb-modal-nav pb-modal-prev" id="pbModalPrev"
+        aria-label="Bidang sebelumnya">‹</button>
+      <button type="button" class="pb-modal-nav pb-modal-next" id="pbModalNext"
+        aria-label="Bidang berikutnya">›</button>
     </div>
     <div class="pb-modal-body">
       <div>
@@ -953,7 +1010,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
             <span class="pb-modal-cat" id="pbModalCat"></span>
             <a class="pb-modal-ig" id="pbModalIg" href="#" target="_blank" rel="noopener noreferrer"></a>
           </div>
-          <button type="button" class="pb-modal-close" id="pbModalClose" aria-label="Tutup popup foto">✕</button>
+          <button type="button" class="pb-modal-close" id="pbModalClose" aria-label="Tutup jendela foto">✕</button>
         </div>
         <h3 class="pb-modal-title" id="pbModalTitle"></h3>
         <p class="pb-modal-focus" id="pbModalFocus"></p>
@@ -1015,9 +1072,9 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
        ======================================================================================================== */
     var DATA = [
       {
-        t: "Tartilil Qur’an",
-        cat: "Nagham Murottal",
-        focus: "Irama Murottal & Adab Membaca",
+        t: "<em>Tartilil Qur’an</em>",
+        cat: "<em>Nagham Murottal</em>",
+        focus: "Irama <em>Murottal</em> &amp; Adab Membaca",
         ig: "@tartil_asc_um_",
         igUrl: "https://instagram.com/tartil_asc_um_",
         schedule: "Selasa · 16.00–17.00 WIB",
@@ -1026,36 +1083,36 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         imgPos: "center 82%",
         bullets: [
           "Mempelajari bacaan Al-Qur’an secara tartil dan benar",
-          "Mengenal dan mempraktikkan nagham murottal",
+          "Mengenal dan mempraktikkan <em>nagham murottal</em>",
           "Meningkatkan kualitas bacaan dengan adab dan konsistensi"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSfUwf13SGWPumaK6l_VJvOmr7XOGnztw6hUO-QBrW2qQUpdAQ/viewform"
       },
       {
-        t: "Tahfidhil Qur’an",
-        cat: "Hafalan Al-Qur'an",
-        focus: "Ziyadah, Muroja’ah & Tasmi’",
+        t: "<em>Tahfidhil Qur’an</em>",
+        cat: "Hafalan Al-Qur’an",
+        focus: "<em>Ziyadah</em>, <em>Muroja’ah</em>, &amp; <em>Tasmi’</em>",
         ig: "@tahfidh_asc_um",
         igUrl: "https://instagram.com/tahfidh_asc_um",
-        schedule: "Senin—Kamis · 12.10—13.10 WIB",
+        schedule: "Senin–Kamis · 12.10–13.10 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
         driveId: "1mSAEOWvtm97rWeYMehuFCG4qWvPYeVqo",
         imgPos: "center 55%",
         bullets: [
           "Menambah dan menjaga hafalan Al-Qur’an",
-          "Membiasakan muroja’ah secara rutin dan terarah",
+          "Membiasakan <em>muroja’ah</em> secara rutin dan terarah",
           "Berproses bersama dalam lingkungan yang mendukung dan Qur’ani"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSdOyVtsq5zhktBtpg9vv2qrN4TaTdJ4kbxnQx58GFhf-NwzuA/viewform"
       },
       {
-        t: "Tahsinil Qiro’ah",
-        cat: "Makhraj & Tajwid",
-        focus: "Ketepatan Tajwid & Kelancaran",
+        t: "<em>Tahsinil Qiro’ah</em>",
+        cat: "Makhraj &amp; Tajwid",
+        focus: "Ketepatan Tajwid &amp; Kelancaran",
         ig: "@tahsin_asc_um",
         igUrl: "https://instagram.com/tahsin_asc_um",
-        schedule: "Selasa & Kamis · 15.45–17.00 WIB",
-        loc: "Masjid Al-Hikmah lt. 1 & 2 UM",
+        schedule: "Selasa &amp; Kamis · 15.45–17.00 WIB",
+        loc: "Masjid Al-Hikmah lt. 1 &amp; 2 UM",
         driveId: "111HeTf5vRkYEoCE8MmVbsYY--IbB2oC-",
         imgPos: "center 50%",
         bullets: [
@@ -1066,9 +1123,9 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         link: "https://docs.google.com/forms/d/e/1FAIpQLSfLxd9YPumbvT4InBpijLwiIO3oMyCzenX4SrorLKfR4lxuJA/viewform"
       },
       {
-        t: "Maulidun Nabi",
-        cat: "Seni Shalawat",
-        focus: "Terbang, Olah Vokal & Rowi",
+        t: "<em>Maulidun Nabi</em>",
+        cat: "Seni Selawat",
+        focus: "Terbang, Olah Vokal, &amp; <em>Rowi</em>",
         ig: "@ululmusthofa_um",
         igUrl: "https://instagram.com/ululmusthofa_um",
         schedule: "Rabu · 15.30–17.00 WIB",
@@ -1078,14 +1135,14 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         bullets: [
           "Mempelajari teknik dasar dan lanjutan terbang",
           "Melatih vokal, nada, dan kekompakan tim hadrah",
-          "Mempelajari pembacaan rowi dengan nada dan pelafalan sesuai"
+          "Mempelajari pembacaan <em>rowi</em> dengan nada dan pelafalan yang sesuai"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSdqpdRJfGqxKITk1tQdXteDf8HVkjIXH3VEpEAdalxdc1lBfA/viewform"
       },
       {
-        t: "Syarhil Qur’an",
-        cat: "Orasi & Dakwah",
-        focus: "Public Speaking & Syiar Qur'ani",
+        t: "<em>Syarhil Qur’an</em>",
+        cat: "Orasi &amp; Dakwah",
+        focus: "<em>Public Speaking</em> &amp; Syiar Qur’ani",
         ig: "@syarhil_asc_um",
         igUrl: "https://instagram.com/syarhil_asc_um",
         schedule: "Terjadwal Rutin · Sesi Tim",
@@ -1094,15 +1151,15 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         imgPos: "center 90%",
         bullets: [
           "Mempersiapkan diri menjadi generasi mumpuni dan siap berkompetisi",
-          "Mengembangkan kemampuan syarhil, dakwah, dan public speaking",
-          "Belajar menyampaikan nilai-nilai Al-Qur'an dengan runtut dan komunikatif"
+          "Mengembangkan kemampuan <em>syarhil</em>, dakwah, dan <em>public speaking</em>",
+          "Belajar menyampaikan nilai-nilai Al-Qur’an dengan runtut dan komunikatif"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSdSA0MdrLWBqHDpk5mwBpKfVlwvHyUTxjZdsgXHGGg3PHQEcQ/viewform"
       },
       {
-        t: "Khaththil Qur’an",
+        t: "<em>Khaththil Qur’an</em>",
         cat: "Seni Kaligrafi",
-        focus: "Kaidah Khath, Estetika & Karya",
+        focus: "Kaidah <em>Khath</em>, Estetika, &amp; Karya",
         ig: "@khath_asc_um",
         igUrl: "https://instagram.com/khath_asc_um",
         schedule: "Sabtu · 13.00–16.00 WIB",
@@ -1112,14 +1169,14 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         bullets: [
           "Mempelajari kaidah penulisan kaligrafi yang baik dan benar",
           "Melatih ketelitian, estetika, dan konsistensi dalam berkarya",
-          "Mengembangkan kemampuan seni khath secara terarah dan berkelanjutan"
+          "Mengembangkan kemampuan seni <em>khath</em> secara terarah dan berkelanjutan"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSdMYznBRm-wYK2H19639H5OUFPW2tpBUihskeTUUYqw_O_LsQ/viewform"
       },
       {
-        t: "Tilawatil Qur’an",
-        cat: "Seni Maqamat",
-        focus: "Nagham, Suara & Pernapasan",
+        t: "<em>Tilawatil Qur’an</em>",
+        cat: "Seni <em>Maqamat</em>",
+        focus: "<em>Nagham</em>, Suara, &amp; Pernapasan",
         ig: "@tilawah_asc_um",
         igUrl: "https://instagram.com/tilawah_asc_um",
         schedule: "Kamis · 15.30–17.00 WIB",
@@ -1127,41 +1184,41 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         driveId: "1xVfQgGsTpOXK3PiHMG5DKfLkP-Ku7JVG",
         imgPos: "center 63%",
         bullets: [
-          "Mempelajari dan memperdalam berbagai nagham Al-Qur’an",
+          "Mempelajari dan memperdalam berbagai <em>nagham</em> Al-Qur’an",
           "Melatih teknik suara, pernapasan, dan penghayatan bacaan",
           "Meningkatkan kualitas tilawah secara terarah dan berkelanjutan"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSf5hwPcInFnJoABULNisSZIKCHUTx7ZkEuaKZjJLYu9lvWlFA/viewform"
       },
       {
-        t: "Fahmil Qur’an",
-        cat: "Wawasan Qur'ani",
-        focus: "Analisis Tafsir, Hadis & Tim MFQ",
+        t: "<em>Fahmil Qur’an</em>",
+        cat: "Wawasan Qur’ani",
+        focus: "Analisis Tafsir, Hadis, &amp; Tim MFQ",
         ig: "@fahmil_asc_um",
         igUrl: "https://instagram.com/fahmil_asc_um",
-        schedule: "Selasa & Jumat · 15.30–17.00 WIB",
+        schedule: "Selasa &amp; Jumat · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
         driveId: "1p7u4oQpH_7VhuhxMwl7I9bHlt28ihNZm",
         imgPos: "center 96%",
         bullets: [
-          "Mempelajari materi-materi Fahmil Qur'an secara terstruktur",
+          "Mempelajari materi-materi <em>Fahmil Qur’an</em> secara terstruktur",
           "Melatih analisis, ketepatan jawaban, dan kerja tim",
-          "Mempersiapkan diri menghadapi Musabaqah Fahmil Qur'an (MFQ)"
+          "Mempersiapkan diri menghadapi Musabaqah <em>Fahmil Qur’an</em> (MFQ)"
         ],
         link: "https://docs.google.com/forms/d/e/1FAIpQLSeVDlti-LJ9b4G7WYF205zhnEwft44gjDgZCHN91lgBFu_obg/viewform"
       },
       {
         t: "Desain Aplikasi Al-Qur’an (DAQ)",
         cat: "Inovasi Digital",
-        focus: "Skill Editing, UI/UX & MDAQ",
+        focus: "Keterampilan <em>Editing</em>, UI/UX, &amp; MDAQ",
         ig: "@daq_asc_um",
         igUrl: "https://instagram.com/daq_asc_um",
-        schedule: "Selasa & Jum'at · 15.45–17.00 WIB",
+        schedule: "Selasa &amp; Jumat · 15.45–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
         driveId: "1yo0YQzfNGXIkAUX3z_hgzxLOToPPTO2O",
         imgPos: "center 52%",
         bullets: [
-          "Mengembangkan skill editing dan desain aplikasi digital",
+          "Mengembangkan keterampilan <em>editing</em> dan desain aplikasi digital",
           "Belajar secara rutin, terarah, dan berkelanjutan",
           "Mempersiapkan diri menuju Musabaqah Desain Aplikasi Al-Qur’an (MDAQ)"
         ],
@@ -1170,7 +1227,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       {
         t: "Karya Tulis Ilmiah Al-Qur’an (KTIA)",
         cat: "Riset Ilmiah",
-        focus: "Penulisan Ilmiah & Nilai Qur'ani",
+        focus: "Penulisan Ilmiah &amp; Nilai Qur’ani",
         ig: "@ktia_asc_um",
         igUrl: "https://instagram.com/ktia_asc_um",
         schedule: "Terjadwal Rutin · Sesi Bimbingan",
@@ -1232,14 +1289,19 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       '<rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="#e5c166" stroke-width="1.4"/>' +
       '<circle cx="50" cy="50" r="14" stroke="#e5c166" stroke-width="1.2"/></svg>';
 
+    function plainText(s) {
+      return String(s || '').replace(/<[^>]+>/g, '');
+    }
+
     var h = '';
     DATA.forEach(function (x, i) {
       var n = ('0' + (i + 1)).slice(-2);
       var posStyle = x.imgPos ? ' style="object-position:' + x.imgPos + ';"' : '';
+      var plainTitle = plainText(x.t);
       var photoHtml = (x.driveId || x.img)
-        ? '<img class="pb-photo" data-pb-idx="' + i + '" alt="Dokumentasi Pembinaan ' + x.t + ' UKM ASC UM" decoding="async"' + posStyle + ' /><div class="pb-scrim" aria-hidden="true"></div>'
+        ? '<img class="pb-photo" data-pb-idx="' + i + '" alt="Dokumentasi Pembinaan ' + plainTitle + ' UKM ASC UM" decoding="async"' + posStyle + ' /><div class="pb-scrim" aria-hidden="true"></div>'
         : '';
-      var topPanel = '<div class="pb-img pb-ph" data-pb-open="' + i + '" role="button" tabindex="0" aria-label="Perbesar foto dokumentasi ' + x.t + '">' + ORN_SVG + photoHtml +
+      var topPanel = '<div class="pb-img pb-ph" data-pb-open="' + i + '" role="button" tabindex="0" aria-label="Perbesar foto dokumentasi ' + plainTitle + '">' + ORN_SVG + photoHtml +
         '<div class="pb-ph-top">' +
         '<span class="pb-ph-num">' + n + '</span>' +
         '<div class="pb-badges">' +
@@ -1259,7 +1321,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         '</div>';
 
       var bulletsHtml = '<ul class="pb-pts">' +
-        x.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') +
+        x.bullets.map(function (b) { return '<li><span>' + b + '</span></li>'; }).join('') +
         '</ul>';
 
       h += '<article class="pb-card">' +
@@ -1304,22 +1366,22 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       var n = ('0' + (idx + 1)).slice(-2);
       var tot = ('0' + DATA.length).slice(-2);
       attachPhotoFallback(pbModalImg, item, 'w1600');
-      if (pbModalImg) pbModalImg.alt = 'Dokumentasi Pembinaan ' + item.t + ' UKM ASC UM';
+      if (pbModalImg) pbModalImg.alt = 'Dokumentasi Pembinaan ' + plainText(item.t) + ' UKM ASC UM';
       if (pbModalCounter) pbModalCounter.textContent = n + ' / ' + tot;
-      if (pbModalCat) pbModalCat.textContent = item.cat;
+      if (pbModalCat) pbModalCat.innerHTML = item.cat;
       if (pbModalIg) {
         pbModalIg.textContent = item.ig + ' ↗';
         pbModalIg.href = item.igUrl;
       }
-      if (pbModalTitle) pbModalTitle.textContent = item.t;
-      if (pbModalFocus) pbModalFocus.textContent = item.focus;
+      if (pbModalTitle) pbModalTitle.innerHTML = item.t;
+      if (pbModalFocus) pbModalFocus.innerHTML = item.focus;
       if (pbModalSched) {
         pbModalSched.innerHTML =
           '<div><strong>Jadwal:</strong> ' + item.schedule + '</div>' +
           '<div><strong>Tempat:</strong> ' + item.loc + '</div>';
       }
       if (pbModalBullets) {
-        pbModalBullets.innerHTML = item.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('');
+        pbModalBullets.innerHTML = item.bullets.map(function (b) { return '<li><span>' + b + '</span></li>'; }).join('');
       }
       if (pbModalLink) pbModalLink.href = item.link;
 
@@ -1415,8 +1477,25 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       if (!root || !track) return;
       vw = Math.min(window.innerWidth, document.documentElement.clientWidth || window.innerWidth);
       vh = window.innerHeight;
-      trackW = track.scrollWidth || 3600;
       cards = [].slice.call(track.children);
+      var headEl = root.querySelector('.pb-head');
+      var progEl = root.querySelector('.pb-prog');
+      if (headEl && !root.classList.contains('pb-static')) {
+        var headBottom = headEl.offsetTop + headEl.offsetHeight;
+        var minTop = headBottom + 14;
+        var maxCardH = cards.reduce(function (mx, c) { return Math.max(mx, c.offsetHeight); }, 0);
+        var safeTop = minTop;
+        if (progEl && progEl.offsetTop > minTop && maxCardH > 0) {
+          var availH = progEl.offsetTop - minTop - 16;
+          if (availH > maxCardH) {
+            safeTop = minTop + Math.min(24, Math.floor((availH - maxCardH) * 0.35));
+          }
+        }
+        track.style.top = Math.round(safeTop) + 'px';
+      } else {
+        track.style.top = '';
+      }
+      trackW = track.scrollWidth || 3600;
       lefts = cards.map(function (c) { return c.offsetLeft + c.offsetWidth / 2; });
       startX = (vw / 2) - lefts[0];
       endX = (vw / 2) - lefts[cards.length - 1];
@@ -1476,10 +1555,13 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         measure();
       });
       if (window.ResizeObserver && stage) {
-        new ResizeObserver(function () {
+        var pbRo = new ResizeObserver(function () {
           fixParents(root);
           measure();
-        }).observe(stage);
+        });
+        pbRo.observe(stage);
+        var headObs = root.querySelector('.pb-head');
+        if (headObs) pbRo.observe(headObs);
       }
       // Auto-calibration: jalankan berkala otomatis saat load agar desktop tidak perlu zoom in/out
       [50, 150, 300, 600, 1200, 2000].forEach(function (ms) {

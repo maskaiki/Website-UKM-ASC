@@ -100,19 +100,19 @@
     font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
     font-size: clamp(38px, 6.4vw, 80px);
     font-weight: 800;
-    color: #ffffff;
+    color: #ffffff !important;
     line-height: 1.05;
     letter-spacing: -0.04em;
     margin-bottom: 14px;
   }
 
   #asc-kontak .asc-pl-title span {
-    color: #e5c166;
+    color: #e5c166 !important;
   }
 
   #asc-kontak .asc-pl-sub {
     font-size: clamp(14.5px, 1.25vw, 17px);
-    color: rgba(246, 245, 240, 0.72);
+    color: rgba(246, 245, 240, 0.72) !important;
     max-width: 580px;
     margin: 0 auto;
     line-height: 1.6;
@@ -164,7 +164,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 26px 16px 22px;
-    text-decoration: none;
+    text-decoration: none !important;
     cursor: pointer;
     overflow: hidden;
     will-change: transform, opacity;
@@ -373,9 +373,13 @@
       height: 11px;
     }
   }
+
+  #asc-kontak em {
+    font-style: italic;
+  }
 </style>
 
-<div id="asc-kontak">
+<div id="asc-kontak" aria-label="Kanal Media Sosial dan Kontak UKM Al-Qur’an Study Club">
   <span id="asc-medsos" style="position:relative;top:-90px;display:block;visibility:hidden;height:0;width:0;"></span>
 
   <div class="asc-pl-track" id="asc-soc-track">
@@ -388,7 +392,7 @@
           <span>UKM ASC UM.</span>
         </h2>
         <p class="asc-pl-sub" id="asc-soc-sub">
-          Ikuti kabar pembinaan, agenda syiar, dan dokumentasi kegiatan Al-Qur'an Study Club Universitas Negeri Malang.
+          Ikuti kabar pembinaan, agenda syiar, dan dokumentasi kegiatan Al-Qur’an Study Club Universitas Negeri Malang.
         </p>
       </div>
 
@@ -460,7 +464,7 @@
         <!-- CARD 4: WHATSAPP CP -->
         <a href="https://wa.me/6281284129092?text=Assalamu%27alaikum%2C%20halo%20Kak%20Rifqi%2C%20saya%20ingin%20bertanya%20mengenai%20UKM%20ASC%20UM"
           target="_blank" rel="noopener noreferrer" class="asc-pill-card card-wa" data-card-idx="3"
-          title="Chat WhatsApp Narahubung Resmi">
+          title="Hubungi WhatsApp Narahubung Resmi">
           <div class="asc-pill-icon-badge">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path
@@ -469,7 +473,7 @@
           </div>
           <div class="asc-pill-vtext">WhatsApp</div>
           <div class="asc-pill-action">
-            <span>Chat Langsung</span>
+            <span>Hubungi Langsung</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
@@ -629,7 +633,7 @@
         setTimeout(function () {
           fixParents(asckRoot);
           onScroll();
-          try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+          try { window.dispatchEvent(new Event('resize')); } catch (e) { }
         }, ms);
       });
       return true;
