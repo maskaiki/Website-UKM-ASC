@@ -61,14 +61,15 @@ def check_integrity():
         else:
             print(f"  ✅ {s} ({sp.stat().st_size:,} bytes)")
 
-    cutout = BASE_DIR / "assets" / "hero-asc-cutout.webp"
-    if not cutout.exists():
-        cutout = BASE_DIR / "hero-asc-cutout.webp"
-    if not cutout.exists():
-        print("⚠️ Warning: hero-asc-cutout.webp tidak ditemukan.")
-        warnings += 1
-    else:
-        print(f"  ✅ hero-asc-cutout.webp ({cutout.stat().st_size:,} bytes)")
+    for img_sec in ("01_profil.html", "02_scroll_asc.html", "03_pembinaan.html", "05_prestasi.html"):
+        sp = SECTIONS_DIR / img_sec
+        if sp.exists():
+            txt = sp.read_text(encoding="utf-8")
+            if "../assets/" in txt:
+                print(f"⚠️ Warning: {img_sec} masih mereferensikan '../assets/' lokal.")
+                warnings += 1
+            elif "drive.google.com" in txt or "lh3.googleusercontent.com" in txt:
+                print(f"  ✅ {img_sec} menggunakan URL media Google Drive.")
 
     print(f"\nHasil: {errors} error, {warnings} warning.")
     return errors

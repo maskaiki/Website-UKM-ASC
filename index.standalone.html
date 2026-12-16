@@ -135,6 +135,25 @@
   .et_pb_section:has(#asc-hdr) .et_pb_row,
   .et_pb_section:has(#asc-hdr) .et_pb_column,
   .et_pb_section:has(#asc-hdr) .et_pb_module,
+  .et_pb_section:has(#asc-hdr) .et_pb_code_inner,
+  #page-container:has(#asc-hdr),
+  #et-main-area:has(#asc-hdr),
+  #main-content:has(#asc-hdr),
+  #et-boc:has(#asc-hdr),
+  .et-l:has(#asc-hdr) {
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+    animation: none !important;
+  }
+
+  .et_pb_section:has(#asc-hdr),
+  .et_pb_section:has(#asc-hdr) .et_pb_row,
+  .et_pb_section:has(#asc-hdr) .et_pb_column,
+  .et_pb_section:has(#asc-hdr) .et_pb_module,
   .et_pb_section:has(#asc-hdr) .et_pb_code_inner {
     width: 100% !important;
     max-width: 100% !important;
@@ -142,7 +161,6 @@
     padding: 0 !important;
     position: relative !important;
     z-index: 9000 !important;
-    transform: none !important;
   }
 
   .hero-o3-shell {
@@ -168,6 +186,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  html body #asc-hdr,
+  #et-boc #asc-hdr,
+  #et-boc .et-l #asc-hdr,
   #asc-hdr {
     position: fixed !important;
     top: 0;
@@ -175,6 +196,7 @@
     right: 0 !important;
     width: 100% !important;
     z-index: 9000 !important;
+    transform: none !important;
     display: block !important;
     background: rgba(246, 245, 240, 0.96);
     color: #09131c;
@@ -358,19 +380,19 @@
     display: none;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-menu-trigger {
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-menu-trigger {
     background: #09131c;
     border-color: #09131c;
     color: #ffffff;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-menu-label-open,
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-dots-icon {
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-menu-label-open,
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-dots-icon {
     display: none;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-menu-label-close,
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-close-x {
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-menu-label-close,
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-close-x {
     display: inline-block;
     font-size: 14px;
   }
@@ -386,7 +408,7 @@
     transition: grid-template-rows 0.3s ease, opacity 0.22s ease;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-drawer {
+  #asc-hdr .asc-hdr-cb:checked~.asc-drawer {
     grid-template-rows: 1fr;
     opacity: 1;
     border-top-width: 1px;
@@ -397,7 +419,7 @@
     max-height: calc(100svh - 76px);
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-drawer .asc-drawer-clip {
+  #asc-hdr .asc-hdr-cb:checked~.asc-drawer .asc-drawer-clip {
     overflow-y: auto;
   }
 
@@ -508,6 +530,195 @@
       padding: 13px 2px;
     }
   }
+
+  /* =======================================================================
+     FLOATING DISPLAY SCALE HINT (Pojok kiri bawah di atas tombol aksesibilitas)
+     ======================================================================= */
+  #ascZoomHint,
+  #ascZoomHint *,
+  #ascZoomHint *::before,
+  #ascZoomHint *::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #ascZoomHint {
+    position: fixed !important;
+    left: 20px !important;
+    bottom: 86px !important;
+    z-index: 8990 !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    pointer-events: none;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #ascZoomHint.is-ready {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #ascZoomHint .asc-zh-card {
+    display: none;
+    pointer-events: auto;
+    width: min(310px, calc(100vw - 40px));
+    padding: 13px 14px 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(9, 19, 28, 0.12);
+    border-left: 3.5px solid #0d5c3f;
+    box-shadow: 0 18px 40px -14px rgba(9, 19, 28, 0.22), 0 2px 8px rgba(9, 19, 28, 0.06);
+    color: #09131c;
+    animation: ascZhPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #ascZoomHint.is-expanded .asc-zh-card {
+    display: block;
+  }
+
+  #ascZoomHint .asc-zh-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  #ascZoomHint .asc-zh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0d5c3f;
+    white-space: nowrap;
+  }
+
+  #ascZoomHint .asc-zh-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0d5c3f;
+    box-shadow: 0 0 0 3px rgba(13, 92, 63, 0.16);
+  }
+
+  #ascZoomHint .asc-zh-close {
+    appearance: none;
+    border: none;
+    background: rgba(9, 19, 28, 0.06);
+    color: #526173;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  #ascZoomHint .asc-zh-close:hover {
+    background: #09131c;
+    color: #ffffff;
+  }
+
+  #ascZoomHint .asc-zh-text {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #273545;
+    margin: 0 0 9px;
+  }
+
+  #ascZoomHint .asc-zh-keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #09131c;
+  }
+
+  #ascZoomHint .asc-zh-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #ascZoomHint .asc-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: #f6f5f0;
+    border: 1px solid rgba(9, 19, 28, 0.22);
+    box-shadow: 0 1.5px 0 rgba(9, 19, 28, 0.16);
+    font-family: 'Geist', 'Plus Jakarta Sans', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: #09131c;
+  }
+
+  #ascZoomHint .asc-zh-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(9, 19, 28, 0.14);
+    box-shadow: 0 8px 20px -8px rgba(9, 19, 28, 0.20);
+    color: #273545;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  #ascZoomHint .asc-zh-pill:hover {
+    opacity: 1;
+    color: #0d5c3f;
+    border-color: rgba(13, 92, 63, 0.40);
+    transform: translateY(-2px);
+  }
+
+  #ascZoomHint.is-expanded .asc-zh-pill {
+    display: none;
+  }
+
+  @keyframes ascZhPop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (max-width: 768px),
+  (hover: none) {
+    #ascZoomHint {
+      display: none !important;
+    }
+  }
 </style>
 
 <div class="asc-hdr-spacer" id="ascHdrSpacer" aria-hidden="true"></div>
@@ -544,12 +755,18 @@
     <div class="asc-drawer-clip">
       <div class="asc-drawer-inner">
         <div class="asc-drawer-grid">
-          <a href="#asc-visi-misi" class="asc-drawer-link"><span class="asc-drawer-num">01</span><span>Visi &amp; Misi</span></a>
-          <a href="#asc-pembinaan" class="asc-drawer-link"><span class="asc-drawer-num">02</span><span>10 Bidang Pembinaan</span></a>
-          <a href="#asc-struktur" class="asc-drawer-link"><span class="asc-drawer-num">03</span><span>Struktur Organisasi</span></a>
-          <a href="#prestasi" class="asc-drawer-link"><span class="asc-drawer-num">04</span><span>Jejak Prestasi (42)</span></a>
-          <a href="#kabinet" class="asc-drawer-link"><span class="asc-drawer-num">05</span><span>Departemen &amp; Kabinet</span></a>
-          <a href="#gabung" class="asc-drawer-link"><span class="asc-drawer-num">06</span><span>Daftar &amp; Kontak</span></a>
+          <a href="#asc-visi-misi" class="asc-drawer-link"><span class="asc-drawer-num">01</span><span>Visi &amp;
+              Misi</span></a>
+          <a href="#asc-pembinaan" class="asc-drawer-link"><span class="asc-drawer-num">02</span><span>10 Bidang
+              Pembinaan</span></a>
+          <a href="#asc-struktur" class="asc-drawer-link"><span class="asc-drawer-num">03</span><span>Struktur
+              Organisasi</span></a>
+          <a href="#prestasi" class="asc-drawer-link"><span class="asc-drawer-num">04</span><span>Jejak Prestasi
+              (42)</span></a>
+          <a href="#kabinet" class="asc-drawer-link"><span class="asc-drawer-num">05</span><span>Departemen &amp;
+              Kabinet</span></a>
+          <a href="#gabung" class="asc-drawer-link"><span class="asc-drawer-num">06</span><span>Daftar &amp;
+              Kontak</span></a>
         </div>
 
         <div class="asc-drawer-foot">
@@ -563,6 +780,27 @@
   <div class="asc-scroll-line" id="ascScrollLine" aria-hidden="true"></div>
 </header>
 
+<aside id="ascZoomHint" aria-label="Tips skala tampilan browser">
+  <div class="asc-zh-card" role="status" aria-live="polite">
+    <div class="asc-zh-head">
+      <span class="asc-zh-badge"><i class="asc-zh-dot" aria-hidden="true"></i>Sesuaikan Skala Layar</span>
+      <button type="button" class="asc-zh-close" id="ascZhClose" aria-label="Perkecil tips"
+        title="Sembunyikan">✕</button>
+    </div>
+    <p class="asc-zh-text">Tampilan terasa kurang rapi atau terpotong? Atur zoom browser agar lebih pas:</p>
+    <div class="asc-zh-keys">
+      <span class="asc-zh-combo"><kbd class="asc-kbd">Ctrl</kbd>+<kbd class="asc-kbd">−</kbd> Perkecil</span>
+      <span aria-hidden="true" style="color:rgba(9,19,28,.28);">·</span>
+      <span class="asc-zh-combo"><kbd class="asc-kbd">Ctrl</kbd>+<kbd class="asc-kbd">+</kbd> Perbesar</span>
+    </div>
+  </div>
+  <button type="button" class="asc-zh-pill" id="ascZhPill"
+    title="Klik untuk panduan menyesuaikan skala layar (Ctrl - / Ctrl +)">
+    <i class="asc-zh-dot" aria-hidden="true"></i>
+    <span>Klik disini bila tampilan kurang pas</span>
+  </button>
+</aside>
+
 <script>
   (function () {
     'use strict';
@@ -574,25 +812,45 @@
     var trigger = hdr.querySelector('.asc-menu-trigger');
     var line = document.getElementById('ascScrollLine');
 
+    function clearFixedBlockers(el) {
+      var cs = window.getComputedStyle(el);
+      if (cs.transform && cs.transform !== 'none') el.style.setProperty('transform', 'none', 'important');
+      if (cs.filter && cs.filter !== 'none') el.style.setProperty('filter', 'none', 'important');
+      if (cs.backdropFilter && cs.backdropFilter !== 'none') el.style.setProperty('backdrop-filter', 'none', 'important');
+      if (cs.perspective && cs.perspective !== 'none') el.style.setProperty('perspective', 'none', 'important');
+      if (cs.contain && cs.contain !== 'none') el.style.setProperty('contain', 'none', 'important');
+      if (cs.willChange && cs.willChange !== 'auto') el.style.setProperty('will-change', 'auto', 'important');
+    }
+
+    function enforceLock(wpTop) {
+      hdr.style.setProperty('position', 'fixed', 'important');
+      hdr.style.setProperty('left', '0', 'important');
+      hdr.style.setProperty('right', '0', 'important');
+      hdr.style.setProperty('width', '100%', 'important');
+      hdr.style.setProperty('z-index', '9000', 'important');
+      hdr.style.setProperty('transform', 'none', 'important');
+      if (typeof wpTop === 'number') hdr.style.setProperty('top', wpTop + 'px', 'important');
+    }
+
     function unlockAncestors() {
       try {
         var p = hdr.parentElement, n = 0;
-        while (p && p !== document.documentElement && n++ < 25) {
-          var cs = window.getComputedStyle(p);
-          if (/hidden|auto|scroll/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
-            p.style.setProperty('overflow', 'visible', 'important');
-          }
-          if (cs.transform && cs.transform !== 'none') {
-            p.style.setProperty('transform', 'none', 'important');
-          }
-          if (p.classList && (p.classList.contains('et_pb_section') || p.classList.contains('et_pb_row') ||
+        while (p && n++ < 30) {
+          clearFixedBlockers(p);
+          if (p !== document.documentElement && p !== document.body) {
+            var cs = window.getComputedStyle(p);
+            if (/hidden|auto|scroll|clip/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
+              p.style.setProperty('overflow', 'visible', 'important');
+            }
+            if (p.classList && (p.classList.contains('et_pb_section') || p.classList.contains('et_pb_row') ||
               p.classList.contains('et_pb_column') || p.classList.contains('et_pb_module') ||
               p.classList.contains('elementor-section'))) {
-            p.style.setProperty('z-index', '9000', 'important');
+              p.style.setProperty('z-index', '9000', 'important');
+            }
           }
           p = p.parentElement;
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     var TARGETS = [
@@ -625,6 +883,13 @@
       if (wpTop !== lastWpTop) {
         lastWpTop = wpTop;
         hdr.style.setProperty('top', wpTop + 'px', 'important');
+      }
+
+      // Self-healing lock: bila ancestor terkena transform/filter dari script Divi saat scroll, bersihkan seketika
+      var actualTop = Math.round(hdr.getBoundingClientRect().top);
+      if (Math.abs(actualTop - wpTop) > 2) {
+        unlockAncestors();
+        enforceLock(wpTop);
       }
 
       var barEl = hdr.querySelector('.asc-hdr-bar') || hdr;
@@ -706,16 +971,75 @@
     });
 
     unlockAncestors();
+    enforceLock(lastWpTop >= 0 ? lastWpTop : 0);
     updateOnScroll();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', function () { unlockAncestors(); schedule(); }, { passive: true });
-    window.addEventListener('load', function () { unlockAncestors(); updateOnScroll(); });
-    [150, 500, 1200, 2200].forEach(function (ms) {
+    window.addEventListener('resize', function () { unlockAncestors(); enforceLock(lastWpTop >= 0 ? lastWpTop : 0); schedule(); }, { passive: true });
+    window.addEventListener('load', function () { unlockAncestors(); enforceLock(lastWpTop >= 0 ? lastWpTop : 0); updateOnScroll(); });
+    [150, 500, 1200, 2200, 4000].forEach(function (ms) {
       setTimeout(function () { unlockAncestors(); updateOnScroll(); }, ms);
     });
+
+    /* ---------- Floating Tips Skala Layar (Ctrl - / Ctrl +) ---------- */
+    var zh = document.getElementById('ascZoomHint');
+    var zhClose = document.getElementById('ascZhClose');
+    var zhPill = document.getElementById('ascZhPill');
+    if (zh && zhClose && zhPill) {
+      var zhTimer = null;
+      var zhDismissed = false;
+      var zhResizeShown = false;
+      try { zhDismissed = window.sessionStorage && window.sessionStorage.getItem('asc_zh_closed') === '1'; } catch (_) { }
+
+      function isTightDesktop() {
+        return window.innerWidth > 768 && (window.innerHeight < 700 || (window.devicePixelRatio || 1) >= 1.15);
+      }
+
+      function setZhOpen(open, autoCollapseMs) {
+        if (zhTimer) { clearTimeout(zhTimer); zhTimer = null; }
+        zh.classList.toggle('is-expanded', !!open);
+        if (open && autoCollapseMs) {
+          zhTimer = setTimeout(function () {
+            zh.classList.remove('is-expanded');
+          }, autoCollapseMs);
+        }
+      }
+
+      setTimeout(function () {
+        zh.classList.add('is-ready');
+        if (!zhDismissed) {
+          setZhOpen(true, isTightDesktop() ? 11000 : 8500);
+        }
+      }, 1400);
+
+      window.addEventListener('resize', function () {
+        if (!zhDismissed && !zhResizeShown && !zh.classList.contains('is-expanded') && isTightDesktop()) {
+          zhResizeShown = true;
+          setZhOpen(true, 8000);
+        }
+      }, { passive: true });
+
+      zhClose.addEventListener('click', function () {
+        zhDismissed = true;
+        try { if (window.sessionStorage) window.sessionStorage.setItem('asc_zh_closed', '1'); } catch (_) { }
+        setZhOpen(false);
+      });
+
+      zhPill.addEventListener('click', function () {
+        setZhOpen(true, 10000);
+      });
+
+      zh.addEventListener('mouseenter', function () {
+        if (zhTimer) { clearTimeout(zhTimer); zhTimer = null; }
+      });
+
+      zh.addEventListener('mouseleave', function () {
+        if (zh.classList.contains('is-expanded')) {
+          zhTimer = setTimeout(function () { zh.classList.remove('is-expanded'); }, 4000);
+        }
+      });
+    }
   })();
 </script>
-
 <!-- END COMPONENT: 00_header.html -->
 
 
@@ -1096,7 +1420,7 @@
     <div class="o3-cutout-wrap">
       <div class="o3-cutout-inner o3-anim-subject" data-parallax="8" style="--d:160ms">
         <img id="cutoutPhoto" src="https://lh3.googleusercontent.com/d/1BSkITqQsDZMZJpsFc50hWwU6Hp9Z-YDQ"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/uc?export=view&id=1BSkITqQsDZMZJpsFc50hWwU6Hp9Z-YDQ';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='../assets/hero-asc-cutout.webp';}else if(this.dataset.fb==='2'){this.dataset.fb='3';this.src='assets/hero-asc-cutout.webp';}"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/thumbnail?id=1BSkITqQsDZMZJpsFc50hWwU6Hp9Z-YDQ&sz=w1600';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://drive.google.com/uc?export=view&id=1BSkITqQsDZMZJpsFc50hWwU6Hp9Z-YDQ';}"
           alt="Pengurus UKM Al-Qur'an Study Club Universitas Negeri Malang" />
       </div>
     </div>
@@ -1359,11 +1683,11 @@
 
 <!-- 
   PANDUAN GANTI GAMBAR & WARNA:
-  1. Gambar: Isi atribut data-image="../assets/asc-tangan.avif" pada div di bawah,
-     atau via JS: window.ASC_HERO_IMAGE = 'https://drive.google.com/uc?export=view&id=...';
+  1. Gambar: Isi atribut data-image dengan URL Google Drive pada div di bawah,
+     atau via JS: window.ASC_HERO_IMAGE = 'https://lh3.googleusercontent.com/d/...';
   2. Warna background: Standar Warm Stone Krem (#f6f5f0) menyatu dengan tema web ASC.
 -->
-<div id="asc-hero-profil" data-image="../assets/asc-tangan.avif">
+<div id="asc-hero-profil" data-image="https://lh3.googleusercontent.com/d/1EEuFk2JtS9PqgdI5ZO1s8DDv61cUi_Mk=w1600">
   <div class="asc-track">
     <div class="asc-stage">
       <svg class="asc-svg" id="ascSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
@@ -1505,19 +1829,20 @@
       } catch (e) { /* abaikan jika dibatasi sandbox */ }
     }
 
-    /* ---------- 2. Inisialisasi Gambar dengan Jalur Cadangan (Lokal & Remote Drive) ---------- */
+    /* ---------- 2. Inisialisasi Gambar via Google Drive URL dengan Multi-Endpoint Fallback ---------- */
     function setImage() {
       if (!photo) return;
+      var driveId = '1EEuFk2JtS9PqgdI5ZO1s8DDv61cUi_Mk';
       var userSrc = window.ASC_HERO_IMAGE || root.getAttribute('data-image') || '';
       var fallbacks = [
         userSrc,
-        '../assets/asc-tangan.avif',
-        'assets/asc-tangan.avif',
-        'asc-tangan.avif',
-        '../asc-tangan.avif',
-        'https://lh3.googleusercontent.com/d/1EEuFk2JtS9PqgdI5ZO1s8DDv61cUi_Mk',
-        '../assets/hero-asc-cutout.webp'
-      ].filter(Boolean);
+        'https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1600',
+        'https://lh3.googleusercontent.com/d/' + driveId + '=w1600',
+        'https://lh3.googleusercontent.com/d/' + driveId,
+        'https://drive.google.com/uc?export=view&id=' + driveId
+      ].filter(function (v, i, arr) {
+        return v && arr.indexOf(v) === i;
+      });
 
       var fbIdx = 0;
       function tryNext() {
@@ -1525,6 +1850,8 @@
           var src = fallbacks[fbIdx++];
           photo.setAttribute('href', src);
           photo.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', src);
+        } else {
+          photo.removeEventListener('error', tryNext);
         }
       }
 
@@ -3036,6 +3363,35 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     overflow: hidden;
   }
 
+  #asc-pb .pb-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    z-index: 1;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  #asc-pb .pb-card:hover .pb-photo {
+    transform: scale(1.03);
+  }
+
+  #asc-pb .pb-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(6, 19, 30, 0.56) 0%,
+      rgba(6, 19, 30, 0) 36%,
+      rgba(6, 19, 30, 0) 62%,
+      rgba(6, 19, 30, 0.84) 100%);
+  }
+
   #asc-pb .pb-img.pb-ph {
     background: #091f17;
     padding: 14px 16px;
@@ -3055,11 +3411,12 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     height: 110px;
     opacity: 0.18;
     pointer-events: none;
+    z-index: 0;
   }
 
   #asc-pb .pb-ph-top {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3074,6 +3431,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     letter-spacing: -0.04em;
     color: #e5c166;
     font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
   }
 
   #asc-pb .pb-badges {
@@ -3087,8 +3445,10 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   #asc-pb .pb-badge {
     display: inline-flex;
     align-items: center;
-    background: rgba(246, 245, 240, 0.12);
-    border: 1px solid rgba(246, 245, 240, 0.22);
+    background: rgba(9, 31, 23, 0.72);
+    border: 1px solid rgba(246, 245, 240, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     color: #f6f5f0;
     font-size: 11.5px;
     font-weight: 600;
@@ -3100,9 +3460,11 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: rgba(229, 193, 102, 0.18);
-    border: 1px solid rgba(229, 193, 102, 0.38);
-    color: #e5c166;
+    background: rgba(9, 31, 23, 0.76);
+    border: 1px solid rgba(229, 193, 102, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #f3d27a;
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
@@ -3118,7 +3480,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 
   #asc-pb .pb-ph-meta {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -3132,6 +3494,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     letter-spacing: -0.015em;
     color: #ffffff;
     line-height: 1.25;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
 
   #asc-pb .pb-card h3 {
@@ -3401,6 +3764,319 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       overflow: hidden;
     }
   }
+  /* Fix wrapper transform agar modal fixed tidak terjebak di section Divi */
+  .et_pb_section:has(#pbModal),
+  .et_pb_section:has(#pbModal) .et_pb_row,
+  .et_pb_section:has(#pbModal) .et_pb_column,
+  .et_pb_section:has(#pbModal) .et_pb_module,
+  .et_pb_section:has(#pbModal) .et_pb_code_inner {
+    transform: none !important;
+  }
+
+  #asc-pb .pb-img {
+    cursor: zoom-in;
+  }
+
+  #asc-pb .pb-ph-meta {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #asc-pb .pb-zoom-hint {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(9, 31, 23, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0.78;
+    transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    pointer-events: none;
+  }
+
+  #asc-pb .pb-img:hover .pb-zoom-hint {
+    opacity: 1;
+    background: #e5c166;
+    border-color: #e5c166;
+    color: #091f17;
+  }
+
+  /* Lightbox Modal Pembinaan */
+  #pbModal,
+  #pbModal *,
+  #pbModal *::before,
+  #pbModal *::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #pbModal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9500 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 28px);
+    background: rgba(9, 19, 28, 0.80);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  #pbModal.is-open {
+    display: flex;
+    animation: pbModalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes pbModalIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #pbModal .pb-modal-dialog {
+    position: relative;
+    width: min(980px, 100%);
+    max-height: 92svh;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.55);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+  }
+
+  #pbModal .pb-modal-media {
+    position: relative;
+    background: #091f17;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    max-height: 86svh;
+    overflow: hidden;
+  }
+
+  #pbModal .pb-modal-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 82svh;
+    object-fit: contain;
+  }
+
+  #pbModal .pb-modal-counter {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(9, 19, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e5c166;
+    font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #pbModal .pb-modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(9, 19, 28, 0.66);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+
+  #pbModal .pb-modal-nav:hover {
+    background: #0d5c3f;
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  #pbModal .pb-modal-prev { left: 12px; }
+  #pbModal .pb-modal-next { right: 12px; }
+
+  #pbModal .pb-modal-body {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    overflow-y: auto;
+    max-height: 92svh;
+    color: #09131c;
+  }
+
+  #pbModal .pb-modal-toprow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  #pbModal .pb-modal-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #pbModal .pb-modal-cat {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #e8f0eb;
+    color: #0d5c3f;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  #pbModal .pb-modal-ig {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(229, 193, 102, 0.22);
+    border: 1px solid rgba(184, 134, 11, 0.35);
+    color: #6b4e04;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  #pbModal .pb-modal-ig:hover {
+    background: #e5c166;
+    color: #091f17;
+  }
+
+  #pbModal .pb-modal-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(9, 19, 28, 0.14);
+    background: #f6f5f0;
+    color: #09131c;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  #pbModal .pb-modal-close:hover {
+    background: #09131c;
+    color: #ffffff;
+  }
+
+  #pbModal .pb-modal-title {
+    margin: 0;
+    font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #09131c;
+    line-height: 1.22;
+  }
+
+  #pbModal .pb-modal-focus {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0d5c3f;
+  }
+
+  #pbModal .pb-modal-sched {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f6f5f0;
+    border: 1px solid rgba(9, 19, 28, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    color: #273545;
+  }
+
+  #pbModal .pb-modal-bullets {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  #pbModal .pb-modal-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #374759;
+  }
+
+  #pbModal .pb-modal-bullets li::before {
+    content: "•";
+    color: #0d5c3f;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+
+  #pbModal .pb-modal-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #0d5c3f;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.18s ease;
+  }
+
+  #pbModal .pb-modal-cta:hover {
+    background: #063726;
+  }
+
+  @media (max-width: 768px) {
+    #pbModal .pb-modal-dialog {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+
+    #pbModal .pb-modal-media {
+      min-height: 220px;
+      max-height: 46svh;
+    }
+
+    #pbModal .pb-modal-body {
+      max-height: none;
+      overflow-y: visible;
+      padding: 18px;
+    }
+  }
 </style>
 
 <section id="asc-pb" aria-label="10 Bidang Pembinaan UKM ASC">
@@ -3438,6 +4114,36 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     </div>
   </div>
 </section>
+
+<div id="pbModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pbModalTitle">
+  <div class="pb-modal-dialog">
+    <div class="pb-modal-media">
+      <img id="pbModalImg" alt="Foto Pembinaan UKM ASC UM" />
+      <span class="pb-modal-counter" id="pbModalCounter">01 / 10</span>
+      <button type="button" class="pb-modal-nav pb-modal-prev" id="pbModalPrev" aria-label="Bidang sebelumnya">‹</button>
+      <button type="button" class="pb-modal-nav pb-modal-next" id="pbModalNext" aria-label="Bidang berikutnya">›</button>
+    </div>
+    <div class="pb-modal-body">
+      <div>
+        <div class="pb-modal-toprow">
+          <div class="pb-modal-pills">
+            <span class="pb-modal-cat" id="pbModalCat"></span>
+            <a class="pb-modal-ig" id="pbModalIg" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <button type="button" class="pb-modal-close" id="pbModalClose" aria-label="Tutup popup foto">✕</button>
+        </div>
+        <h3 class="pb-modal-title" id="pbModalTitle"></h3>
+        <p class="pb-modal-focus" id="pbModalFocus"></p>
+        <div class="pb-modal-sched" id="pbModalSched"></div>
+        <ul class="pb-modal-bullets" id="pbModalBullets"></ul>
+      </div>
+      <a class="pb-modal-cta" id="pbModalLink" href="#" target="_blank" rel="noopener noreferrer">
+        <span>Daftar Google Form</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- ASC CORE: Satu loader font & pembersih overflow WordPress (Idempoten / Aman digabung) -->
 <script>
@@ -3493,6 +4199,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tartil_asc_um_",
         schedule: "Selasa · 16.00–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1gZjtcAR1yL5SzIYjoz7Lr6f_0uaY_jE9",
+        imgPos: "center 82%",
         bullets: [
           "Mempelajari bacaan Al-Qur’an secara tartil dan benar",
           "Mengenal dan mempraktikkan nagham murottal",
@@ -3508,6 +4216,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tahfidh_asc_um",
         schedule: "Senin—Kamis · 12.10—13.10 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1mSAEOWvtm97rWeYMehuFCG4qWvPYeVqo",
+        imgPos: "center 55%",
         bullets: [
           "Menambah dan menjaga hafalan Al-Qur’an",
           "Membiasakan muroja’ah secara rutin dan terarah",
@@ -3523,6 +4233,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tahsin_asc_um",
         schedule: "Selasa & Kamis · 15.45–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 1 & 2 UM",
+        driveId: "111HeTf5vRkYEoCE8MmVbsYY--IbB2oC-",
+        imgPos: "center 50%",
         bullets: [
           "Memperbaiki makhraj dan tajwid bacaan Al-Qur’an",
           "Meningkatkan kelancaran dan ketepatan membaca",
@@ -3538,6 +4250,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/ululmusthofa_um",
         schedule: "Rabu · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 3 UM",
+        driveId: "1SBBhjMzlk2FyjxwkAkcQ1rL0kGCbcLU1",
+        imgPos: "center 59%",
         bullets: [
           "Mempelajari teknik dasar dan lanjutan terbang",
           "Melatih vokal, nada, dan kekompakan tim hadrah",
@@ -3553,6 +4267,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/syarhil_asc_um",
         schedule: "Terjadwal Rutin · Sesi Tim",
         loc: "Masjid Al-Hikmah UM",
+        driveId: "1N8Nj01WLwxf29pkiIZ3Z3u0fDpuZw_cS",
+        imgPos: "center 90%",
         bullets: [
           "Mempersiapkan diri menjadi generasi mumpuni dan siap berkompetisi",
           "Mengembangkan kemampuan syarhil, dakwah, dan public speaking",
@@ -3568,6 +4284,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/khath_asc_um",
         schedule: "Sabtu · 13.00–16.00 WIB",
         loc: "Masjid Al-Hikmah lt. 1 UM",
+        driveId: "1rq5gN_nQpizSH2RgN5NXf2-iSVIKurVt",
+        imgPos: "center 57%",
         bullets: [
           "Mempelajari kaidah penulisan kaligrafi yang baik dan benar",
           "Melatih ketelitian, estetika, dan konsistensi dalam berkarya",
@@ -3583,6 +4301,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tilawah_asc_um",
         schedule: "Kamis · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1xVfQgGsTpOXK3PiHMG5DKfLkP-Ku7JVG",
+        imgPos: "center 63%",
         bullets: [
           "Mempelajari dan memperdalam berbagai nagham Al-Qur’an",
           "Melatih teknik suara, pernapasan, dan penghayatan bacaan",
@@ -3598,6 +4318,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/fahmil_asc_um",
         schedule: "Selasa & Jumat · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1p7u4oQpH_7VhuhxMwl7I9bHlt28ihNZm",
+        imgPos: "center 96%",
         bullets: [
           "Mempelajari materi-materi Fahmil Qur'an secara terstruktur",
           "Melatih analisis, ketepatan jawaban, dan kerja tim",
@@ -3613,6 +4335,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/daq_asc_um",
         schedule: "Selasa & Jum'at · 15.45–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1yo0YQzfNGXIkAUX3z_hgzxLOToPPTO2O",
+        imgPos: "center 52%",
         bullets: [
           "Mengembangkan skill editing dan desain aplikasi digital",
           "Belajar secara rutin, terarah, dan berkelanjutan",
@@ -3628,6 +4352,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/ktia_asc_um",
         schedule: "Terjadwal Rutin · Sesi Bimbingan",
         loc: "Masjid Al-Hikmah UM",
+        driveId: "1kgOTiWrzUwJqLicFdWw-cFDmcPoFiVx7",
+        imgPos: "center 52%",
         bullets: [
           "Meningkatkan kemampuan menulis karya tulis ilmiah",
           "Memahami penulisan ilmiah umum dan berbasis nilai-nilai universal Al-Qur’an",
@@ -3646,6 +4372,38 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     var line = root.querySelector('.pb-uline path');
     var stage = root.querySelector('.pb-stage');
 
+    function buildPhotoUrls(item, size) {
+      var list = [];
+      var sz = size || 'w1000';
+      if (item.img) list.push(item.img);
+      if (item.driveId) {
+        list.push(
+          'https://drive.google.com/thumbnail?id=' + item.driveId + '&sz=' + sz,
+          'https://lh3.googleusercontent.com/d/' + item.driveId + '=' + sz,
+          'https://drive.google.com/uc?export=view&id=' + item.driveId
+        );
+      }
+      return list;
+    }
+
+    function attachPhotoFallback(imgEl, item, size) {
+      if (!imgEl) return;
+      var urls = buildPhotoUrls(item, size);
+      if (!urls.length) { imgEl.style.display = 'none'; return; }
+      imgEl.style.display = 'block';
+      var step = 0;
+      imgEl.onerror = function () {
+        step += 1;
+        if (step < urls.length) {
+          imgEl.src = urls[step];
+        } else {
+          imgEl.onerror = null;
+          imgEl.style.display = 'none';
+        }
+      };
+      imgEl.src = urls[0];
+    }
+
     var ORN_SVG = '<svg class="pb-ph-orn" viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
       '<rect x="22" y="22" width="56" height="56" stroke="#e5c166" stroke-width="1.4"/>' +
       '<rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="#e5c166" stroke-width="1.4"/>' +
@@ -3654,7 +4412,11 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     var h = '';
     DATA.forEach(function (x, i) {
       var n = ('0' + (i + 1)).slice(-2);
-      var topPanel = '<div class="pb-img pb-ph" role="img" aria-label="' + x.t + '">' + ORN_SVG +
+      var posStyle = x.imgPos ? ' style="object-position:' + x.imgPos + ';"' : '';
+      var photoHtml = (x.driveId || x.img)
+        ? '<img class="pb-photo" data-pb-idx="' + i + '" alt="Dokumentasi Pembinaan ' + x.t + ' UKM ASC UM" decoding="async"' + posStyle + ' /><div class="pb-scrim" aria-hidden="true"></div>'
+        : '';
+      var topPanel = '<div class="pb-img pb-ph" data-pb-open="' + i + '" role="button" tabindex="0" aria-label="Perbesar foto dokumentasi ' + x.t + '">' + ORN_SVG + photoHtml +
         '<div class="pb-ph-top">' +
         '<span class="pb-ph-num">' + n + '</span>' +
         '<div class="pb-badges">' +
@@ -3664,6 +4426,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         '</div>' +
         '<div class="pb-ph-meta">' +
         '<span class="pb-ph-focus">' + x.focus + '</span>' +
+        '<span class="pb-zoom-hint">⤢ Lihat foto</span>' +
         '</div>' +
         '</div>';
 
@@ -3688,7 +4451,108 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         '</div>' +
         '</article>';
     });
-    if (track) track.innerHTML = h;
+    if (track) {
+      track.innerHTML = h;
+      DATA.forEach(function (x, i) {
+        attachPhotoFallback(track.querySelector('img[data-pb-idx="' + i + '"]'), x, 'w1000');
+      });
+    }
+
+    /* Modal Popup Foto Pembinaan (klik foto untuk perbesar full tanpa terpotong) */
+    var pbModal = document.getElementById('pbModal');
+    var pbModalImg = document.getElementById('pbModalImg');
+    var pbModalCounter = document.getElementById('pbModalCounter');
+    var pbModalCat = document.getElementById('pbModalCat');
+    var pbModalIg = document.getElementById('pbModalIg');
+    var pbModalTitle = document.getElementById('pbModalTitle');
+    var pbModalFocus = document.getElementById('pbModalFocus');
+    var pbModalSched = document.getElementById('pbModalSched');
+    var pbModalBullets = document.getElementById('pbModalBullets');
+    var pbModalLink = document.getElementById('pbModalLink');
+    var pbModalClose = document.getElementById('pbModalClose');
+    var pbModalPrev = document.getElementById('pbModalPrev');
+    var pbModalNext = document.getElementById('pbModalNext');
+    var pbModalIdx = 0;
+
+    function openPbModal(idx) {
+      if (!pbModal || idx < 0 || idx >= DATA.length) return;
+      pbModalIdx = idx;
+      var item = DATA[idx];
+      var n = ('0' + (idx + 1)).slice(-2);
+      var tot = ('0' + DATA.length).slice(-2);
+      attachPhotoFallback(pbModalImg, item, 'w1600');
+      if (pbModalImg) pbModalImg.alt = 'Dokumentasi Pembinaan ' + item.t + ' UKM ASC UM';
+      if (pbModalCounter) pbModalCounter.textContent = n + ' / ' + tot;
+      if (pbModalCat) pbModalCat.textContent = item.cat;
+      if (pbModalIg) {
+        pbModalIg.textContent = item.ig + ' ↗';
+        pbModalIg.href = item.igUrl;
+      }
+      if (pbModalTitle) pbModalTitle.textContent = item.t;
+      if (pbModalFocus) pbModalFocus.textContent = item.focus;
+      if (pbModalSched) {
+        pbModalSched.innerHTML =
+          '<div><strong>Jadwal:</strong> ' + item.schedule + '</div>' +
+          '<div><strong>Tempat:</strong> ' + item.loc + '</div>';
+      }
+      if (pbModalBullets) {
+        pbModalBullets.innerHTML = item.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('');
+      }
+      if (pbModalLink) pbModalLink.href = item.link;
+
+      pbModal.classList.add('is-open');
+      pbModal.setAttribute('aria-hidden', 'false');
+      if (document.body) document.body.style.overflowY = 'hidden';
+    }
+
+    function closePbModal() {
+      if (!pbModal) return;
+      pbModal.classList.remove('is-open');
+      pbModal.setAttribute('aria-hidden', 'true');
+      if (document.body) document.body.style.overflowY = '';
+    }
+
+    if (track) {
+      track.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) return;
+        var box = e.target.closest ? e.target.closest('[data-pb-open]') : null;
+        if (!box) return;
+        var idx = parseInt(box.getAttribute('data-pb-open') || '0', 10);
+        openPbModal(idx);
+      });
+      track.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target.closest && e.target.closest('a')) return;
+        var box = e.target.closest ? e.target.closest('[data-pb-open]') : null;
+        if (!box) return;
+        e.preventDefault();
+        var idx = parseInt(box.getAttribute('data-pb-open') || '0', 10);
+        openPbModal(idx);
+      });
+    }
+
+    if (pbModalClose) pbModalClose.addEventListener('click', closePbModal);
+    if (pbModal) {
+      pbModal.addEventListener('click', function (e) {
+        if (e.target === pbModal) closePbModal();
+      });
+    }
+    if (pbModalPrev) {
+      pbModalPrev.addEventListener('click', function () {
+        openPbModal((pbModalIdx - 1 + DATA.length) % DATA.length);
+      });
+    }
+    if (pbModalNext) {
+      pbModalNext.addEventListener('click', function () {
+        openPbModal((pbModalIdx + 1) % DATA.length);
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!pbModal || !pbModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closePbModal();
+      if (e.key === 'ArrowRight') openPbModal((pbModalIdx + 1) % DATA.length);
+      if (e.key === 'ArrowLeft') openPbModal((pbModalIdx - 1 + DATA.length) % DATA.length);
+    });
 
     var cards = track ? [].slice.call(track.children) : [];
     var lefts = [], vw = 1200, vh = 800, trackW = 0, startX = 0, endX = 0, ticking = false;
@@ -6146,8 +7010,6 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         cors.push('https://drive.google.com/thumbnail?id=' + id + '&sz=w900');
       });
       return Object.assign({}, r, {
-        fotoLocal: r.lf ? '../assets/prestasi/' + r.lf : '',
-        fotoAlt: r.lf ? 'assets/prestasi/' + r.lf : '',
         fotoRemote: rem[0] || '',
         fotoFallbacks: rem,
         fotoCorsUrls: cors,
@@ -6209,16 +7071,12 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         .replace(/"/g, '&quot;');
     }
 
-    const BASE_URI = (document && document.baseURI) || '';
-    const IS_LOCAL_HOST = /^file:/i.test(BASE_URI) || /:\/\/(localhost|127\.0\.0\.1|[^/]*\.github\.io)([:/]|$)/i.test(BASE_URI);
     function buildPhotoChain(item, preferCors) {
       const remotes = preferCors
         ? [].concat(item.fotoCorsUrls || [], item.fotoRemote ? [item.fotoRemote] : [], item.fotoFallbacks || [])
         : [].concat(item.fotoRemote ? [item.fotoRemote] : [], item.fotoFallbacks || [], item.fotoCorsUrls || []);
-      const locals = [item.fotoLocal, item.fotoAlt].filter(Boolean);
-      const raw = IS_LOCAL_HOST ? locals.concat(remotes) : remotes.concat(locals);
       const seen = new Set();
-      return raw.filter((u) => {
+      return remotes.filter((u) => {
         if (!u || seen.has(u)) return false;
         seen.add(u);
         return true;

@@ -1250,8 +1250,6 @@
         cors.push('https://drive.google.com/thumbnail?id=' + id + '&sz=w900');
       });
       return Object.assign({}, r, {
-        fotoLocal: r.lf ? '../assets/prestasi/' + r.lf : '',
-        fotoAlt: r.lf ? 'assets/prestasi/' + r.lf : '',
         fotoRemote: rem[0] || '',
         fotoFallbacks: rem,
         fotoCorsUrls: cors,
@@ -1313,16 +1311,12 @@
         .replace(/"/g, '&quot;');
     }
 
-    const BASE_URI = (document && document.baseURI) || '';
-    const IS_LOCAL_HOST = /^file:/i.test(BASE_URI) || /:\/\/(localhost|127\.0\.0\.1|[^/]*\.github\.io)([:/]|$)/i.test(BASE_URI);
     function buildPhotoChain(item, preferCors) {
       const remotes = preferCors
         ? [].concat(item.fotoCorsUrls || [], item.fotoRemote ? [item.fotoRemote] : [], item.fotoFallbacks || [])
         : [].concat(item.fotoRemote ? [item.fotoRemote] : [], item.fotoFallbacks || [], item.fotoCorsUrls || []);
-      const locals = [item.fotoLocal, item.fotoAlt].filter(Boolean);
-      const raw = IS_LOCAL_HOST ? locals.concat(remotes) : remotes.concat(locals);
       const seen = new Set();
-      return raw.filter((u) => {
+      return remotes.filter((u) => {
         if (!u || seen.has(u)) return false;
         seen.add(u);
         return true;

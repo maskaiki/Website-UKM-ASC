@@ -1,187 +1,122 @@
 <div align="center">
 
-  <!-- BADGE HEADER -->
-  <img src="https://ormawa.um.ac.id/wp-content/uploads/2020/09/cropped-logo-um-32x32.png" alt="Logo UM" width="72" height="72" style="margin-bottom: 12px;" />
+  <p>
+    <img src="docs/branding/logo-um.png" alt="Logo Universitas Negeri Malang" height="72" />
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <img src="docs/branding/logo-asc.jpg" alt="Logo UKM Al-Qur'an Study Club UM" height="72" />
+  </p>
 
-  # 🌟 Portal Resmi UKM Al-Qur'an Study Club (ASC)
-  ### **Universitas Negeri Malang (UM)**
+  # Al-Qur'an Study Club (`ukmasc`)
+  ### **Official GitHub Al-Qur'an Study Club Universitas Negeri Malang**
 
   <p align="center">
     <em>"Membina Generasi Qur'ani yang Berkarakter, Berprestasi, dan Berkontribusi Nyata."</em>
   </p>
 
-  <!-- SHIELDS.IO BADGES -->
   <p align="center">
-    <a href="https://maskaiki.github.io/Website-UKM-ASC/"><img src="https://img.shields.io/badge/Demo%20Live-GitHub%20Pages-0284c7?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" /></a>
-    <img src="https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20JS%20ES6+-38bdf8?style=for-the-badge&logo=javascript&logoColor=white" alt="Tech Stack" />
-    <img src="https://img.shields.io/badge/Architecture-Modular%20Blade%20Pattern-0f172a?style=for-the-badge&logo=laravel&logoColor=white" alt="Modular Architecture" />
-    <img src="https://img.shields.io/badge/WordPress-100%25%20Compatible-21759b?style=for-the-badge&logo=wordpress&logoColor=white" alt="WordPress Ready" />
-    <img src="https://img.shields.io/badge/Status-Production%20Ready-10b981?style=for-the-badge" alt="Status Ready" />
+    <a href="https://ormawa.um.ac.id/asc-ukm/"><img src="https://img.shields.io/badge/Website%20Resmi-ormawa.um.ac.id-0d5c3f?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website Resmi" /></a>
+    <a href="https://github.com/ukmasc"><img src="https://img.shields.io/badge/GitHub-ukmasc-09131c?style=for-the-badge&logo=github&logoColor=white" alt="GitHub ukmasc" /></a>
+    <a href="https://www.instagram.com/ukm_asc_um/"><img src="https://img.shields.io/badge/Instagram-@ukm__asc__um-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram UKM ASC UM" /></a>
+    <a href="https://www.youtube.com/@AlQuranStudyClub/"><img src="https://img.shields.io/badge/YouTube-@AlQuranStudyClub-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube UKM ASC UM" /></a>
+    <a href="https://www.tiktok.com/@ukm_asc_um"><img src="https://img.shields.io/badge/TikTok-@ukm__asc__um-000000?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok UKM ASC UM" /></a>
   </p>
 
-  <!-- QUICK ACTION BUTTONS -->
   <p align="center">
-    <a href="https://maskaiki.github.io/Website-UKM-ASC/"><b>🌐 Buka Live Website »</b></a> •
-    <a href="#-arsitektur-modular-blade-system"><b>🧩 Arsitektur Komponen</b></a> •
-    <a href="#-cara-menjalankan-secara-lokal"><b>💻 Quick Start</b></a> •
-    <a href="#-deployment-ke-github-pages"><b>🚀 Panduan Deploy</b></a>
+    <img src="https://img.shields.io/badge/Release-v1.2%20(sections)-10b981?style=flat-square" alt="Release v1.2" />
+    <img src="https://img.shields.io/badge/WordPress-Divi%20%26%20Elementor%20Ready-21759b?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress Ready" />
+    <img src="https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-09131c?style=flat-square" alt="Tech Stack" />
   </p>
 
 </div>
 
 ---
 
-## 📖 Tentang Proyek
+## Tentang Proyek
 
-Repositori ini memuat kode sumber resmi untuk **Portal Web UKM Al-Qur'an Study Club (ASC) Universitas Negeri Malang**. Dibangun dengan estetika modern **Sky Blue Glassmorphism**, terinspirasi dari standar desain web modern generasi terbaru (*Aeline & Plarium interactive dynamics*).
+Repositori ini memuat kode sumber resmi untuk **Portal Web UKM Al-Qur'an Study Club (ASC) Universitas Negeri Malang** yang tayang di [ormawa.um.ac.id/asc-ukm](https://ormawa.um.ac.id/asc-ukm/).
 
-Website dirancang dengan sistem **Modular Self-Contained Section**:
-1. **GitHub Pages Ready:** Menggunakan *Master Blade Loader* di `index.html` yang ringan (~13 KB) dan memuat setiap modul secara asinkron.
-2. **WordPress Copas Ready:** Setiap komponen mandiri (HTML + CSS + JS terisolasi) sehingga dapat langsung di-copas ke dalam modul **Divi (Code Module)** atau **Elementor (HTML Widget)** tanpa konflik style dengan tema WordPress.
-
----
-
-## ✨ Fitur-Fitur Unggulan
-
-* 💎 **Ultra-Clean Floating Capsule Navbar:** Navbar melayang dengan efek glassmorphism, morphing saat di-scroll, offset smooth scrolling (85px), dan indikator *Dynamic Scroll Spy*.
-* 📱 **Mobile Drawer Navigation:** Menu mobile interaktif lengkap dengan navigasi roadmap per-section dan tombol escape/click-outside listener.
-* ☁️ **Hero Sky Floating Experience:** Latar gradasi langit dinamis berpadu dengan animasi awan melayang (*parallax drift*) dan kartu informasi berfitur *3D Mouse Tilt*.
-* 📜 **Kinetic Scroll Visi & Misi:** Tipografi interaktif yang kata-katanya menyala dan muncul bertahap seiring pergerakan scroll pembaca.
-* 🗺️ **Interactive Journey Timeline Sejarah:** Rekam jejak perjalanan ASC sejak 2010 disajikan di atas kurva garis interaktif dengan kamera *SVG path tracking*.
-* 🏛️ **3D Bagan Struktur Organisasi & Stepper:** Visualisasi hierarki BPH, Divisi, hingga LSO dengan detail kartu program kerja yang berubah dinamis saat discroll.
-* 📖 **10 Bidang Pembinaan (Scroll Story 520vh):** Galeri horizontal bertingkat menampilkan kelas Tilawah, Tahfidh, Kaligrafi, KTIA, dsb.
-* 🖼️ **Galeri Kegiatan & Modal Dialog:** Dokumentasi foto kegiatan bersistem *pinned layout 480vh* dengan pop-up modal aksesibel (mendukung tombol ESC & fokus trap).
-* 🏆 **Trophy Showcase Prestasi:** Menampilkan pencapaian kafilah ASC di ajang MTQ Mahasiswa Nasional & regional dengan kartu medali emas, perak, dan perunggu.
-* ✨ **Plarium Social Media Cards & Particle Canvas:** Animasi kartu media sosial dengan efek partikel cahaya kanvas interaktif dan hub kontak narahubung lengkap.
+Seluruh kode produksi aktif (**Release v1.2**) dipusatkan di folder [`sections/`](sections/) menggunakan arsitektur **Modular Self-Contained Section**:
+1. **WordPress Copy-Paste Ready:** Setiap file di `sections/` bersifat mandiri (HTML + CSS + JS terisolasi dalam satu file), bebas ketergantungan aset lokal (media disajikan lewat Google Drive), dan ramah firewall **ModSecurity Divi/Elementor**.
+2. **GitHub Pages & Local Preview Ready:** [`index.html`](index.html) mengarahkan pratinjau langsung ke [`sections/index.html`](sections/index.html), sedangkan [`build.py`](build.py) mengompilasi semuanya menjadi satu berkas utuh [`index.standalone.html`](index.standalone.html).
 
 ---
 
-## 🧩 Arsitektur Modular (Blade System)
+## Rilis Aktif v1.2 (`sections/`)
 
-Website ini menggunakan prinsip *Single Responsibility Component*. Setiap section disimpan di file terpisah agar memudahkan tim dalam mengedit tanpa takut merusak section lain:
-
-| No | File Komponen | Target DOM ID | Fungsi & Interaktivitas |
+| No | File Komponen | Target ID | Fungsi Utama |
 |:---:|:---|:---|:---|
-| **00** | [`00_header.html`](00_header.html) | `#asc-header-navbar` | Floating Glass Capsule, Mobile Drawer, & Dynamic Scroll Spy |
-| **01** | [`01_profil.html`](01_profil.html) | `#asc-hero-profil` | Hero Section, Awan Parallax, & Kartu 3D Tilt |
-| **02** | [`02_visi_misi.html`](02_visi_misi.html) | `#asc-vm` | Kinetic Typography Scroll & Audio Waveform aesthetic |
-| **03** | [`03_sejarah.html`](03_sejarah.html) | `#asc-sj` | Milestone Garis Waktu Interaktif (2010 - Sekarang) |
-| **03** | [`03_struktur_organisasi.html`](03_struktur_organisasi.html) | `#asc-struktur` | Bagan Hierarki, Stepper Navigasi, Kartu Departemen & LSO |
-| **04** | [`04_pengumuman_agenda.html`](04_pengumuman_agenda.html) | `#asc-pb` | 10 Bidang Pembinaan (Pinned Horizontal Track 520vh) |
-| **05** | [`05_galeri.html`](05_galeri.html) | `#asc-galeri` | Pinned Galeri Foto (480vh) & Accessible Modal Detail |
-| **06** | [`06_prestasi.html`](06_prestasi.html) | `#asc-prestasi` | Statistik Juara, Kartu Trofi MTQMN, & Medali |
-| **07** | [`07_link_medsos.html`](07_link_medsos.html) | `#asc-kontak` | Plarium Interactive Cards, Particle Canvas, & Hub Sekretariat |
-
-> **💡 Mengapa sangat praktis?**  
-> Jika Anda mengedit konten di `03_struktur_organisasi.html` atau file modul lainnya, **halaman `index.html` otomatis menampilkan versi terbaru** tanpa perlu Anda salin-tempel ulang manual!
-
----
-
-## 💻 Cara Menjalankan Secara Lokal
-
-### Prasyarat
-* Komputer dengan Python 3.x (atau ekstensi Live Server di VS Code).
-
-### Langkah Menjalankan:
-1. **Clone repository ini:**
-   ```bash
-   git clone https://github.com/maskaiki/Website-UKM-ASC.git
-   cd Website-UKM-ASC
-   ```
-
-2. **Jalankan development server bawaan:**
-   ```bash
-   python build.py --serve
-   ```
-   *Browser Anda akan otomatis terbuka di `http://localhost:8000/index.html`!*
-
-3. **Ingin mengompilasi menjadi satu file tunggal untuk WordPress?**
-   Jalankan:
-   ```bash
-   python build.py
-   ```
-   Perintah ini akan menggabungkan seluruh komponen menjadi `index.standalone.html` yang siap di-copas ke Elementor/Divi.
+| **00** | [`sections/00_header.html`](sections/00_header.html) | `#asc-hdr` | Header Fixed Editorial, Menu Titik 3, Scroll Spy, & Floating Zoom Hint |
+| **01** | [`sections/01_profil.html`](sections/01_profil.html) | `#asc-hero` | Hero Editorial Profil UKM ASC UM |
+| **02a** | [`sections/02_scroll_asc.html`](sections/02_scroll_asc.html) | `#asc-hero-profil` | Sticky Scroll Reveal Typographic `ASC` |
+| **02b** | [`sections/02_visi_misi.html`](sections/02_visi_misi.html) | `#asc-vm` | Visi & Misi Kinetic Scroll |
+| **03** | [`sections/03_pembinaan.html`](sections/03_pembinaan.html) | `#asc-pb` | 10 Bidang Pembinaan Horizontal Track + Foto & Lightbox Modal |
+| **04** | [`sections/04_struktur_organisasi.html`](sections/04_struktur_organisasi.html) | `#asc-struktur` | Bagan Struktur Organisasi & Stepper Departemen |
+| **05a** | [`sections/05_prestasi.html`](sections/05_prestasi.html) | `#prestasi` | Jejak Prestasi (42 Data): Mode 3D Ribbon, Grid Visual, & Modal Detail |
+| **05b** | [`sections/05_prestasi_input.html`](sections/05_prestasi_input.html) | `#asc-pr-cta` | Ajakan Pelaporan Prestasi Anggota (Tautan Google Form) |
+| **06** | [`sections/06_kabinet.html`](sections/06_kabinet.html) | `#kabinet` | Departemen & Kabinet |
+| **07** | [`sections/07_faq_kontak.html`](sections/07_faq_kontak.html) | `#faq` | Pertanyaan Umum & Informasi Pendaftaran |
+| **08** | [`sections/08_link_medsos.html`](sections/08_link_medsos.html) | `#asc-kontak` | Kanal Media Sosial & Hub Kontak Resmi |
+| **09** | [`sections/09_footer.html`](sections/09_footer.html) | `#asc-footer` | Footer & Jam WIB Langsung |
 
 ---
 
-## 🚀 Deployment ke GitHub Pages
-
-Repositori ini sudah dioptimalkan untuk langsung tayang di **GitHub Pages**:
-
-1. Pastikan seluruh perubahan sudah di-commit dan di-push:
-   ```bash
-   git add .
-   git commit -m "feat: publish updated portal"
-   git push origin <nama-branch>
-   ```
-2. Buka menu **Settings** di repositori GitHub Anda.
-3. Masuk ke tab **Pages** (di sidebar kiri).
-4. Di bagian **Build and deployment > Branch**:
-   * Pilih branch yang ingin dideploy (misalnya `dev-asyam` atau `main`).
-   * Pilih folder `/ (root)`.
-   * Klik **Save**.
-5. Tunggu sekitar 1-2 menit, website resmi akan online di:
-   ```
-   https://<username-github>.github.io/Website-UKM-ASC/
-   ```
-
-*(Catatan: File `.nojekyll` sudah disediakan di root folder agar seluruh file HTML termuat tanpa hambatan parser).*
-
----
-
-## 📂 Struktur Direktori
+## Struktur Direktori
 
 ```plaintext
 Website-UKM-ASC/
-├── .nojekyll                   # Menjamin GitHub Pages menyajikan raw static assets
-├── build.py                    # Dev server & standalone compiler tool
-├── index.html                  # Master Template (Blade Component Loader Engine)
-├── index.standalone.html       # Hasil kompilasi bundel offline all-in-one
-├── 00_header.html              # Komponen 00: Navbar Melayang & Drawer
-├── 01_profil.html              # Komponen 01: Hero Profil & Bento Stats
-├── 02_visi_misi.html           # Komponen 02: Visi & Misi Kinetic Scroll
-├── 03_sejarah.html             # Komponen 03: Sejarah Perjalanan ASC
-├── 03_struktur_organisasi.html # Komponen 03: Bagan Struktur Organisasi 3D
-├── 04_pengumuman_agenda.html   # Komponen 04: 10 Bidang Pembinaan (Scroll Track)
-├── 05_galeri.html              # Komponen 05: Galeri Kegiatan & Lightbox Modal
-├── 06_prestasi.html            # Komponen 06: Prestasi MTQMN & Trophy Cards
-├── 07_link_medsos.html         # Komponen 07: Follow Us, Partikel Canvas, & Footer
-├── galeri/                     # Aset gambar & dokumentasi tangkapan layar
-└── referensi/                  # Aset inspirasi layout & materi pendukung
+├── sections/                  # [AKTIF v1.2] Seluruh modul HTML siap Divi Builder & WordPress
+│   ├── index.html             # Master modular preview loader (media via Google Drive)
+│   ├── 00_header.html         # Komponen 00..09 siap copy-paste mandiri
+│   └── ...
+├── archive/
+│   └── v1/                    # Arsip kode sumber & skrip eksperimen versi awal (v1)
+├── docs/
+│   ├── branding/              # Logo resmi Universitas Negeri Malang & UKM ASC UM
+│   ├── notulensi/             # Notulensi rapat, catatan sejarah, & CSV data prestasi
+│   ├── galeri/                # Dokumentasi tangkapan layar pengembangan
+│   └── referensi/             # Referensi visual & alternatif desain
+├── .gitignore                 # Mengecualikan *.mp4, folder video mentah (realese video/), & cache lokal
+├── .nojekyll                  # Konfigurasi statis GitHub Pages
+├── build.py                   # Compiler index.standalone.html, integrity check, & dev server
+├── index.html                 # Entry point GitHub Pages (redirect ke sections/index.html)
+├── index.standalone.html      # Hasil kompilasi 1 file utuh dari sections/
+├── preview.bat                # Pintasan server lokal Windows
+└── README.md
 ```
 
 ---
 
-## 🛠️ Standar Kode & Kompatibilitas
+## Menjalankan & Memeriksa Secara Lokal
 
-* **Zero Dependencies:** 100% Native Vanilla JavaScript & Modern CSS Grid/Flexbox tanpa framework besar (tidak membutuhkan React, Vue, atau Tailwind) sehingga waktu muat halaman mendekati instan.
-* **WordPress Theme Shield:** Dilengkapi aturan CSS reset `#asc-... *` dan *auto-fix overflow* untuk mencegah bug layout saat disematkan ke dalam tema WordPress (Divi, Elementor, Astra, GeneratePress, dll).
-* **Hardware Accelerated:** Animasi scroll memanfaatkan `translate3d`, `scale`, dan `opacity` untuk menjamin performa stabil di 60 FPS pada desktop maupun perangkat seluler.
+1. **Jalankan server pratinjau lokal:**
+   ```bash
+   python build.py --serve
+   ```
+   Lalu buka `http://localhost:8000/sections/index.html` atau `http://localhost:8000/index.standalone.html`.
 
----
-
-## 👥 Kontribusi & Pemeliharaan
-
-Kontribusi dan saran perbaikan sangat disambut baik!
-1. **Fork** repositori ini.
-2. Buat branch fitur baru (`git checkout -b fitur/nama-fitur`).
-3. Commit perubahan Anda (`git commit -m 'feat: menambahkan fitur baru'`).
-4. Push ke branch Anda (`git push origin fitur/nama-fitur`).
-5. Buat **Pull Request**.
+2. **Kompilasi ulang `index.standalone.html` & cek integritas:**
+   ```bash
+   python build.py --build-only
+   python build.py --check
+   ```
 
 ---
 
-## 🏛️ Hubungi Kami
+## Sekretariat, Kontak & Sosial Media Resmi
 
-**Unit Kegiatan Mahasiswa Al-Qur'an Study Club (UKM ASC)**  
-**Universitas Negeri Malang (UM)**  
-* 📍 **Sekretariat:** Gedung UKM Bersama, Kampus 1 Universitas Negeri Malang, Jl. Semarang No. 5, Malang, Jawa Timur.  
-* 📸 **Instagram:** [@ukmascum](https://instagram.com/ukmascum)  
-* 🎥 **YouTube:** [UKM ASC UM Official](https://youtube.com)  
-* 🌐 **Website Ormawa:** [ormawa.um.ac.id](https://ormawa.um.ac.id)  
+**Al-Qur'an Study Club (`ukmasc`)** — *Official GitHub Al-Qur'an Study Club Universitas Negeri Malang*
 
----
+| Kanal | Keterangan / Tautan |
+| :--- | :--- |
+| **Institusi** | Universitas Negeri Malang |
+| **Sekretariat** | Masjid Al-Hikmah UM |
+| **Email** | [ukm.asc@um.ac.id](mailto:ukm.asc@um.ac.id) |
+| **Website Resmi** | [https://ormawa.um.ac.id/asc-ukm/](https://ormawa.um.ac.id/asc-ukm/) |
+| **GitHub** | [https://github.com/ukmasc](https://github.com/ukmasc) |
+| **Instagram** | [@ukm_asc_um](https://www.instagram.com/ukm_asc_um/) |
+| **YouTube** | [@AlQuranStudyClub](https://www.youtube.com/@AlQuranStudyClub/) |
+| **TikTok** | [@ukm_asc_um](https://www.tiktok.com/@ukm_asc_um) |
 
 <div align="center">
-  <sub>Dikelola dengan ❤️ dan dedikasi oleh Pengurus & Kafilah <b>UKM ASC Universitas Negeri Malang</b>.</sub>
+  <sub>Dikelola oleh <b>Al-Qur'an Study Club — Universitas Negeri Malang</b> · Masjid Al-Hikmah UM</sub>
 </div>

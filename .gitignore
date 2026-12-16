@@ -1,4 +1,19 @@
+# Video & raw release media assets (hanya lokal, tidak di-push ke GitHub)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+realese video/
+realise video/
+release video/
+
+# Temporary research & build caches
 _research_cache/
 gobo_framer_media_1794487900144/
 *.pyc
 __pycache__/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db

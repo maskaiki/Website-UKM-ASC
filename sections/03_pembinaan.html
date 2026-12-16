@@ -186,6 +186,35 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     overflow: hidden;
   }
 
+  #asc-pb .pb-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    z-index: 1;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  #asc-pb .pb-card:hover .pb-photo {
+    transform: scale(1.03);
+  }
+
+  #asc-pb .pb-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(6, 19, 30, 0.56) 0%,
+      rgba(6, 19, 30, 0) 36%,
+      rgba(6, 19, 30, 0) 62%,
+      rgba(6, 19, 30, 0.84) 100%);
+  }
+
   #asc-pb .pb-img.pb-ph {
     background: #091f17;
     padding: 14px 16px;
@@ -205,11 +234,12 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     height: 110px;
     opacity: 0.18;
     pointer-events: none;
+    z-index: 0;
   }
 
   #asc-pb .pb-ph-top {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -224,6 +254,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     letter-spacing: -0.04em;
     color: #e5c166;
     font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
   }
 
   #asc-pb .pb-badges {
@@ -237,8 +268,10 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
   #asc-pb .pb-badge {
     display: inline-flex;
     align-items: center;
-    background: rgba(246, 245, 240, 0.12);
-    border: 1px solid rgba(246, 245, 240, 0.22);
+    background: rgba(9, 31, 23, 0.72);
+    border: 1px solid rgba(246, 245, 240, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     color: #f6f5f0;
     font-size: 11.5px;
     font-weight: 600;
@@ -250,9 +283,11 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: rgba(229, 193, 102, 0.18);
-    border: 1px solid rgba(229, 193, 102, 0.38);
-    color: #e5c166;
+    background: rgba(9, 31, 23, 0.76);
+    border: 1px solid rgba(229, 193, 102, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #f3d27a;
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
@@ -268,7 +303,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 
   #asc-pb .pb-ph-meta {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -282,6 +317,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     letter-spacing: -0.015em;
     color: #ffffff;
     line-height: 1.25;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
 
   #asc-pb .pb-card h3 {
@@ -551,6 +587,319 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
       overflow: hidden;
     }
   }
+  /* Fix wrapper transform agar modal fixed tidak terjebak di section Divi */
+  .et_pb_section:has(#pbModal),
+  .et_pb_section:has(#pbModal) .et_pb_row,
+  .et_pb_section:has(#pbModal) .et_pb_column,
+  .et_pb_section:has(#pbModal) .et_pb_module,
+  .et_pb_section:has(#pbModal) .et_pb_code_inner {
+    transform: none !important;
+  }
+
+  #asc-pb .pb-img {
+    cursor: zoom-in;
+  }
+
+  #asc-pb .pb-ph-meta {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #asc-pb .pb-zoom-hint {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(9, 31, 23, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0.78;
+    transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    pointer-events: none;
+  }
+
+  #asc-pb .pb-img:hover .pb-zoom-hint {
+    opacity: 1;
+    background: #e5c166;
+    border-color: #e5c166;
+    color: #091f17;
+  }
+
+  /* Lightbox Modal Pembinaan */
+  #pbModal,
+  #pbModal *,
+  #pbModal *::before,
+  #pbModal *::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #pbModal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9500 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 28px);
+    background: rgba(9, 19, 28, 0.80);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  #pbModal.is-open {
+    display: flex;
+    animation: pbModalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes pbModalIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #pbModal .pb-modal-dialog {
+    position: relative;
+    width: min(980px, 100%);
+    max-height: 92svh;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.55);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+  }
+
+  #pbModal .pb-modal-media {
+    position: relative;
+    background: #091f17;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    max-height: 86svh;
+    overflow: hidden;
+  }
+
+  #pbModal .pb-modal-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 82svh;
+    object-fit: contain;
+  }
+
+  #pbModal .pb-modal-counter {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(9, 19, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e5c166;
+    font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #pbModal .pb-modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(9, 19, 28, 0.66);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+
+  #pbModal .pb-modal-nav:hover {
+    background: #0d5c3f;
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  #pbModal .pb-modal-prev { left: 12px; }
+  #pbModal .pb-modal-next { right: 12px; }
+
+  #pbModal .pb-modal-body {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    overflow-y: auto;
+    max-height: 92svh;
+    color: #09131c;
+  }
+
+  #pbModal .pb-modal-toprow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  #pbModal .pb-modal-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #pbModal .pb-modal-cat {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #e8f0eb;
+    color: #0d5c3f;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  #pbModal .pb-modal-ig {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(229, 193, 102, 0.22);
+    border: 1px solid rgba(184, 134, 11, 0.35);
+    color: #6b4e04;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  #pbModal .pb-modal-ig:hover {
+    background: #e5c166;
+    color: #091f17;
+  }
+
+  #pbModal .pb-modal-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(9, 19, 28, 0.14);
+    background: #f6f5f0;
+    color: #09131c;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  #pbModal .pb-modal-close:hover {
+    background: #09131c;
+    color: #ffffff;
+  }
+
+  #pbModal .pb-modal-title {
+    margin: 0;
+    font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #09131c;
+    line-height: 1.22;
+  }
+
+  #pbModal .pb-modal-focus {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0d5c3f;
+  }
+
+  #pbModal .pb-modal-sched {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f6f5f0;
+    border: 1px solid rgba(9, 19, 28, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    color: #273545;
+  }
+
+  #pbModal .pb-modal-bullets {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  #pbModal .pb-modal-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #374759;
+  }
+
+  #pbModal .pb-modal-bullets li::before {
+    content: "•";
+    color: #0d5c3f;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+
+  #pbModal .pb-modal-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #0d5c3f;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.18s ease;
+  }
+
+  #pbModal .pb-modal-cta:hover {
+    background: #063726;
+  }
+
+  @media (max-width: 768px) {
+    #pbModal .pb-modal-dialog {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+
+    #pbModal .pb-modal-media {
+      min-height: 220px;
+      max-height: 46svh;
+    }
+
+    #pbModal .pb-modal-body {
+      max-height: none;
+      overflow-y: visible;
+      padding: 18px;
+    }
+  }
 </style>
 
 <section id="asc-pb" aria-label="10 Bidang Pembinaan UKM ASC">
@@ -588,6 +937,36 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     </div>
   </div>
 </section>
+
+<div id="pbModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pbModalTitle">
+  <div class="pb-modal-dialog">
+    <div class="pb-modal-media">
+      <img id="pbModalImg" alt="Foto Pembinaan UKM ASC UM" />
+      <span class="pb-modal-counter" id="pbModalCounter">01 / 10</span>
+      <button type="button" class="pb-modal-nav pb-modal-prev" id="pbModalPrev" aria-label="Bidang sebelumnya">‹</button>
+      <button type="button" class="pb-modal-nav pb-modal-next" id="pbModalNext" aria-label="Bidang berikutnya">›</button>
+    </div>
+    <div class="pb-modal-body">
+      <div>
+        <div class="pb-modal-toprow">
+          <div class="pb-modal-pills">
+            <span class="pb-modal-cat" id="pbModalCat"></span>
+            <a class="pb-modal-ig" id="pbModalIg" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <button type="button" class="pb-modal-close" id="pbModalClose" aria-label="Tutup popup foto">✕</button>
+        </div>
+        <h3 class="pb-modal-title" id="pbModalTitle"></h3>
+        <p class="pb-modal-focus" id="pbModalFocus"></p>
+        <div class="pb-modal-sched" id="pbModalSched"></div>
+        <ul class="pb-modal-bullets" id="pbModalBullets"></ul>
+      </div>
+      <a class="pb-modal-cta" id="pbModalLink" href="#" target="_blank" rel="noopener noreferrer">
+        <span>Daftar Google Form</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- ASC CORE: Satu loader font & pembersih overflow WordPress (Idempoten / Aman digabung) -->
 <script>
@@ -643,6 +1022,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tartil_asc_um_",
         schedule: "Selasa · 16.00–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1gZjtcAR1yL5SzIYjoz7Lr6f_0uaY_jE9",
+        imgPos: "center 82%",
         bullets: [
           "Mempelajari bacaan Al-Qur’an secara tartil dan benar",
           "Mengenal dan mempraktikkan nagham murottal",
@@ -658,6 +1039,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tahfidh_asc_um",
         schedule: "Senin—Kamis · 12.10—13.10 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1mSAEOWvtm97rWeYMehuFCG4qWvPYeVqo",
+        imgPos: "center 55%",
         bullets: [
           "Menambah dan menjaga hafalan Al-Qur’an",
           "Membiasakan muroja’ah secara rutin dan terarah",
@@ -673,6 +1056,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tahsin_asc_um",
         schedule: "Selasa & Kamis · 15.45–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 1 & 2 UM",
+        driveId: "111HeTf5vRkYEoCE8MmVbsYY--IbB2oC-",
+        imgPos: "center 50%",
         bullets: [
           "Memperbaiki makhraj dan tajwid bacaan Al-Qur’an",
           "Meningkatkan kelancaran dan ketepatan membaca",
@@ -688,6 +1073,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/ululmusthofa_um",
         schedule: "Rabu · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 3 UM",
+        driveId: "1SBBhjMzlk2FyjxwkAkcQ1rL0kGCbcLU1",
+        imgPos: "center 59%",
         bullets: [
           "Mempelajari teknik dasar dan lanjutan terbang",
           "Melatih vokal, nada, dan kekompakan tim hadrah",
@@ -703,6 +1090,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/syarhil_asc_um",
         schedule: "Terjadwal Rutin · Sesi Tim",
         loc: "Masjid Al-Hikmah UM",
+        driveId: "1N8Nj01WLwxf29pkiIZ3Z3u0fDpuZw_cS",
+        imgPos: "center 90%",
         bullets: [
           "Mempersiapkan diri menjadi generasi mumpuni dan siap berkompetisi",
           "Mengembangkan kemampuan syarhil, dakwah, dan public speaking",
@@ -718,6 +1107,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/khath_asc_um",
         schedule: "Sabtu · 13.00–16.00 WIB",
         loc: "Masjid Al-Hikmah lt. 1 UM",
+        driveId: "1rq5gN_nQpizSH2RgN5NXf2-iSVIKurVt",
+        imgPos: "center 57%",
         bullets: [
           "Mempelajari kaidah penulisan kaligrafi yang baik dan benar",
           "Melatih ketelitian, estetika, dan konsistensi dalam berkarya",
@@ -733,6 +1124,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/tilawah_asc_um",
         schedule: "Kamis · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1xVfQgGsTpOXK3PiHMG5DKfLkP-Ku7JVG",
+        imgPos: "center 63%",
         bullets: [
           "Mempelajari dan memperdalam berbagai nagham Al-Qur’an",
           "Melatih teknik suara, pernapasan, dan penghayatan bacaan",
@@ -748,6 +1141,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/fahmil_asc_um",
         schedule: "Selasa & Jumat · 15.30–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1p7u4oQpH_7VhuhxMwl7I9bHlt28ihNZm",
+        imgPos: "center 96%",
         bullets: [
           "Mempelajari materi-materi Fahmil Qur'an secara terstruktur",
           "Melatih analisis, ketepatan jawaban, dan kerja tim",
@@ -763,6 +1158,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/daq_asc_um",
         schedule: "Selasa & Jum'at · 15.45–17.00 WIB",
         loc: "Masjid Al-Hikmah lt. 2 UM",
+        driveId: "1yo0YQzfNGXIkAUX3z_hgzxLOToPPTO2O",
+        imgPos: "center 52%",
         bullets: [
           "Mengembangkan skill editing dan desain aplikasi digital",
           "Belajar secara rutin, terarah, dan berkelanjutan",
@@ -778,6 +1175,8 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         igUrl: "https://instagram.com/ktia_asc_um",
         schedule: "Terjadwal Rutin · Sesi Bimbingan",
         loc: "Masjid Al-Hikmah UM",
+        driveId: "1kgOTiWrzUwJqLicFdWw-cFDmcPoFiVx7",
+        imgPos: "center 52%",
         bullets: [
           "Meningkatkan kemampuan menulis karya tulis ilmiah",
           "Memahami penulisan ilmiah umum dan berbasis nilai-nilai universal Al-Qur’an",
@@ -796,6 +1195,38 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     var line = root.querySelector('.pb-uline path');
     var stage = root.querySelector('.pb-stage');
 
+    function buildPhotoUrls(item, size) {
+      var list = [];
+      var sz = size || 'w1000';
+      if (item.img) list.push(item.img);
+      if (item.driveId) {
+        list.push(
+          'https://drive.google.com/thumbnail?id=' + item.driveId + '&sz=' + sz,
+          'https://lh3.googleusercontent.com/d/' + item.driveId + '=' + sz,
+          'https://drive.google.com/uc?export=view&id=' + item.driveId
+        );
+      }
+      return list;
+    }
+
+    function attachPhotoFallback(imgEl, item, size) {
+      if (!imgEl) return;
+      var urls = buildPhotoUrls(item, size);
+      if (!urls.length) { imgEl.style.display = 'none'; return; }
+      imgEl.style.display = 'block';
+      var step = 0;
+      imgEl.onerror = function () {
+        step += 1;
+        if (step < urls.length) {
+          imgEl.src = urls[step];
+        } else {
+          imgEl.onerror = null;
+          imgEl.style.display = 'none';
+        }
+      };
+      imgEl.src = urls[0];
+    }
+
     var ORN_SVG = '<svg class="pb-ph-orn" viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
       '<rect x="22" y="22" width="56" height="56" stroke="#e5c166" stroke-width="1.4"/>' +
       '<rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="#e5c166" stroke-width="1.4"/>' +
@@ -804,7 +1235,11 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     var h = '';
     DATA.forEach(function (x, i) {
       var n = ('0' + (i + 1)).slice(-2);
-      var topPanel = '<div class="pb-img pb-ph" role="img" aria-label="' + x.t + '">' + ORN_SVG +
+      var posStyle = x.imgPos ? ' style="object-position:' + x.imgPos + ';"' : '';
+      var photoHtml = (x.driveId || x.img)
+        ? '<img class="pb-photo" data-pb-idx="' + i + '" alt="Dokumentasi Pembinaan ' + x.t + ' UKM ASC UM" decoding="async"' + posStyle + ' /><div class="pb-scrim" aria-hidden="true"></div>'
+        : '';
+      var topPanel = '<div class="pb-img pb-ph" data-pb-open="' + i + '" role="button" tabindex="0" aria-label="Perbesar foto dokumentasi ' + x.t + '">' + ORN_SVG + photoHtml +
         '<div class="pb-ph-top">' +
         '<span class="pb-ph-num">' + n + '</span>' +
         '<div class="pb-badges">' +
@@ -814,6 +1249,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         '</div>' +
         '<div class="pb-ph-meta">' +
         '<span class="pb-ph-focus">' + x.focus + '</span>' +
+        '<span class="pb-zoom-hint">⤢ Lihat foto</span>' +
         '</div>' +
         '</div>';
 
@@ -838,7 +1274,108 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
         '</div>' +
         '</article>';
     });
-    if (track) track.innerHTML = h;
+    if (track) {
+      track.innerHTML = h;
+      DATA.forEach(function (x, i) {
+        attachPhotoFallback(track.querySelector('img[data-pb-idx="' + i + '"]'), x, 'w1000');
+      });
+    }
+
+    /* Modal Popup Foto Pembinaan (klik foto untuk perbesar full tanpa terpotong) */
+    var pbModal = document.getElementById('pbModal');
+    var pbModalImg = document.getElementById('pbModalImg');
+    var pbModalCounter = document.getElementById('pbModalCounter');
+    var pbModalCat = document.getElementById('pbModalCat');
+    var pbModalIg = document.getElementById('pbModalIg');
+    var pbModalTitle = document.getElementById('pbModalTitle');
+    var pbModalFocus = document.getElementById('pbModalFocus');
+    var pbModalSched = document.getElementById('pbModalSched');
+    var pbModalBullets = document.getElementById('pbModalBullets');
+    var pbModalLink = document.getElementById('pbModalLink');
+    var pbModalClose = document.getElementById('pbModalClose');
+    var pbModalPrev = document.getElementById('pbModalPrev');
+    var pbModalNext = document.getElementById('pbModalNext');
+    var pbModalIdx = 0;
+
+    function openPbModal(idx) {
+      if (!pbModal || idx < 0 || idx >= DATA.length) return;
+      pbModalIdx = idx;
+      var item = DATA[idx];
+      var n = ('0' + (idx + 1)).slice(-2);
+      var tot = ('0' + DATA.length).slice(-2);
+      attachPhotoFallback(pbModalImg, item, 'w1600');
+      if (pbModalImg) pbModalImg.alt = 'Dokumentasi Pembinaan ' + item.t + ' UKM ASC UM';
+      if (pbModalCounter) pbModalCounter.textContent = n + ' / ' + tot;
+      if (pbModalCat) pbModalCat.textContent = item.cat;
+      if (pbModalIg) {
+        pbModalIg.textContent = item.ig + ' ↗';
+        pbModalIg.href = item.igUrl;
+      }
+      if (pbModalTitle) pbModalTitle.textContent = item.t;
+      if (pbModalFocus) pbModalFocus.textContent = item.focus;
+      if (pbModalSched) {
+        pbModalSched.innerHTML =
+          '<div><strong>Jadwal:</strong> ' + item.schedule + '</div>' +
+          '<div><strong>Tempat:</strong> ' + item.loc + '</div>';
+      }
+      if (pbModalBullets) {
+        pbModalBullets.innerHTML = item.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('');
+      }
+      if (pbModalLink) pbModalLink.href = item.link;
+
+      pbModal.classList.add('is-open');
+      pbModal.setAttribute('aria-hidden', 'false');
+      if (document.body) document.body.style.overflowY = 'hidden';
+    }
+
+    function closePbModal() {
+      if (!pbModal) return;
+      pbModal.classList.remove('is-open');
+      pbModal.setAttribute('aria-hidden', 'true');
+      if (document.body) document.body.style.overflowY = '';
+    }
+
+    if (track) {
+      track.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) return;
+        var box = e.target.closest ? e.target.closest('[data-pb-open]') : null;
+        if (!box) return;
+        var idx = parseInt(box.getAttribute('data-pb-open') || '0', 10);
+        openPbModal(idx);
+      });
+      track.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target.closest && e.target.closest('a')) return;
+        var box = e.target.closest ? e.target.closest('[data-pb-open]') : null;
+        if (!box) return;
+        e.preventDefault();
+        var idx = parseInt(box.getAttribute('data-pb-open') || '0', 10);
+        openPbModal(idx);
+      });
+    }
+
+    if (pbModalClose) pbModalClose.addEventListener('click', closePbModal);
+    if (pbModal) {
+      pbModal.addEventListener('click', function (e) {
+        if (e.target === pbModal) closePbModal();
+      });
+    }
+    if (pbModalPrev) {
+      pbModalPrev.addEventListener('click', function () {
+        openPbModal((pbModalIdx - 1 + DATA.length) % DATA.length);
+      });
+    }
+    if (pbModalNext) {
+      pbModalNext.addEventListener('click', function () {
+        openPbModal((pbModalIdx + 1) % DATA.length);
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!pbModal || !pbModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closePbModal();
+      if (e.key === 'ArrowRight') openPbModal((pbModalIdx + 1) % DATA.length);
+      if (e.key === 'ArrowLeft') openPbModal((pbModalIdx - 1 + DATA.length) % DATA.length);
+    });
 
     var cards = track ? [].slice.call(track.children) : [];
     var lefts = [], vw = 1200, vh = 800, trackW = 0, startX = 0, endX = 0, ticking = false;

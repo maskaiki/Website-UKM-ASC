@@ -40,6 +40,25 @@
   .et_pb_section:has(#asc-hdr) .et_pb_row,
   .et_pb_section:has(#asc-hdr) .et_pb_column,
   .et_pb_section:has(#asc-hdr) .et_pb_module,
+  .et_pb_section:has(#asc-hdr) .et_pb_code_inner,
+  #page-container:has(#asc-hdr),
+  #et-main-area:has(#asc-hdr),
+  #main-content:has(#asc-hdr),
+  #et-boc:has(#asc-hdr),
+  .et-l:has(#asc-hdr) {
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+    animation: none !important;
+  }
+
+  .et_pb_section:has(#asc-hdr),
+  .et_pb_section:has(#asc-hdr) .et_pb_row,
+  .et_pb_section:has(#asc-hdr) .et_pb_column,
+  .et_pb_section:has(#asc-hdr) .et_pb_module,
   .et_pb_section:has(#asc-hdr) .et_pb_code_inner {
     width: 100% !important;
     max-width: 100% !important;
@@ -47,7 +66,6 @@
     padding: 0 !important;
     position: relative !important;
     z-index: 9000 !important;
-    transform: none !important;
   }
 
   .hero-o3-shell {
@@ -73,6 +91,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  html body #asc-hdr,
+  #et-boc #asc-hdr,
+  #et-boc .et-l #asc-hdr,
   #asc-hdr {
     position: fixed !important;
     top: 0;
@@ -80,6 +101,7 @@
     right: 0 !important;
     width: 100% !important;
     z-index: 9000 !important;
+    transform: none !important;
     display: block !important;
     background: rgba(246, 245, 240, 0.96);
     color: #09131c;
@@ -263,19 +285,19 @@
     display: none;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-menu-trigger {
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-menu-trigger {
     background: #09131c;
     border-color: #09131c;
     color: #ffffff;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-menu-label-open,
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-dots-icon {
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-menu-label-open,
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-dots-icon {
     display: none;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-menu-label-close,
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-hdr-bar .asc-close-x {
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-menu-label-close,
+  #asc-hdr .asc-hdr-cb:checked~.asc-hdr-bar .asc-close-x {
     display: inline-block;
     font-size: 14px;
   }
@@ -291,7 +313,7 @@
     transition: grid-template-rows 0.3s ease, opacity 0.22s ease;
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-drawer {
+  #asc-hdr .asc-hdr-cb:checked~.asc-drawer {
     grid-template-rows: 1fr;
     opacity: 1;
     border-top-width: 1px;
@@ -302,7 +324,7 @@
     max-height: calc(100svh - 76px);
   }
 
-  #asc-hdr .asc-hdr-cb:checked ~ .asc-drawer .asc-drawer-clip {
+  #asc-hdr .asc-hdr-cb:checked~.asc-drawer .asc-drawer-clip {
     overflow-y: auto;
   }
 
@@ -413,6 +435,195 @@
       padding: 13px 2px;
     }
   }
+
+  /* =======================================================================
+     FLOATING DISPLAY SCALE HINT (Pojok kiri bawah di atas tombol aksesibilitas)
+     ======================================================================= */
+  #ascZoomHint,
+  #ascZoomHint *,
+  #ascZoomHint *::before,
+  #ascZoomHint *::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #ascZoomHint {
+    position: fixed !important;
+    left: 20px !important;
+    bottom: 86px !important;
+    z-index: 8990 !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    pointer-events: none;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #ascZoomHint.is-ready {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #ascZoomHint .asc-zh-card {
+    display: none;
+    pointer-events: auto;
+    width: min(310px, calc(100vw - 40px));
+    padding: 13px 14px 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(9, 19, 28, 0.12);
+    border-left: 3.5px solid #0d5c3f;
+    box-shadow: 0 18px 40px -14px rgba(9, 19, 28, 0.22), 0 2px 8px rgba(9, 19, 28, 0.06);
+    color: #09131c;
+    animation: ascZhPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #ascZoomHint.is-expanded .asc-zh-card {
+    display: block;
+  }
+
+  #ascZoomHint .asc-zh-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  #ascZoomHint .asc-zh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0d5c3f;
+    white-space: nowrap;
+  }
+
+  #ascZoomHint .asc-zh-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0d5c3f;
+    box-shadow: 0 0 0 3px rgba(13, 92, 63, 0.16);
+  }
+
+  #ascZoomHint .asc-zh-close {
+    appearance: none;
+    border: none;
+    background: rgba(9, 19, 28, 0.06);
+    color: #526173;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  #ascZoomHint .asc-zh-close:hover {
+    background: #09131c;
+    color: #ffffff;
+  }
+
+  #ascZoomHint .asc-zh-text {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #273545;
+    margin: 0 0 9px;
+  }
+
+  #ascZoomHint .asc-zh-keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #09131c;
+  }
+
+  #ascZoomHint .asc-zh-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #ascZoomHint .asc-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: #f6f5f0;
+    border: 1px solid rgba(9, 19, 28, 0.22);
+    box-shadow: 0 1.5px 0 rgba(9, 19, 28, 0.16);
+    font-family: 'Geist', 'Plus Jakarta Sans', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: #09131c;
+  }
+
+  #ascZoomHint .asc-zh-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(9, 19, 28, 0.14);
+    box-shadow: 0 8px 20px -8px rgba(9, 19, 28, 0.20);
+    color: #273545;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  #ascZoomHint .asc-zh-pill:hover {
+    opacity: 1;
+    color: #0d5c3f;
+    border-color: rgba(13, 92, 63, 0.40);
+    transform: translateY(-2px);
+  }
+
+  #ascZoomHint.is-expanded .asc-zh-pill {
+    display: none;
+  }
+
+  @keyframes ascZhPop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (max-width: 768px),
+  (hover: none) {
+    #ascZoomHint {
+      display: none !important;
+    }
+  }
 </style>
 
 <div class="asc-hdr-spacer" id="ascHdrSpacer" aria-hidden="true"></div>
@@ -449,12 +660,18 @@
     <div class="asc-drawer-clip">
       <div class="asc-drawer-inner">
         <div class="asc-drawer-grid">
-          <a href="#asc-visi-misi" class="asc-drawer-link"><span class="asc-drawer-num">01</span><span>Visi &amp; Misi</span></a>
-          <a href="#asc-pembinaan" class="asc-drawer-link"><span class="asc-drawer-num">02</span><span>10 Bidang Pembinaan</span></a>
-          <a href="#asc-struktur" class="asc-drawer-link"><span class="asc-drawer-num">03</span><span>Struktur Organisasi</span></a>
-          <a href="#prestasi" class="asc-drawer-link"><span class="asc-drawer-num">04</span><span>Jejak Prestasi (42)</span></a>
-          <a href="#kabinet" class="asc-drawer-link"><span class="asc-drawer-num">05</span><span>Departemen &amp; Kabinet</span></a>
-          <a href="#gabung" class="asc-drawer-link"><span class="asc-drawer-num">06</span><span>Daftar &amp; Kontak</span></a>
+          <a href="#asc-visi-misi" class="asc-drawer-link"><span class="asc-drawer-num">01</span><span>Visi &amp;
+              Misi</span></a>
+          <a href="#asc-pembinaan" class="asc-drawer-link"><span class="asc-drawer-num">02</span><span>10 Bidang
+              Pembinaan</span></a>
+          <a href="#asc-struktur" class="asc-drawer-link"><span class="asc-drawer-num">03</span><span>Struktur
+              Organisasi</span></a>
+          <a href="#prestasi" class="asc-drawer-link"><span class="asc-drawer-num">04</span><span>Jejak Prestasi
+              (42)</span></a>
+          <a href="#kabinet" class="asc-drawer-link"><span class="asc-drawer-num">05</span><span>Departemen &amp;
+              Kabinet</span></a>
+          <a href="#gabung" class="asc-drawer-link"><span class="asc-drawer-num">06</span><span>Daftar &amp;
+              Kontak</span></a>
         </div>
 
         <div class="asc-drawer-foot">
@@ -468,6 +685,27 @@
   <div class="asc-scroll-line" id="ascScrollLine" aria-hidden="true"></div>
 </header>
 
+<aside id="ascZoomHint" aria-label="Tips skala tampilan browser">
+  <div class="asc-zh-card" role="status" aria-live="polite">
+    <div class="asc-zh-head">
+      <span class="asc-zh-badge"><i class="asc-zh-dot" aria-hidden="true"></i>Sesuaikan Skala Layar</span>
+      <button type="button" class="asc-zh-close" id="ascZhClose" aria-label="Perkecil tips"
+        title="Sembunyikan">✕</button>
+    </div>
+    <p class="asc-zh-text">Tampilan terasa kurang rapi atau terpotong? Atur zoom browser agar lebih pas:</p>
+    <div class="asc-zh-keys">
+      <span class="asc-zh-combo"><kbd class="asc-kbd">Ctrl</kbd>+<kbd class="asc-kbd">−</kbd> Perkecil</span>
+      <span aria-hidden="true" style="color:rgba(9,19,28,.28);">·</span>
+      <span class="asc-zh-combo"><kbd class="asc-kbd">Ctrl</kbd>+<kbd class="asc-kbd">+</kbd> Perbesar</span>
+    </div>
+  </div>
+  <button type="button" class="asc-zh-pill" id="ascZhPill"
+    title="Klik untuk panduan menyesuaikan skala layar (Ctrl - / Ctrl +)">
+    <i class="asc-zh-dot" aria-hidden="true"></i>
+    <span>Klik disini bila tampilan kurang pas</span>
+  </button>
+</aside>
+
 <script>
   (function () {
     'use strict';
@@ -479,25 +717,45 @@
     var trigger = hdr.querySelector('.asc-menu-trigger');
     var line = document.getElementById('ascScrollLine');
 
+    function clearFixedBlockers(el) {
+      var cs = window.getComputedStyle(el);
+      if (cs.transform && cs.transform !== 'none') el.style.setProperty('transform', 'none', 'important');
+      if (cs.filter && cs.filter !== 'none') el.style.setProperty('filter', 'none', 'important');
+      if (cs.backdropFilter && cs.backdropFilter !== 'none') el.style.setProperty('backdrop-filter', 'none', 'important');
+      if (cs.perspective && cs.perspective !== 'none') el.style.setProperty('perspective', 'none', 'important');
+      if (cs.contain && cs.contain !== 'none') el.style.setProperty('contain', 'none', 'important');
+      if (cs.willChange && cs.willChange !== 'auto') el.style.setProperty('will-change', 'auto', 'important');
+    }
+
+    function enforceLock(wpTop) {
+      hdr.style.setProperty('position', 'fixed', 'important');
+      hdr.style.setProperty('left', '0', 'important');
+      hdr.style.setProperty('right', '0', 'important');
+      hdr.style.setProperty('width', '100%', 'important');
+      hdr.style.setProperty('z-index', '9000', 'important');
+      hdr.style.setProperty('transform', 'none', 'important');
+      if (typeof wpTop === 'number') hdr.style.setProperty('top', wpTop + 'px', 'important');
+    }
+
     function unlockAncestors() {
       try {
         var p = hdr.parentElement, n = 0;
-        while (p && p !== document.documentElement && n++ < 25) {
-          var cs = window.getComputedStyle(p);
-          if (/hidden|auto|scroll/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
-            p.style.setProperty('overflow', 'visible', 'important');
-          }
-          if (cs.transform && cs.transform !== 'none') {
-            p.style.setProperty('transform', 'none', 'important');
-          }
-          if (p.classList && (p.classList.contains('et_pb_section') || p.classList.contains('et_pb_row') ||
+        while (p && n++ < 30) {
+          clearFixedBlockers(p);
+          if (p !== document.documentElement && p !== document.body) {
+            var cs = window.getComputedStyle(p);
+            if (/hidden|auto|scroll|clip/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
+              p.style.setProperty('overflow', 'visible', 'important');
+            }
+            if (p.classList && (p.classList.contains('et_pb_section') || p.classList.contains('et_pb_row') ||
               p.classList.contains('et_pb_column') || p.classList.contains('et_pb_module') ||
               p.classList.contains('elementor-section'))) {
-            p.style.setProperty('z-index', '9000', 'important');
+              p.style.setProperty('z-index', '9000', 'important');
+            }
           }
           p = p.parentElement;
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     var TARGETS = [
@@ -530,6 +788,13 @@
       if (wpTop !== lastWpTop) {
         lastWpTop = wpTop;
         hdr.style.setProperty('top', wpTop + 'px', 'important');
+      }
+
+      // Self-healing lock: bila ancestor terkena transform/filter dari script Divi saat scroll, bersihkan seketika
+      var actualTop = Math.round(hdr.getBoundingClientRect().top);
+      if (Math.abs(actualTop - wpTop) > 2) {
+        unlockAncestors();
+        enforceLock(wpTop);
       }
 
       var barEl = hdr.querySelector('.asc-hdr-bar') || hdr;
@@ -611,12 +876,72 @@
     });
 
     unlockAncestors();
+    enforceLock(lastWpTop >= 0 ? lastWpTop : 0);
     updateOnScroll();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', function () { unlockAncestors(); schedule(); }, { passive: true });
-    window.addEventListener('load', function () { unlockAncestors(); updateOnScroll(); });
-    [150, 500, 1200, 2200].forEach(function (ms) {
+    window.addEventListener('resize', function () { unlockAncestors(); enforceLock(lastWpTop >= 0 ? lastWpTop : 0); schedule(); }, { passive: true });
+    window.addEventListener('load', function () { unlockAncestors(); enforceLock(lastWpTop >= 0 ? lastWpTop : 0); updateOnScroll(); });
+    [150, 500, 1200, 2200, 4000].forEach(function (ms) {
       setTimeout(function () { unlockAncestors(); updateOnScroll(); }, ms);
     });
+
+    /* ---------- Floating Tips Skala Layar (Ctrl - / Ctrl +) ---------- */
+    var zh = document.getElementById('ascZoomHint');
+    var zhClose = document.getElementById('ascZhClose');
+    var zhPill = document.getElementById('ascZhPill');
+    if (zh && zhClose && zhPill) {
+      var zhTimer = null;
+      var zhDismissed = false;
+      var zhResizeShown = false;
+      try { zhDismissed = window.sessionStorage && window.sessionStorage.getItem('asc_zh_closed') === '1'; } catch (_) { }
+
+      function isTightDesktop() {
+        return window.innerWidth > 768 && (window.innerHeight < 700 || (window.devicePixelRatio || 1) >= 1.15);
+      }
+
+      function setZhOpen(open, autoCollapseMs) {
+        if (zhTimer) { clearTimeout(zhTimer); zhTimer = null; }
+        zh.classList.toggle('is-expanded', !!open);
+        if (open && autoCollapseMs) {
+          zhTimer = setTimeout(function () {
+            zh.classList.remove('is-expanded');
+          }, autoCollapseMs);
+        }
+      }
+
+      setTimeout(function () {
+        zh.classList.add('is-ready');
+        if (!zhDismissed) {
+          setZhOpen(true, isTightDesktop() ? 11000 : 8500);
+        }
+      }, 1400);
+
+      window.addEventListener('resize', function () {
+        if (!zhDismissed && !zhResizeShown && !zh.classList.contains('is-expanded') && isTightDesktop()) {
+          zhResizeShown = true;
+          setZhOpen(true, 8000);
+        }
+      }, { passive: true });
+
+      zhClose.addEventListener('click', function () {
+        zhDismissed = true;
+        try { if (window.sessionStorage) window.sessionStorage.setItem('asc_zh_closed', '1'); } catch (_) { }
+        setZhOpen(false);
+      });
+
+      zhPill.addEventListener('click', function () {
+        setZhOpen(true, 10000);
+      });
+
+      zh.addEventListener('mouseenter', function () {
+        if (zhTimer) { clearTimeout(zhTimer); zhTimer = null; }
+      });
+
+      zh.addEventListener('mouseleave', function () {
+        if (zh.classList.contains('is-expanded')) {
+          zhTimer = setTimeout(function () { zh.classList.remove('is-expanded'); }, 4000);
+        }
+      });
+    }
   })();
 </script>

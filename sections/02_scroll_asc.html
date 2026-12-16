@@ -167,11 +167,11 @@
 
 <!-- 
   PANDUAN GANTI GAMBAR & WARNA:
-  1. Gambar: Isi atribut data-image="../assets/asc-tangan.avif" pada div di bawah,
-     atau via JS: window.ASC_HERO_IMAGE = 'https://drive.google.com/uc?export=view&id=...';
+  1. Gambar: Isi atribut data-image dengan URL Google Drive pada div di bawah,
+     atau via JS: window.ASC_HERO_IMAGE = 'https://lh3.googleusercontent.com/d/...';
   2. Warna background: Standar Warm Stone Krem (#f6f5f0) menyatu dengan tema web ASC.
 -->
-<div id="asc-hero-profil" data-image="../assets/asc-tangan.avif">
+<div id="asc-hero-profil" data-image="https://lh3.googleusercontent.com/d/1EEuFk2JtS9PqgdI5ZO1s8DDv61cUi_Mk=w1600">
   <div class="asc-track">
     <div class="asc-stage">
       <svg class="asc-svg" id="ascSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
@@ -313,19 +313,20 @@
       } catch (e) { /* abaikan jika dibatasi sandbox */ }
     }
 
-    /* ---------- 2. Inisialisasi Gambar dengan Jalur Cadangan (Lokal & Remote Drive) ---------- */
+    /* ---------- 2. Inisialisasi Gambar via Google Drive URL dengan Multi-Endpoint Fallback ---------- */
     function setImage() {
       if (!photo) return;
+      var driveId = '1EEuFk2JtS9PqgdI5ZO1s8DDv61cUi_Mk';
       var userSrc = window.ASC_HERO_IMAGE || root.getAttribute('data-image') || '';
       var fallbacks = [
         userSrc,
-        '../assets/asc-tangan.avif',
-        'assets/asc-tangan.avif',
-        'asc-tangan.avif',
-        '../asc-tangan.avif',
-        'https://lh3.googleusercontent.com/d/1EEuFk2JtS9PqgdI5ZO1s8DDv61cUi_Mk',
-        '../assets/hero-asc-cutout.webp'
-      ].filter(Boolean);
+        'https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1600',
+        'https://lh3.googleusercontent.com/d/' + driveId + '=w1600',
+        'https://lh3.googleusercontent.com/d/' + driveId,
+        'https://drive.google.com/uc?export=view&id=' + driveId
+      ].filter(function (v, i, arr) {
+        return v && arr.indexOf(v) === i;
+      });
 
       var fbIdx = 0;
       function tryNext() {
@@ -333,6 +334,8 @@
           var src = fallbacks[fbIdx++];
           photo.setAttribute('href', src);
           photo.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', src);
+        } else {
+          photo.removeEventListener('error', tryNext);
         }
       }
 
