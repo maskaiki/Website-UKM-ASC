@@ -1,18 +1,146 @@
 <style>
   /* ==========================================================================
-     06. KABINET & DEPARTEMEN — CLEAN ARCHITECTURAL ACCORDION SLICES
+     06. KABINET & DEPARTEMEN — ARCHITECTURAL ACCORDION SLICES (8 UNIT)
+     100% Mandiri & kebal CSS override tema Divi / Elementor WordPress
      ========================================================================== */
-  .slices-container {
-    display: flex;
-    gap: 12px;
-    height: 480px;
+  #kabinet,
+  #kabinet *,
+  #kabinet *::before,
+  #kabinet *::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .dept-slice {
+  #et-boc #kabinet.section,
+  #et-boc .et-l #kabinet.section,
+  #kabinet.section {
+    position: relative;
+    width: 100%;
+    padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 56px);
+    background: #ffffff;
+    border-top: 1px solid rgba(9, 19, 28, 0.08);
+    color: #09131c;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  #kabinet .section-head {
+    max-width: 1360px;
+    margin: 0 auto clamp(28px, 3.6vw, 44px);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  #kabinet .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #0d5c3f;
+  }
+
+  #kabinet .kicker-diamond {
+    width: 20px;
+    height: 1.5px;
+    background: #0d5c3f;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  #kabinet .section-h2 {
+    font-family: var(--font-asc, 'Geist', 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(32px, 4.2vw, 52px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #09131c !important;
+    margin: 10px 0 0 !important;
+    padding: 0 !important;
+  }
+
+  #kabinet .section-h2 span {
+    color: #0d5c3f !important;
+  }
+
+  #kabinet .section-lead {
+    font-size: 15.5px;
+    color: #273545;
+    max-width: 470px;
+    line-height: 1.6;
+    margin: 0 !important;
+  }
+
+  #kabinet .kb-head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  #kabinet .kb-period-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #f6f5f0;
+    border: 1px solid rgba(9, 19, 28, 0.10);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #09131c;
+    white-space: nowrap;
+  }
+
+  #kabinet .kb-period-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0d5c3f;
+    box-shadow: 0 0 0 3px rgba(13, 92, 63, 0.14);
+    flex-shrink: 0;
+  }
+
+  #kabinet .kb-period-pill span {
+    color: #0d5c3f;
+    font-weight: 800;
+  }
+
+  #kabinet .kb-hint {
+    font-size: 13px;
+    font-weight: 500;
+    color: #526173;
+    margin: 0 !important;
+    text-align: right;
+  }
+
+  @media (max-width: 768px) {
+    #kabinet .kb-head-right {
+      align-items: flex-start;
+    }
+
+    #kabinet .kb-hint {
+      text-align: left;
+    }
+  }
+
+  /* Barisan 8 Slice Foto Kabinet As-Syauqi */
+  #kabinet .slices-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    height: 500px;
+  }
+
+  #kabinet .dept-slice {
     flex: 1;
-    min-width: 100px;
+    min-width: 58px;
     border-radius: 16px;
-    padding: 28px 24px;
+    padding: 20px 18px;
     color: #ffffff;
     position: relative;
     overflow: hidden;
@@ -20,115 +148,276 @@
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgb(var(--slice-rgb, 9, 31, 23));
+    border: 1px solid rgba(255, 255, 255, 0.14);
     transition: flex 0.55s cubic-bezier(0.22, 0.31, 0, 1), border-color 0.25s, box-shadow 0.35s;
     box-shadow: 0 12px 28px -12px rgba(9, 19, 28, 0.24);
   }
 
-  .dept-slice-watermark {
+  #kabinet .dept-slice-photo {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover;
+    object-position: center 14%;
+    z-index: 0;
+    opacity: 0.44;
+    filter: saturate(0.92);
+    transform: scale(1.03);
+    transition: opacity 0.5s cubic-bezier(0.22, 0.31, 0, 1), transform 0.65s cubic-bezier(0.22, 0.31, 0, 1), filter 0.45s ease;
+    pointer-events: none;
+  }
+
+  #kabinet .dept-slice-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(var(--slice-rgb, 9, 31, 23), 0.72) 0%, rgba(var(--slice-rgb, 9, 31, 23), 0.28) 38%, rgba(var(--slice-rgb, 9, 31, 23), 0.88) 76%, rgba(var(--slice-rgb, 9, 31, 23), 0.96) 100%);
+    transition: opacity 0.45s ease, background 0.45s ease;
+  }
+
+  #kabinet .dept-slice-watermark {
     position: absolute;
     bottom: -24px;
     right: -24px;
     width: 170px;
     height: 170px;
     color: #e5c166;
-    opacity: 0.10;
+    opacity: 0.12;
+    z-index: 2;
     pointer-events: none;
     transition: transform 0.6s cubic-bezier(0.22, 0.31, 0, 1), opacity 0.35s ease;
   }
 
-  .dept-slice-num {
-    font-size: 13px;
+  #kabinet .dept-slice-num,
+  #kabinet .dept-slice-info {
+    position: relative;
+    z-index: 3;
+  }
+
+  #kabinet .dept-slice-num {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    padding: 5px 12px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    line-height: 1.25;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(9, 19, 28, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
     align-self: flex-start;
+    white-space: nowrap;
   }
 
-  .dept-slice h3 {
-    font-family: var(--font-asc, 'Geist', sans-serif);
-    font-size: 19px;
+  #kabinet .dept-slice-num .num-sep,
+  #kabinet .dept-slice-num .num-label {
+    display: none;
+  }
+
+  #kabinet .dept-slice-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Judul vertikal rapi saat slice ramping tertutup di desktop */
+  #kabinet .dept-slice h3 {
+    font-family: var(--font-asc, 'Geist', 'Plus Jakarta Sans', sans-serif);
+    font-size: 15px;
     font-weight: 800;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.01em;
     line-height: 1.2;
-    margin-bottom: 8px;
-    transition: font-size 0.4s cubic-bezier(0.22, 0.31, 0, 1);
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    transition: font-size 0.35s cubic-bezier(0.22, 0.31, 0, 1);
   }
 
-  .dept-slice p {
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: rgba(246, 245, 240, 0.88);
-    margin-top: 8px;
-    max-width: 400px;
+  #kabinet .dept-slice p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(246, 245, 240, 0.94) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 420px;
     opacity: 0;
     max-height: 0;
     overflow: hidden;
     transform: translateY(8px);
-    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 0.31, 0, 1), max-height 0.4s cubic-bezier(0.22, 0.31, 0, 1);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 0.31, 0, 1), max-height 0.35s cubic-bezier(0.22, 0.31, 0, 1), margin-top 0.35s ease;
   }
 
-  .dept-slice.is-expanded {
-    flex: 3.2;
-    border-color: rgba(229, 193, 102, 0.48);
+  #kabinet .dept-slice.is-expanded {
+    flex: 5.2;
+    padding: 22px 24px;
+    border-color: rgba(229, 193, 102, 0.55);
     box-shadow: 0 20px 40px -16px rgba(9, 19, 28, 0.32);
   }
 
-  .dept-slice.is-expanded .dept-slice-watermark {
+  #kabinet .dept-slice.is-expanded .dept-slice-num .num-sep,
+  #kabinet .dept-slice.is-expanded .dept-slice-num .num-label {
+    display: inline;
+  }
+
+  #kabinet .dept-slice.is-expanded .dept-slice-photo {
+    opacity: 1;
+    filter: saturate(1);
+    transform: scale(1);
+  }
+
+  #kabinet .dept-slice.is-expanded .dept-slice-scrim {
+    background:
+      linear-gradient(180deg, rgba(var(--slice-rgb, 9, 31, 23), 0.14) 0%, rgba(var(--slice-rgb, 9, 31, 23), 0) 24%, rgba(var(--slice-rgb, 9, 31, 23), 0) 56%, rgba(var(--slice-rgb, 9, 31, 23), 0.85) 80%, rgba(var(--slice-rgb, 9, 31, 23), 0.97) 100%);
+  }
+
+  #kabinet .dept-slice.is-expanded .dept-slice-watermark {
     transform: rotate(18deg) scale(1.1);
     opacity: 0.18;
   }
 
-  .dept-slice.is-expanded h3 {
-    font-size: 26px;
+  #kabinet .dept-slice.is-expanded h3 {
+    writing-mode: horizontal-tb;
+    transform: none;
+    white-space: normal;
+    font-size: 24px;
+    letter-spacing: -0.025em;
   }
 
-  .dept-slice.is-expanded p {
+  #kabinet .dept-slice.is-expanded p {
     opacity: 1;
-    max-height: 180px;
+    max-height: 120px;
+    margin-top: 6px !important;
     transform: translateY(0);
     transition-delay: 0.08s;
   }
 
   @media (hover: hover) {
-    .dept-slice:hover {
-      flex: 3.2;
-      border-color: rgba(229, 193, 102, 0.48);
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) {
+      flex: 1;
+      padding: 20px 18px;
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px -12px rgba(9, 19, 28, 0.24);
     }
 
-    .dept-slice:hover .dept-slice-watermark {
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) .dept-slice-num .num-sep,
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) .dept-slice-num .num-label {
+      display: none;
+    }
+
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) .dept-slice-photo {
+      opacity: 0.44;
+      filter: saturate(0.92);
+      transform: scale(1.03);
+    }
+
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) .dept-slice-scrim {
+      background:
+        linear-gradient(180deg, rgba(var(--slice-rgb, 9, 31, 23), 0.72) 0%, rgba(var(--slice-rgb, 9, 31, 23), 0.28) 38%, rgba(var(--slice-rgb, 9, 31, 23), 0.88) 76%, rgba(var(--slice-rgb, 9, 31, 23), 0.96) 100%);
+    }
+
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) .dept-slice-watermark {
+      transform: none;
+      opacity: 0.12;
+    }
+
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) h3 {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+
+    #kabinet .slices-container:hover .dept-slice.is-expanded:not(:hover) p {
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0 !important;
+      transform: translateY(8px);
+      transition-delay: 0s;
+    }
+
+    #kabinet .dept-slice:hover {
+      flex: 5.2;
+      padding: 22px 24px;
+      border-color: rgba(229, 193, 102, 0.55);
+    }
+
+    #kabinet .dept-slice:hover .dept-slice-num .num-sep,
+    #kabinet .dept-slice:hover .dept-slice-num .num-label {
+      display: inline;
+    }
+
+    #kabinet .dept-slice:hover .dept-slice-photo {
+      opacity: 1;
+      filter: saturate(1);
+      transform: scale(1);
+    }
+
+    #kabinet .dept-slice:hover .dept-slice-scrim {
+      background:
+        linear-gradient(180deg, rgba(var(--slice-rgb, 9, 31, 23), 0.14) 0%, rgba(var(--slice-rgb, 9, 31, 23), 0) 24%, rgba(var(--slice-rgb, 9, 31, 23), 0) 56%, rgba(var(--slice-rgb, 9, 31, 23), 0.85) 80%, rgba(var(--slice-rgb, 9, 31, 23), 0.97) 100%);
+    }
+
+    #kabinet .dept-slice:hover .dept-slice-watermark {
       transform: rotate(18deg) scale(1.1);
       opacity: 0.18;
     }
 
-    .dept-slice:hover h3 {
-      font-size: 26px;
+    #kabinet .dept-slice:hover h3 {
+      writing-mode: horizontal-tb;
+      transform: none;
+      white-space: normal;
+      font-size: 24px;
+      letter-spacing: -0.025em;
     }
 
-    .dept-slice:hover p {
+    #kabinet .dept-slice:hover p {
       opacity: 1;
-      max-height: 180px;
+      max-height: 120px;
+      margin-top: 6px !important;
       transform: translateY(0);
     }
   }
 
   @media (max-width: 1180px) {
-    .slices-container {
+    #kabinet .slices-container {
       flex-direction: column;
       height: auto;
     }
 
-    .dept-slice {
+    #kabinet .dept-slice {
       flex: none !important;
-      min-height: 84px;
-      padding: 20px 24px;
+      min-height: 82px;
+      padding: 18px 20px;
     }
 
-    .dept-slice.is-expanded {
-      min-height: 210px;
+    #kabinet .dept-slice-num .num-sep,
+    #kabinet .dept-slice-num .num-label {
+      display: inline;
+    }
+
+    #kabinet .dept-slice h3 {
+      writing-mode: horizontal-tb;
+      transform: none;
+      white-space: normal;
+      font-size: 18px;
+    }
+
+    #kabinet .dept-slice.is-expanded {
+      min-height: 360px;
     }
   }
 </style>
@@ -136,89 +425,206 @@
 <section class="section" id="kabinet">
   <div class="section-head" data-reveal>
     <div>
-      <div class="kicker"><span class="kicker-diamond"></span> 06 · Departemen &amp; Kabinet</div>
-      <h2 class="section-h2">Kabinet &amp; <span>Departemen.</span></h2>
+      <div class="kicker"><span class="kicker-diamond"></span> 06 · Kabinet Khudama’</div>
+      <h2 class="section-h2">Keluarga <span>Asy-Syauqi</span></h2>
     </div>
-    <p class="section-lead">
-      Pilih tiap panel departemen untuk melihat peran strategis dan divisi kerja pengurus UKM ASC UM.
-    </p>
   </div>
 
   <div class="slices-container" data-reveal>
-    <div class="dept-slice is-expanded" style="background:#091f17;">
-      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <div class="dept-slice is-expanded" data-idx="0" style="--slice-rgb:9,31,23;"
+      data-drive-id="1UOnKTgcCXhnC0sgXFkDn_ZWaJ_7laXJN">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1UOnKTgcCXhnC0sgXFkDn_ZWaJ_7laXJN=w1200"
+        alt="Pengurus Inti UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
         <rect x="20" y="20" width="60" height="60" />
         <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
         <circle cx="50" cy="50" r="16" />
       </svg>
-      <span class="dept-slice-num">01 · Inti</span>
-      <div>
-        <h3>Badan Pengurus Harian (BPH)</h3>
-        <p>Pengarah kebijakan strategis, kesekretariatan, pengelolaan keuangan, dan pengawasan mutu organisasi.</p>
+      <span class="dept-slice-num"><span class="num-idx">01</span><span class="num-sep"> · </span><span
+          class="num-label">Pengurus Inti</span></span>
+      <div class="dept-slice-info">
+        <h3>Pengurus Inti (BPH)</h3>
+        <p>Koordinator kebijakan strategis, kesekretariatan, dan tata kelola keuangan UKM ASC UM.</p>
       </div>
     </div>
 
-    <div class="dept-slice" style="background:#3e271c;">
-      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <div class="dept-slice" data-idx="1" style="--slice-rgb:62,39,28;"
+      data-drive-id="1T1Ye_B2v2jb7oo4NqxgxNK1ySd3FIVcD">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1T1Ye_B2v2jb7oo4NqxgxNK1ySd3FIVcD=w1200"
+        alt="Departemen Kaderisasi UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
         <rect x="20" y="20" width="60" height="60" />
         <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
         <circle cx="50" cy="50" r="16" />
       </svg>
-      <span class="dept-slice-num">02 · Pembinaan</span>
-      <div>
+      <span class="dept-slice-num"><span class="num-idx">02</span><span class="num-sep"> · </span><span
+          class="num-label">Kaderisasi</span></span>
+      <div class="dept-slice-info">
+        <h3>Departemen Kaderisasi</h3>
+        <p>Pengelolaan regenerasi SDM (HRD) serta perancangan dan evaluasi event besar UKM ASC (EO).</p>
+      </div>
+    </div>
+
+    <div class="dept-slice" data-idx="2" style="--slice-rgb:13,74,52;"
+      data-drive-id="105LOpNZxBAtiBvP9nv5oNu_-_xmswW9w">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/105LOpNZxBAtiBvP9nv5oNu_-_xmswW9w=w1200"
+        alt="Departemen Pembinaan UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
+        <rect x="20" y="20" width="60" height="60" />
+        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
+        <circle cx="50" cy="50" r="16" />
+      </svg>
+      <span class="dept-slice-num"><span class="num-idx">03</span><span class="num-sep"> · </span><span
+          class="num-label">Pembinaan</span></span>
+      <div class="dept-slice-info">
         <h3>Departemen Pembinaan</h3>
-        <p>Pengelola kurikulum, mentor, dan evaluasi rutin 10 cabang pembinaan Al-Qur'an mahasiswa UM.</p>
+        <p>Penyusun RPP bahan ajar dan penyelenggara pembinaan Al-Qur'an di seluruh kampus UM.</p>
       </div>
     </div>
 
-    <div class="dept-slice" style="background:#0d4a34;">
-      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <div class="dept-slice" data-idx="3" style="--slice-rgb:7,54,37;" data-drive-id="1jMAzu8dJWuQfICRSyFh9ec0UqBJZRgcK">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1jMAzu8dJWuQfICRSyFh9ec0UqBJZRgcK=w1200"
+        alt="Departemen Syiar UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
         <rect x="20" y="20" width="60" height="60" />
         <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
         <circle cx="50" cy="50" r="16" />
       </svg>
-      <span class="dept-slice-num">03 · Dakwah</span>
-      <div>
+      <span class="dept-slice-num"><span class="num-idx">04</span><span class="num-sep"> · </span><span
+          class="num-label">Syiar</span></span>
+      <div class="dept-slice-info">
         <h3>Departemen Syiar</h3>
-        <p>Penyelenggara kajian kampus, festival Qur'ani nasional, dan pengabdian masyarakat desa binaan.</p>
+        <p>Pusat publikasi, dakwah digital, pengelolaan website/medsos, serta humas internal dan eksternal.</p>
       </div>
     </div>
 
-    <div class="dept-slice" style="background:#073625;">
-      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <div class="dept-slice" data-idx="4" style="--slice-rgb:45,30,23;"
+      data-drive-id="1B9ZwwxbcVf9sTyPabnbSMdThox--bene">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1B9ZwwxbcVf9sTyPabnbSMdThox--bene=w1200"
+        alt="Departemen Kesejahteraan UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
         <rect x="20" y="20" width="60" height="60" />
         <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
         <circle cx="50" cy="50" r="16" />
       </svg>
-      <span class="dept-slice-num">04 · Media</span>
-      <div>
-        <h3>Departemen Media &amp; Humas</h3>
-        <p>Tim kreatif peraih Juara 1 Pengelolaan Media OTY yang menangani identitas visual, media sosial, dan relasi eksternal.</p>
-      </div>
-    </div>
-
-    <div class="dept-slice" style="background:#2d1e17;">
-      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <rect x="20" y="20" width="60" height="60" />
-        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
-        <circle cx="50" cy="50" r="16" />
-      </svg>
-      <span class="dept-slice-num">05 · Internal</span>
-      <div>
+      <span class="dept-slice-num"><span class="num-idx">05</span><span class="num-sep"> · </span><span
+          class="num-label">Kesejahteraan</span></span>
+      <div class="dept-slice-info">
         <h3>Departemen Kesejahteraan</h3>
-        <p>Penjaga solidaritas internal pengurus, kewirausahaan organisasi, dan inventaris sekretariat.</p>
+        <p>Pemelihara inventaris, ketakmiran masjid, serta pengelola unit kewirausahaan dan jasa UKM ASC.</p>
+      </div>
+    </div>
+
+    <div class="dept-slice" data-idx="5" style="--slice-rgb:16,62,54;"
+      data-drive-id="1ntHjoU9ZlAfTMm86LFQcbUO9SQWBlqd1">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1ntHjoU9ZlAfTMm86LFQcbUO9SQWBlqd1=w1200"
+        alt="LSO TDI UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
+        <rect x="20" y="20" width="60" height="60" />
+        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
+        <circle cx="50" cy="50" r="16" />
+      </svg>
+      <span class="dept-slice-num"><span class="num-idx">06</span><span class="num-sep"> · </span><span
+          class="num-label">LSO TDI</span></span>
+      <div class="dept-slice-info">
+        <h3>LSO TDI</h3>
+        <p>Penyelenggara agenda pembinaan keagamaan Tafaqquh fii Diinil Islam bersama dosen PAI UM.</p>
+      </div>
+    </div>
+
+    <div class="dept-slice" data-idx="6" style="--slice-rgb:31,46,71;"
+      data-drive-id="1yoJdv6r19JCTve4n_T7P6KsEpRi9cG5s">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1yoJdv6r19JCTve4n_T7P6KsEpRi9cG5s=w1200"
+        alt="LSO PP2 Kampus 2 UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
+        <rect x="20" y="20" width="60" height="60" />
+        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
+        <circle cx="50" cy="50" r="16" />
+      </svg>
+      <span class="dept-slice-num"><span class="num-idx">07</span><span class="num-sep"> · </span><span
+          class="num-label">LSO Kampus II</span></span>
+      <div class="dept-slice-info">
+        <h3>LSO Kampus II (PP2)</h3>
+        <p>Pengelola SDM, pembinaan, syiar, media, kesejahteraan, dan inventaris UKM ASC di Kampus 2 UM.</p>
+      </div>
+    </div>
+
+    <div class="dept-slice" data-idx="7" style="--slice-rgb:74,53,21;"
+      data-drive-id="1UoyheVAB-HfJxk6dQTePonS5IJ1Zkk9P">
+      <img class="dept-slice-photo" src="https://lh3.googleusercontent.com/d/1UoyheVAB-HfJxk6dQTePonS5IJ1Zkk9P=w1200"
+        alt="LSO PP3 Kampus 3 UKM ASC UM 2026" loading="eager" decoding="async" />
+      <div class="dept-slice-scrim" aria-hidden="true"></div>
+      <svg class="dept-slice-watermark" width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+        stroke-width="1.5" aria-hidden="true">
+        <rect x="20" y="20" width="60" height="60" />
+        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
+        <circle cx="50" cy="50" r="16" />
+      </svg>
+      <span class="dept-slice-num"><span class="num-idx">08</span><span class="num-sep"> · </span><span
+          class="num-label">LSO Kampus III</span></span>
+      <div class="dept-slice-info">
+        <h3>LSO Kampus III (PP3)</h3>
+        <p>Pengelola SDM, pembinaan, syiar, media, kesejahteraan, dan aset UKM ASC di Kampus 3 UM.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ASC CORE: Font loader (idempoten) -->
+<script>
+  (function (w, d) {
+    if (!d.getElementById('asc-fonts')) {
+      var l = d.createElement('link'); l.id = 'asc-fonts'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@500..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap';
+      d.head.appendChild(l);
+    }
+  })(window, document);
+</script>
+
 <script>
   (function () {
     'use strict';
-    const deptSlices = document.querySelectorAll('.dept-slice');
-    deptSlices.forEach((slice) => {
-      slice.addEventListener('click', () => {
-        deptSlices.forEach((s) => s.classList.remove('is-expanded'));
+    var root = document.getElementById('kabinet');
+    if (!root) return;
+    var deptSlices = [].slice.call(root.querySelectorAll('.dept-slice'));
+
+    function attachFallback(imgEl, id) {
+      if (!imgEl || !id) return;
+      var urls = [
+        'https://drive.google.com/thumbnail?id=' + id + '&sz=w1200',
+        'https://drive.google.com/uc?export=view&id=' + id
+      ];
+      var step = 0;
+      imgEl.addEventListener('error', function onErr() {
+        if (step < urls.length) {
+          imgEl.src = urls[step++];
+        } else {
+          imgEl.removeEventListener('error', onErr);
+          imgEl.style.display = 'none';
+        }
+      });
+    }
+
+    deptSlices.forEach(function (slice) {
+      var id = slice.getAttribute('data-drive-id');
+      var img = slice.querySelector('.dept-slice-photo');
+      attachFallback(img, id);
+      slice.addEventListener('click', function () {
+        deptSlices.forEach(function (s) { s.classList.remove('is-expanded'); });
         slice.classList.add('is-expanded');
       });
     });

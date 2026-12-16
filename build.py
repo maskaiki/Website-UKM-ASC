@@ -61,7 +61,7 @@ def check_integrity():
         else:
             print(f"  ✅ {s} ({sp.stat().st_size:,} bytes)")
 
-    for img_sec in ("01_profil.html", "02_scroll_asc.html", "03_pembinaan.html", "05_prestasi.html"):
+    for img_sec in ("01_profil.html", "02_scroll_asc.html", "03_pembinaan.html", "05_prestasi.html", "06_kabinet.html"):
         sp = SECTIONS_DIR / img_sec
         if sp.exists():
             txt = sp.read_text(encoding="utf-8")
