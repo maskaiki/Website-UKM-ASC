@@ -769,8 +769,8 @@
               (42)</span></a>
           <a href="#kabinet" class="asc-drawer-link"><span class="asc-drawer-num">05</span><span>Departemen &amp;
               Kabinet</span></a>
-          <a href="#gabung" class="asc-drawer-link"><span class="asc-drawer-num">06</span><span>Daftar &amp;
-              Kontak</span></a>
+          <a href="#asc-kontak" class="asc-drawer-link"><span class="asc-drawer-num">06</span><span>Kontak &amp;
+              Media Sosial</span></a>
         </div>
 
         <div class="asc-drawer-foot">
@@ -863,7 +863,7 @@
       { href: '#asc-struktur', sel: ['#asc-struktur'], sticky: true },
       { href: '#prestasi', sel: ['#prestasi', '#asc-prestasi', '#galeri'], sticky: false },
       { href: '#kabinet', sel: ['#kabinet'], sticky: false },
-      { href: '#gabung', sel: ['#gabung', '#faq', '#asc-kontak'], sticky: false }
+      { href: '#asc-kontak', sel: ['#asc-kontak', '#asc-medsos', '#gabung', '#faq'], sticky: false }
     ];
 
     function findEl(sel) {
@@ -1521,7 +1521,7 @@
 <!-- END COMPONENT: 01_profil.html -->
 
 
-<!-- START COMPONENT: 02_scroll_asc.html -->
+<!-- START COMPONENT: 02a_scroll_asc.html -->
 <style>
   /* ==========================================================================
      02. APPLE M4 SIGNATURE SCROLL REVEAL (ASC TYPOGRAPHIC PHOTO FRAME)
@@ -2025,10 +2025,10 @@
     }
   })();
 </script>
-<!-- END COMPONENT: 02_scroll_asc.html -->
+<!-- END COMPONENT: 02a_scroll_asc.html -->
 
 
-<!-- START COMPONENT: 02_visi_misi.html -->
+<!-- START COMPONENT: 02b_visi_misi.html -->
 <!-- =====================================================================
 UKM ASC UNIVERSITAS NEGERI MALANG - SECTION 02: VISI & MISI (KINETIC SCROLL)
 Cara pakai di WordPress (Elementor / Divi):
@@ -3175,7 +3175,7 @@ Cara pakai di WordPress (Elementor / Divi):
     }
   })();
 </script>
-<!-- END COMPONENT: 02_visi_misi.html -->
+<!-- END COMPONENT: 02b_visi_misi.html -->
 
 
 <!-- START COMPONENT: 03_pembinaan.html -->
@@ -5850,7 +5850,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 <!-- END COMPONENT: 04_struktur_organisasi.html -->
 
 
-<!-- START COMPONENT: 05_prestasi.html -->
+<!-- START COMPONENT: 05a_prestasi.html -->
 <!-- =====================================================================
   UKM ASC UM - SECTION 05A: JEJAK PRESTASI SHOWCASE (3D RIBBON & GRID)
   Mandiri 1 file untuk Divi Builder (dipisahkan dari bagian input CTA).
@@ -7703,10 +7703,10 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     requestAnimationFrame(loop);
   })();
 </script>
-<!-- END COMPONENT: 05_prestasi.html -->
+<!-- END COMPONENT: 05a_prestasi.html -->
 
 
-<!-- START COMPONENT: 05_prestasi_input.html -->
+<!-- START COMPONENT: 05b_prestasi_input.html -->
 <!-- =====================================================================
   UKM ASC UM - SECTION 05B: PRESTASI INPUT CTA (LAPORKAN PRESTASIMU)
   Mandiri 1 file untuk Divi Builder (dipisahkan dari showcase prestasi).
@@ -7967,7 +7967,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     window.addEventListener('resize', onScroll, { passive: true });
   })();
 </script>
-<!-- END COMPONENT: 05_prestasi_input.html -->
+<!-- END COMPONENT: 05b_prestasi_input.html -->
 
 
 <!-- START COMPONENT: 06_kabinet.html -->
@@ -8611,302 +8611,9 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
 <!-- END COMPONENT: 06_kabinet.html -->
 
 
-<!-- START COMPONENT: 07_faq_kontak.html -->
-<style>
-  /* ==========================================================================
-     07. FAQ ACCORDION & FORM PENDAFTARAN (CLEAN EDITORIAL, ZERO SLOP)
-     ========================================================================== */
-  .faq-contact-grid {
-    display: grid;
-    grid-template-columns: 6fr 6fr;
-    gap: 48px;
-    align-items: start;
-  }
-
-  .faq-box {
-    background: #ffffff;
-    border: 1px solid rgba(9, 19, 28, 0.10);
-    border-radius: 16px;
-    padding: 8px 28px;
-  }
-
-  .faq-item {
-    border-bottom: 1px solid rgba(9, 19, 28, 0.10);
-  }
-
-  .faq-item:last-child {
-    border-bottom: 0;
-  }
-
-  .faq-btn {
-    width: 100%;
-    padding: 22px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    text-align: left;
-    font-size: 17.5px;
-    font-weight: 700;
-    color: var(--ink, #09131c);
-  }
-
-  .faq-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: #f6f5f0;
-    border: 1px solid rgba(9, 19, 28, 0.10);
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-    color: var(--emerald-700, #0d5c3f);
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-    flex-shrink: 0;
-  }
-
-  .faq-plus {
-    display: inline-block;
-    line-height: 1;
-    transition: transform 0.28s cubic-bezier(0.22, 0.31, 0, 1);
-  }
-
-  .faq-item.is-open .faq-icon {
-    background: var(--emerald-700, #0d5c3f);
-    border-color: var(--emerald-700, #0d5c3f);
-    color: #ffffff;
-  }
-
-  .faq-item.is-open .faq-plus {
-    transform: rotate(45deg);
-  }
-
-  .faq-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.22, 0.31, 0, 1);
-  }
-
-  .faq-content p {
-    padding-bottom: 22px;
-    font-size: 15px;
-    color: #273545;
-    line-height: 1.65;
-    text-align: left;
-  }
-
-  .contact-card {
-    background: #ffffff;
-    border: 1px solid rgba(9, 19, 28, 0.10);
-    border-radius: 16px;
-    padding: 36px;
-  }
-
-  .contact-card h3 {
-    font-family: var(--font-asc, 'Geist', sans-serif);
-    font-size: clamp(26px, 2.4vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--ink, #09131c);
-    margin: 8px 0 20px;
-  }
-
-  .input-field {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 8px;
-    border: 1px solid rgba(9, 19, 28, 0.14);
-    background: #f6f5f0;
-    font-family: var(--font-ui, 'Plus Jakarta Sans', sans-serif);
-    font-size: 15px;
-    color: var(--ink, #09131c);
-    margin-bottom: 12px;
-    outline: none;
-    transition: border-color 0.18s, background 0.18s;
-  }
-
-  .input-field:focus {
-    background: #ffffff;
-    border-color: var(--emerald-700, #0d5c3f);
-  }
-
-  .humas-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(9, 19, 28, 0.10);
-  }
-
-  .humas-strip-title {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink, #09131c);
-  }
-
-  .humas-strip-sub {
-    font-size: 13.5px;
-    color: #526173;
-    margin-top: 4px;
-    line-height: 1.5;
-  }
-
-  .humas-ig-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    border: 1px solid rgba(9, 19, 28, 0.16);
-    background: #f6f5f0;
-    color: var(--ink, #09131c);
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-    font-weight: 700;
-    flex-shrink: 0;
-    transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
-  }
-
-  .humas-ig-btn:hover {
-    background: var(--emerald-700, #0d5c3f);
-    border-color: var(--emerald-700, #0d5c3f);
-    color: #ffffff;
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 1024px) {
-    .faq-contact-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-
-    .contact-card {
-      padding: 24px;
-    }
-
-    .faq-box {
-      padding: 4px 20px;
-    }
-  }
-</style>
-
-<section class="section" id="faq">
-  <div class="faq-contact-grid">
-    <div data-reveal>
-      <div class="kicker"><span class="kicker-diamond"></span> 07 · Pertanyaan Umum</div>
-      <h2 class="section-h2" style="margin-bottom:28px;">Sebelum <span>Bergabung.</span></h2>
-
-      <div class="faq-box">
-        <div class="faq-item is-open">
-          <button type="button" class="faq-btn">
-            <span>Apakah harus sudah lancar mengaji untuk ikut UKM ASC?</span>
-            <span class="faq-icon"><span class="faq-plus">+</span></span>
-          </button>
-          <div class="faq-content" style="max-height:220px;">
-            <p>Sama sekali tidak. Kami menyediakan bidang <strong>Tahsinul Qur'an</strong> yang membimbing mahasiswa dari tingkat paling dasar dengan suasana belajar yang ramah, sabar, dan bebas rasa sungkan.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-btn">
-            <span>Apakah terbuka untuk mahasiswa semua jurusan di UM?</span>
-            <span class="faq-icon"><span class="faq-plus">+</span></span>
-          </button>
-          <div class="faq-content">
-            <p>Ya, terbuka untuk seluruh mahasiswa Universitas Negeri Malang dari fakultas mana pun sesuai semboyan kami: <em>Berdiri di atas dan untuk semua golongan</em>.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-btn">
-            <span>Bagaimana jika saya tertarik di bidang desain, IT, atau musik?</span>
-            <span class="faq-icon"><span class="faq-plus">+</span></span>
-          </button>
-          <div class="faq-content">
-            <p>ASC memiliki bidang <strong>Desain Aplikasi Al-Qur'an (DAQ)</strong> untuk peminat UI/UX &amp; pemrograman, <strong>Khaththil Qur'an</strong> untuk seni visual/kaligrafi, serta <strong>Voice of ASC</strong> dan <strong>Ulul Musthofa</strong> untuk seni vokal &amp; hadrah.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-card" id="gabung" data-reveal>
-      <div class="kicker"><span class="kicker-diamond"></span> Pendaftaran &amp; Kolaborasi</div>
-      <h3>Mari Bertumbuh Bersama.</h3>
-
-      <form id="joinForm">
-        <input type="text" class="input-field" placeholder="Nama Lengkap &amp; Fakultas / Angkatan" required />
-        <input type="text" class="input-field" placeholder="Alamat Email atau Nomor WhatsApp" required />
-        <input type="text" class="input-field" placeholder="Bidang Pembinaan yang Diminati (Misal: Tahsin / DAQ / Tilawah)" />
-        <textarea class="input-field" rows="3" placeholder="Pesan atau pertanyaan singkat..."></textarea>
-        <button type="submit" class="btn-primary-pill" style="width:100%;">
-          <span>Kirim Pendaftaran / Pesan</span>
-          <span aria-hidden="true">→</span>
-        </button>
-        <p id="formSuccess" style="display:none;margin-top:14px;font-size:14px;font-weight:700;color:var(--emerald-700);">
-          Pesan berhasil tercatat! Menghubungkan ke WhatsApp Tim Humas UKM ASC UM…
-        </p>
-      </form>
-
-      <div class="humas-strip">
-        <div>
-          <div class="humas-strip-title">Respon Cepat via Humas</div>
-          <p class="humas-strip-sub">
-            DM langsung ke <strong>@ukm_asc_um</strong> atau kunjungi Sekretariat Kompleks Masjid Al-Hikmah UM.
-          </p>
-        </div>
-        <a href="https://instagram.com/ukm_asc_um" target="_blank" rel="noopener" class="humas-ig-btn" aria-label="Buka Instagram UKM ASC UM">↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script>
-  (function () {
-    'use strict';
-
-    document.querySelectorAll('.faq-item').forEach((item) => {
-      const btn = item.querySelector('.faq-btn');
-      const content = item.querySelector('.faq-content');
-      if (!btn || !content) return;
-      btn.addEventListener('click', () => {
-        const isOpen = item.classList.toggle('is-open');
-        content.style.maxHeight = isOpen ? content.scrollHeight + 'px' : '0px';
-      });
-    });
-
-    const joinForm = document.getElementById('joinForm');
-    const formSuccess = document.getElementById('formSuccess');
-    if (joinForm) {
-      joinForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (formSuccess) formSuccess.style.display = 'block';
-        const inputs = joinForm.querySelectorAll('.input-field');
-        const nama = inputs[0] ? inputs[0].value.trim() : '';
-        const kontak = inputs[1] ? inputs[1].value.trim() : '';
-        const bidang = inputs[2] ? inputs[2].value.trim() : '';
-        const pesan = inputs[3] ? inputs[3].value.trim() : '';
-        const text = "Assalamu'alaikum Humas UKM ASC UM, saya ingin mendaftar/bertanya:\n\n" +
-          "*Nama:* " + nama + "\n" +
-          "*Kontak:* " + kontak + "\n" +
-          (bidang ? "*Bidang Minat:* " + bidang + "\n" : "") +
-          (pesan ? "*Pesan:* " + pesan + "\n" : "");
-        const waUrl = 'https://wa.me/6281284129092?text=' + encodeURIComponent(text);
-        setTimeout(() => {
-          window.open(waUrl, '_blank');
-        }, 800);
-        e.target.reset();
-      });
-    }
-  })();
-</script>
-
-<!-- END COMPONENT: 07_faq_kontak.html -->
-
-
-<!-- START COMPONENT: 08_link_medsos.html -->
+<!-- START COMPONENT: 07_link_medsos.html -->
 <!-- =====================================================================
-  UKM ASC UNIVERSITAS NEGERI MALANG - SECTION 08: KANAL MEDIA SOSIAL
+  UKM ASC UNIVERSITAS NEGERI MALANG - SECTION 07: KANAL MEDIA SOSIAL
   Desain: Matte Obsidian-Emerald · Geometri 16px/8px · Zero AI Slop
 ====================================================================== -->
 
@@ -9577,142 +9284,7 @@ dengan overflow:hidden. Di Elementor: Container > Advanced > Overflow = Default.
     });
   })();
 </script>
-<!-- END COMPONENT: 08_link_medsos.html -->
-
-
-<!-- START COMPONENT: 09_footer.html -->
-<style>
-  /* ==========================================================================
-     09. FOOTER EDITORIAL + JAM WIB
-     ========================================================================== */
-  .site-footer {
-    background: #091f17;
-    color: #ffffff;
-    padding: 72px var(--pad-x, clamp(20px, 4vw, 56px)) 32px;
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
-    position: relative;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 48px;
-    margin-bottom: 56px;
-  }
-
-  .footer-cols {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-
-  .footer-col h4 {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #e5c166;
-    margin-bottom: 14px;
-  }
-
-  .footer-col a,
-  .footer-col p {
-    display: block;
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: rgba(246, 245, 240, 0.80);
-    margin-bottom: 8px;
-    transition: color 0.18s;
-  }
-
-  .footer-col a:hover {
-    color: #ffffff;
-  }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 13.5px;
-    color: rgba(246, 245, 240, 0.68);
-  }
-
-  @media (max-width: 1180px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .footer-cols {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div>
-      <div class="brand-logo" style="color:#ffffff;font-size:42px;">ASC<span style="color:#e5c166;">.</span></div>
-      <p style="font-size:15.5px;line-height:1.65;color:rgba(246,245,240,0.8);max-width:400px;margin-top:14px;">
-        Unit Kegiatan Mahasiswa Al-Qur'an Study Club Universitas Negeri Malang. Berdiri di atas dan untuk semua golongan.
-      </p>
-    </div>
-
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Navigasi</h4>
-        <a href="#asc-visi-misi">Visi &amp; Misi</a>
-        <a href="#asc-pembinaan">Bidang Pembinaan</a>
-        <a href="#asc-struktur">Struktur Organisasi</a>
-        <a href="#prestasi">Jejak Prestasi</a>
-        <a href="#kabinet">Kabinet &amp; Departemen</a>
-      </div>
-      <div class="footer-col">
-        <h4>Sekretariat</h4>
-        <p>Kompleks Masjid Al-Hikmah</p>
-        <p>Universitas Negeri Malang</p>
-        <p>Jl. Semarang No. 5, Kota Malang</p>
-      </div>
-      <div class="footer-col">
-        <h4>Kanal Resmi</h4>
-        <a href="https://instagram.com/ukm_asc_um" target="_blank" rel="noopener">Instagram @ukm_asc_um</a>
-        <a href="mailto:ukm.asc@um.ac.id">ukm.asc@um.ac.id</a>
-        <a href="https://ormawa.um.ac.id/asc-ukm/" target="_blank" rel="noopener">Portal Ormawa UM</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <span>Kota Malang, Jawa Timur</span>
-    <span id="wibClock">Waktu Malang · --:--:-- WIB</span>
-    <span>© 2026 UKM Al-Qur'an Study Club UM</span>
-  </div>
-</footer>
-
-<script>
-  (function () {
-    'use strict';
-    const clockEl = document.getElementById('wibClock');
-    function updateClock() {
-      if (!clockEl) return;
-      const t = new Intl.DateTimeFormat('id-ID', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).format(new Date());
-      clockEl.textContent = `Waktu Malang · ${t} WIB`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-  })();
-</script>
-
-<!-- END COMPONENT: 09_footer.html -->
+<!-- END COMPONENT: 07_link_medsos.html -->
 
 
 </body>

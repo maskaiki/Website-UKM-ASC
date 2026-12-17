@@ -8,6 +8,10 @@ realese video/
 realise video/
 release video/
 
+# Arsip dokumentasi & aset lokal untuk Google Drive (hanya lokal, tidak di-push ke GitHub)
+*.zip
+docs/
+
 # Temporary research & build caches
 _research_cache/
 gobo_framer_media_1794487900144/

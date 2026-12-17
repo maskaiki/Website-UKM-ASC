@@ -1,16 +1,14 @@
 <div align="center">
 
-  <p>
-    <img src="docs/branding/logo-um.png" alt="Logo Universitas Negeri Malang" height="72" />
-    &nbsp;&nbsp;&nbsp;&nbsp;
-    <img src="docs/branding/logo-asc.jpg" alt="Logo UKM Al-Qur'an Study Club UM" height="72" />
+  <p align="center">
+    <img src="branding/readme-header.png" alt="Header Logo Universitas Negeri Malang & UKM Al-Qur’an Study Club UM" width="460" />
   </p>
 
-  # Al-Qur'an Study Club (`ukmasc`)
-  ### **Official GitHub Al-Qur'an Study Club Universitas Negeri Malang**
+  # Al-Qur’an Study Club (`ukmasc`)
+  ### **Official GitHub Al-Qur’an Study Club Universitas Negeri Malang**
 
   <p align="center">
-    <em>"Membina Generasi Qur'ani yang Berkarakter, Berprestasi, dan Berkontribusi Nyata."</em>
+    <em>"Membina Generasi Qur’ani yang Berkarakter, Berprestasi, dan Berkontribusi Nyata."</em>
   </p>
 
   <p align="center">
@@ -22,7 +20,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Release-v1.2%20(sections)-10b981?style=flat-square" alt="Release v1.2" />
+    <img src="https://img.shields.io/badge/Release-v2026.12-10b981?style=flat-square" alt="Release v2026.12" />
     <img src="https://img.shields.io/badge/WordPress-Divi%20%26%20Elementor%20Ready-21759b?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress Ready" />
     <img src="https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-09131c?style=flat-square" alt="Tech Stack" />
   </p>
@@ -33,30 +31,29 @@
 
 ## Tentang Proyek
 
-Repositori ini memuat kode sumber resmi untuk **Portal Web UKM Al-Qur'an Study Club (ASC) Universitas Negeri Malang** yang tayang di [ormawa.um.ac.id/asc-ukm](https://ormawa.um.ac.id/asc-ukm/).
+Repositori ini memuat kode sumber resmi untuk **Portal Web UKM Al-Qur’an Study Club (ASC) Universitas Negeri Malang** yang tayang di [ormawa.um.ac.id/asc-ukm](https://ormawa.um.ac.id/asc-ukm/).
 
-Seluruh kode produksi aktif (**Release v1.2**) dipusatkan di folder [`sections/`](sections/) menggunakan arsitektur **Modular Self-Contained Section**:
-1. **WordPress Copy-Paste Ready:** Setiap file di `sections/` bersifat mandiri (HTML + CSS + JS terisolasi dalam satu file), bebas ketergantungan aset lokal (media disajikan lewat Google Drive), dan ramah firewall **ModSecurity Divi/Elementor**.
-2. **GitHub Pages & Local Preview Ready:** [`index.html`](index.html) mengarahkan pratinjau langsung ke [`sections/index.html`](sections/index.html), sedangkan [`build.py`](build.py) mengompilasi semuanya menjadi satu berkas utuh [`index.standalone.html`](index.standalone.html).
+Seluruh kode produksi aktif (**Release v2026.12**) dipusatkan di folder [`v2026.12/`](v2026.12/) menggunakan arsitektur **Modular Self-Contained Section**:
+1. **WordPress Copy-Paste Ready:** Setiap file di `v2026.12/` bersifat mandiri (HTML + CSS + JS terisolasi dalam satu file), bebas ketergantungan aset lokal (media disajikan lewat Google Drive), dan ramah firewall **ModSecurity Divi/Elementor**.
+2. **GitHub Pages (`github.io`) Backup & Local Preview Ready:** [`index.html`](index.html) mengarahkan pengunjung langsung ke rilis aktif [`v2026.12/index.html`](v2026.12/index.html) sebagai *backup mirror* daring, sedangkan [`build.py`](build.py) mengompilasi semuanya menjadi satu berkas utuh [`index.standalone.html`](index.standalone.html).
+3. **Repositori Bersih Kode:** Seluruh dokumentasi PDF, DOCX, CSV, notulensi, dan galeri tangkapan layar dipisahkan dari GitHub untuk penyimpanan arsip Google Drive pengurus berikutnya (kecuali aset header & footer di [`branding/`](branding/) khusus tampilan README ini).
 
 ---
 
-## Rilis Aktif v1.2 (`sections/`)
+## Rilis Aktif `v2026.12`
 
 | No | File Komponen | Target ID | Fungsi Utama |
 |:---:|:---|:---|:---|
-| **00** | [`sections/00_header.html`](sections/00_header.html) | `#asc-hdr` | Header Fixed Editorial, Menu Titik 3, Scroll Spy, & Floating Zoom Hint |
-| **01** | [`sections/01_profil.html`](sections/01_profil.html) | `#asc-hero` | Hero Editorial Profil UKM ASC UM |
-| **02a** | [`sections/02_scroll_asc.html`](sections/02_scroll_asc.html) | `#asc-hero-profil` | Sticky Scroll Reveal Typographic `ASC` |
-| **02b** | [`sections/02_visi_misi.html`](sections/02_visi_misi.html) | `#asc-vm` | Visi & Misi Kinetic Scroll |
-| **03** | [`sections/03_pembinaan.html`](sections/03_pembinaan.html) | `#asc-pb` | 10 Bidang Pembinaan Horizontal Track + Foto & Lightbox Modal |
-| **04** | [`sections/04_struktur_organisasi.html`](sections/04_struktur_organisasi.html) | `#asc-struktur` | Bagan Struktur Organisasi & Stepper Departemen |
-| **05a** | [`sections/05_prestasi.html`](sections/05_prestasi.html) | `#prestasi` | Jejak Prestasi (42 Data): Mode 3D Ribbon, Grid Visual, & Modal Detail |
-| **05b** | [`sections/05_prestasi_input.html`](sections/05_prestasi_input.html) | `#asc-pr-cta` | Ajakan Pelaporan Prestasi Anggota (Tautan Google Form) |
-| **06** | [`sections/06_kabinet.html`](sections/06_kabinet.html) | `#kabinet` | Departemen & Kabinet |
-| **07** | [`sections/07_faq_kontak.html`](sections/07_faq_kontak.html) | `#faq` | Pertanyaan Umum & Informasi Pendaftaran |
-| **08** | [`sections/08_link_medsos.html`](sections/08_link_medsos.html) | `#asc-kontak` | Kanal Media Sosial & Hub Kontak Resmi |
-| **09** | [`sections/09_footer.html`](sections/09_footer.html) | `#asc-footer` | Footer & Jam WIB Langsung |
+| **00** | [`v2026.12/00_header.html`](v2026.12/00_header.html) | `#asc-hdr` | Header Fixed Editorial, Menu Titik 3, Scroll Spy, & Floating Zoom Hint |
+| **01** | [`v2026.12/01_profil.html`](v2026.12/01_profil.html) | `#asc-hero` | Hero Editorial Profil UKM ASC UM |
+| **02a** | [`v2026.12/02a_scroll_asc.html`](v2026.12/02a_scroll_asc.html) | `#asc-hero-profil` | Sticky Scroll Reveal Typographic `ASC` |
+| **02b** | [`v2026.12/02b_visi_misi.html`](v2026.12/02b_visi_misi.html) | `#asc-vm` | Visi & Misi Kinetic Scroll |
+| **03** | [`v2026.12/03_pembinaan.html`](v2026.12/03_pembinaan.html) | `#asc-pb` | 10 Bidang Pembinaan Horizontal Track + Foto & Lightbox Modal |
+| **04** | [`v2026.12/04_struktur_organisasi.html`](v2026.12/04_struktur_organisasi.html) | `#asc-struktur` | Bagan Struktur Organisasi & Stepper Departemen |
+| **05a** | [`v2026.12/05a_prestasi.html`](v2026.12/05a_prestasi.html) | `#prestasi` | Jejak Prestasi (42 Data): Mode *3D Ribbon*, *Grid* Visual, & Modal Detail |
+| **05b** | [`v2026.12/05b_prestasi_input.html`](v2026.12/05b_prestasi_input.html) | `#asc-pr-cta` | Ajakan Pelaporan Prestasi Anggota (Tautan Google Form) |
+| **06** | [`v2026.12/06_kabinet.html`](v2026.12/06_kabinet.html) | `#kabinet` | Departemen & Kabinet |
+| **07** | [`v2026.12/07_link_medsos.html`](v2026.12/07_link_medsos.html) | `#asc-kontak` | Kanal Media Sosial & Hub Kontak Resmi |
 
 ---
 
@@ -64,25 +61,47 @@ Seluruh kode produksi aktif (**Release v1.2**) dipusatkan di folder [`sections/`
 
 ```plaintext
 Website-UKM-ASC/
-├── sections/                  # [AKTIF v1.2] Seluruh modul HTML siap Divi Builder & WordPress
-│   ├── index.html             # Master modular preview loader (media via Google Drive)
-│   ├── 00_header.html         # Komponen 00..09 siap copy-paste mandiri
-│   └── ...
-├── archive/
-│   └── v1/                    # Arsip kode sumber & skrip eksperimen versi awal (v1)
-├── docs/
-│   ├── branding/              # Logo resmi Universitas Negeri Malang & UKM ASC UM
-│   ├── notulensi/             # Notulensi rapat, catatan sejarah, & CSV data prestasi
-│   ├── galeri/                # Dokumentasi tangkapan layar pengembangan
-│   └── referensi/             # Referensi visual & alternatif desain
-├── .gitignore                 # Mengecualikan *.mp4, folder video mentah (realese video/), & cache lokal
-├── .nojekyll                  # Konfigurasi statis GitHub Pages
+├── v2026.12/                  # [VERSI AKTIF SAAT INI] 10 modul HTML + loader siap Divi & github.io
+│   ├── 00_header.html         # Diurutkan konsisten 00..07 (a/b untuk subbagian)
+│   ├── ...
+│   └── index.html             # Master modular preview loader (media via Google Drive)
+├── archive/                   # Arsip versi periode/tahun terdahulu
+│   └── v1/                    # Arsip versi awal (v1) & modul nonaktif (07_faq_kontak, 09_footer)
+├── branding/                  # Aset header & footer resmi UM × UKM ASC UM (untuk README)
+├── .agents/rules/             # Standar kerja, SOP tim, & riwayat rilis AI/Developer
+│   ├── asc_design_system.md   # Aturan desain, WordPress/Divi WAF, KBBI/EYD V, & versioning
+│   ├── CONTRIBUTING.md        # SOP resmi pengembangan, commit, tag vYYYY.MM.CC, & deploy Divi
+│   └── CHANGELOG.md           # Riwayat rilis bulanan resmi (vYYYY.MM.CC)
+├── .gitignore                 # Mengecualikan arsip *.zip, docs/, *.mp4, folder video lokal, & cache
+├── .nojekyll                  # Konfigurasi statis GitHub Pages (github.io)
 ├── build.py                   # Compiler index.standalone.html, integrity check, & dev server
-├── index.html                 # Entry point GitHub Pages (redirect ke sections/index.html)
-├── index.standalone.html      # Hasil kompilasi 1 file utuh dari sections/
+├── index.html                 # Entry point GitHub Pages (redirect ke versi aktif v2026.12/)
+├── index.standalone.html      # Hasil kompilasi 1 file utuh dari versi aktif
 ├── preview.bat                # Pintasan server lokal Windows
 └── README.md
 ```
+
+---
+
+## Aturan Versi, Arsip, & Panduan Kerja Tim (`vYYYY.MM.CC`)
+
+Agar pengelolaan lintas generasi pengurus UKM ASC dan bantuan AI selalu konsisten serta siap dijadikan cadangan **GitHub Pages (`github.io`)**, proyek ini memakai **Skema Rilis Tetap per Tahun/Periode + Git Tag Bulanan `vYYYY.MM.CC`**. Rincian SOP lengkap tersedia di [`.agents/rules/CONTRIBUTING.md`](.agents/rules/CONTRIBUTING.md) dan [`.agents/rules/asc_design_system.md`](.agents/rules/asc_design_system.md):
+
+1. **Folder Aktif Tetap (`v2026.12/`, berikutnya `v2027/`) vs [`archive/`](archive/)**:
+   - Di root repo **hanya ada 1 folder versi aktif** selama tahun/periode kepengurusan agar tautan `index.html`, `build.py`, dan `github.io` selalu stabil.
+   - Setiap pergantian tahun/kabinet (atau snapshot tutup periode), folder aktif lama dipindahkan ke [`archive/`](archive/) (seperti [`archive/v1/`](archive/v1/)) sebelum membuka folder periode baru.
+2. **Penomoran Versi Bulanan (`vYYYY.MM.CC`) via Git Tag, Releases, Badge, & [`.agents/rules/CHANGELOG.md`](.agents/rules/CHANGELOG.md)**:
+   - `YYYY` = tahun 4 digit, `MM` = bulan 2 digit (`01–12`), `CC` = nomor urut *commit* pada bulan tersebut (`01`, `02`, `31`, dst.; reset ke `01` tiap ganti bulan).
+   - Cek jumlah *commit* bulan berjalan & tandai rilis bulanan:
+     ```bash
+     git rev-list --count --since="2027-02-01" --before="2027-03-01" HEAD
+     git tag v2027.02.31
+     git push origin main --tags
+     ```
+3. **Format Commit, Kebersihan Media, Divi WAF, & Bahasa**:
+   - Pesan *commit*: `[kode_section] ringkasan singkat` (contoh: `[05a_prestasi] tambah 6 data prestasi MTQ`).
+   - Urutan file dijaga rapi (`00`–`07`, sufiks `a`/`b` untuk subbagian), gambar konten wajib memakai tautan **Google Drive** (tanpa foto/PDF/DOCX/MP4 di GitHub), kode lolos WAF Divi, dan teks sesuai **KBBI VI & EYD V**.
+   - Wajib lulus `python build.py --build-only` & `python build.py --check` (`0 error, 0 warning`) sebelum `git push`.
 
 ---
 
@@ -92,7 +111,7 @@ Website-UKM-ASC/
    ```bash
    python build.py --serve
    ```
-   Lalu buka `http://localhost:8000/sections/index.html` atau `http://localhost:8000/index.standalone.html`.
+   Lalu buka `http://localhost:8000/v2026.12/index.html` atau `http://localhost:8000/index.standalone.html`.
 
 2. **Kompilasi ulang `index.standalone.html` & cek integritas:**
    ```bash
@@ -104,7 +123,7 @@ Website-UKM-ASC/
 
 ## Sekretariat, Kontak & Sosial Media Resmi
 
-**Al-Qur'an Study Club (`ukmasc`)** — *Official GitHub Al-Qur'an Study Club Universitas Negeri Malang*
+**Al-Qur’an Study Club (`ukmasc`)** — *Official GitHub Al-Qur’an Study Club Universitas Negeri Malang*
 
 | Kanal | Keterangan / Tautan |
 | :--- | :--- |
@@ -117,6 +136,12 @@ Website-UKM-ASC/
 | **YouTube** | [@AlQuranStudyClub](https://www.youtube.com/@AlQuranStudyClub/) |
 | **TikTok** | [@ukm_asc_um](https://www.tiktok.com/@ukm_asc_um) |
 
+<br />
+
 <div align="center">
-  <sub>Dikelola oleh <b>Al-Qur'an Study Club — Universitas Negeri Malang</b> · Masjid Al-Hikmah UM</sub>
+  <a href="https://ormawa.um.ac.id/asc-ukm/">
+    <img src="branding/readme-footer.png" alt="Media Sosial & Portal Resmi UKM Al-Qur’an Study Club UM" width="680" />
+  </a>
+  <br />
+  <sub>Dikelola oleh <b>Al-Qur’an Study Club — Universitas Negeri Malang</b> · Masjid Al-Hikmah UM</sub>
 </div>

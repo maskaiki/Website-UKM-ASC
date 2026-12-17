@@ -3,9 +3,8 @@
 UKM ASC UNIVERSITAS NEGERI MALANG - MASTER BUILD TOOL (MODULAR EDITION)
 =============================================================================
 Fungsi:
-1. python build.py          -> Mengompilasi seluruh file di folder 'sections/'
-                               menjadi file statis utuh 'index.html' untuk GitHub Pages
-                               dan 'index.standalone.html' (embedded assets).
+1. python build.py          -> Mengompilasi seluruh file di folder 'v2026.12/'
+                               menjadi file statis utuh 'index.standalone.html' untuk pratinjau mandiri.
 2. python build.py --check  -> Memeriksa kelengkapan file komponen dan integritas HTML.
 3. python build.py --serve  -> Menjalankan server lokal di port 8000.
 =============================================================================
@@ -27,46 +26,44 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
         pass
 
 BASE_DIR = Path(__file__).resolve().parent
-SECTIONS_DIR = BASE_DIR / "sections"
+SECTIONS_DIR = BASE_DIR / "v2026.12"
 
 SECTION_FILES = [
     "00_header.html",
     "01_profil.html",
-    "02_scroll_asc.html",
-    "02_visi_misi.html",
+    "02a_scroll_asc.html",
+    "02b_visi_misi.html",
     "03_pembinaan.html",
     "04_struktur_organisasi.html",
-    "05_prestasi.html",
-    "05_prestasi_input.html",
+    "05a_prestasi.html",
+    "05b_prestasi_input.html",
     "06_kabinet.html",
-    "07_faq_kontak.html",
-    "08_link_medsos.html",
-    "09_footer.html"
+    "07_link_medsos.html"
 ]
 
 def check_integrity():
-    print("🔍 Menjalankan pemeriksaan integritas proyek...")
+    print("🔍 Menjalankan pemeriksaan integritas proyek (v2026.12)...")
     errors = 0
     warnings = 0
 
     if not SECTIONS_DIR.exists():
-        print("❌ Error: Folder 'sections/' tidak ditemukan!")
+        print("❌ Error: Folder 'v2026.12/' tidak ditemukan!")
         return 1
 
     for s in SECTION_FILES:
         sp = SECTIONS_DIR / s
         if not sp.exists():
-            print(f"❌ Error: Komponen {s} tidak ditemukan di sections/!")
+            print(f"❌ Error: Komponen {s} tidak ditemukan di v2026.12/!")
             errors += 1
         else:
             print(f"  ✅ {s} ({sp.stat().st_size:,} bytes)")
 
-    for img_sec in ("01_profil.html", "02_scroll_asc.html", "03_pembinaan.html", "05_prestasi.html", "06_kabinet.html"):
+    for img_sec in ("01_profil.html", "02a_scroll_asc.html", "03_pembinaan.html", "05a_prestasi.html", "06_kabinet.html"):
         sp = SECTIONS_DIR / img_sec
         if sp.exists():
             txt = sp.read_text(encoding="utf-8")
-            if "../assets/" in txt:
-                print(f"⚠️ Warning: {img_sec} masih mereferensikan '../assets/' lokal.")
+            if "../assets/" in txt or "docs/" in txt:
+                print(f"⚠️ Warning: {img_sec} masih mereferensikan aset lokal.")
                 warnings += 1
             elif "drive.google.com" in txt or "lh3.googleusercontent.com" in txt:
                 print(f"  ✅ {img_sec} menggunakan URL media Google Drive.")
@@ -211,7 +208,7 @@ def serve_local(start_port=8000):
         return
 
     with httpd:
-        url_sections = f"http://localhost:{port}/sections/index.html"
+        url_sections = f"http://localhost:{port}/v2026.12/index.html"
         url_standalone = f"http://localhost:{port}/index.standalone.html"
         print("\n" + "=" * 65)
         print(f"  🚀 SERVER LOKAL UKM ASC UM AKTIF!")
