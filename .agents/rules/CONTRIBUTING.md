@@ -97,3 +97,21 @@ Pastikan:
 1. `index.standalone.html` berhasil dikompilasi ulang.
 2. Hasil pemeriksaan menunjukkan **`0 error, 0 warning`**.
 3. Pratinjau lokal (`python build.py --serve`) berjalan normal sebelum di-*push* ke GitHub atau disalin ke WordPress Divi.
+
+---
+
+## 6. Alur Fork Resmi, Hak Akses Tim, & Serah Terima (`maskaiki` → `ukmasc`)
+
+- **Pemisahan Repo Induk vs Repo Aktif Organisasi:**
+  - `https://github.com/maskaiki/Website-UKM-ASC` dipertahankan sebagai repositori asal (*upstream*) rilis perdana `v2026.12` (status tetap **Public** dan jangan dihapus agar histori *fork* tetap utuh).
+  - Akun resmi organisasi melakukan **1x Fork** ke **`https://github.com/ukmasc/Website-UKM-ASC`** serta mengaktifkan **GitHub Pages** (`Settings → Pages → Branch: main / root`).
+  - Mulai periode 2027 dan seterusnya, seluruh aktivitas adik tingkat (`git clone`, buat *branch*, `pull`, `push`) **wajib memakai remote `https://github.com/ukmasc/Website-UKM-ASC.git`**, melanjutkan dari kondisi final `v2026.12`.
+- **Cara Mengatur Pengurus & Kontributor di `ukmasc/Website-UKM-ASC`:**
+  1. **Cara Utama (Sederhana — Collaborator per Periode):** Tambahkan akun GitHub Tim Media/IT periode berjalan lewat **Settings → Collaborators**. Saat pergantian pengurus tahun berikutnya, cukup hapus akses periode lama lalu undang pengurus baru.
+  2. **Cara Alternatif (Tanpa Menumpuk Collaborator — *Fork & Pull Request*):** Anggota/kontributor lain dapat meng-*fork* `ukmasc/Website-UKM-ASC` ke akun pribadi, mengubah kode, lalu mengajukan **Pull Request** agar admin `ukmasc` tinggal menyetujui (*Merge*). **Penting:** sebelum klik *Create Pull Request*, pastikan **Base Repository** mengarah ke **`ukmasc/Website-UKM-ASC` (`base: main`)**, bukan ke `maskaiki`.
+- **Tips Memindahkan Koneksi Laptop Lama Tanpa Menghapus Folder:**
+  - Jangan menghapus folder proyek lokal atau mengulang `git clone` supaya berkas ter-ignore `.gitignore` (seperti arsip `.zip` untuk Google Drive dan folder `realese video/`) tidak hilang. Cukup ganti alamat *remote*:
+    ```powershell
+    git remote set-url origin https://github.com/ukmasc/Website-UKM-ASC.git
+    git remote -v
+    ```

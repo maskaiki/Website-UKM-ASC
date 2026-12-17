@@ -102,6 +102,8 @@ Agar pengelolaan lintas generasi pengurus UKM ASC dan bantuan AI selalu konsiste
    - Pesan *commit*: `[kode_section] ringkasan singkat` (contoh: `[05a_prestasi] tambah 6 data prestasi MTQ`).
    - Urutan file dijaga rapi (`00`–`07`, sufiks `a`/`b` untuk subbagian), gambar konten wajib memakai tautan **Google Drive** (tanpa foto/PDF/DOCX/MP4 di GitHub), kode lolos WAF Divi, dan teks sesuai **KBBI VI & EYD V**.
    - Wajib lulus `python build.py --build-only` & `python build.py --check` (`0 error, 0 warning`) sebelum `git push`.
+4. **Alur Fork Organisasi & Serah Terima (`maskaiki` → `ukmasc`)**:
+   - Pengembangan kepengurusan 2027+ dipusatkan di **1x Fork resmi `ukmasc/Website-UKM-ASC`** (menggunakan **Collaborator** per periode atau **Pull Request** dengan *base* `ukmasc`, sementara `maskaiki/Website-UKM-ASC` tetap **Public** sebagai induk awal; lihat detail di [`.agents/rules/CONTRIBUTING.md`](.agents/rules/CONTRIBUTING.md)).
 
 ---
 

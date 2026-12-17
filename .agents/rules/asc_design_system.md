@@ -76,3 +76,4 @@ Dokumen ini menjadi pedoman wajib bagi **seluruh AI *coding agent*** maupun **de
   ```
   Pastikan keluaran menunjukkan **`0 error, 0 warning`**, lalu pastikan tidak ada file JS/HTML rusak dan `index.html` serta `index.standalone.html` tetap sinkron dengan folder aktif untuk pratinjau cadangan di `github.io`.
 - Dalam `build.py`, semua tanda `{` dan `}` pada CSS/JS di dalam Python *f-string* wajib digandakan (`{{` dan `}}`).
+- **Standar Tata Kelola Repo (`maskaiki` → `ukmasc`):** Repo asal `maskaiki/Website-UKM-ASC` tetap dibiarkan **Public** sebagai induk, sementara pengembangan aktif periode 2027+ dijalankan pada salinan **1x Fork resmi `ukmasc/Website-UKM-ASC`** (menggunakan Collaborator per periode atau Pull Request dengan target base `ukmasc/Website-UKM-ASC`).
