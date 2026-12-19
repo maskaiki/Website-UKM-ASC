@@ -4,6 +4,14 @@ Seluruh rilis resmi memakai standar penomoran **CalVer + Commit Bulanan (`vYYYY.
 
 ---
 
+## `v2026.12.09` (Finalisasi Rilis Perdana — Desember 2026)
+**Folder Aktif:** [`v2026.12/`](../../v2026.12/) · **Tag Git:** `v2026.12.09` · **Status:** Siap *fork* resmi ke `ukmasc/Website-UKM-ASC`
+
+- `[00_header]`: Menyelaraskan teks menu navigasi laci `04` menjadi `Capaian Prestasi (42)`.
+- Mengompilasi ulang [`index.standalone.html`](../../index.standalone.html) melalui `build.py` serta memverifikasi integritas (`0 error, 0 warning`).
+
+---
+
 ## `v2026.12` (Rilis Produksi Aktif — Desember 2026)
 **Folder Aktif:** [`v2026.12/`](../../v2026.12/) · **Status:** Rilis produksi aktif & siap *backup* GitHub Pages (`github.io`)
 

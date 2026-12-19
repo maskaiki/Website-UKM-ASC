@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Release-v2026.12-10b981?style=flat-square" alt="Release v2026.12" />
+    <img src="https://img.shields.io/badge/Release-v2026.12.09-10b981?style=flat-square" alt="Release v2026.12.09" />
     <img src="https://img.shields.io/badge/WordPress-Divi%20%26%20Elementor%20Ready-21759b?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress Ready" />
     <img src="https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-09131c?style=flat-square" alt="Tech Stack" />
   </p>
